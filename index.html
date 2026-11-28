@@ -192,14 +192,13 @@
         display: flex; gap: 12px;
         overflow-x: auto; overflow-y: hidden;
         padding: 4px 2px 12px;
-        scroll-snap-type: x proximity;
         -webkit-overflow-scrolling: touch;
         -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
         mask-image: linear-gradient(to right, #000 88%, transparent 100%);
       }
       .hscroll::-webkit-scrollbar { height: 6px; }
       .hscroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-      .hscroll > * { scroll-snap-align: start; flex: none; }
+      .hscroll > * { flex: none; }
       .event-hcard { width: 240px; cursor: pointer; }
       .event-hcard img {
         width: 100%; height: 150px; object-fit: cover; display: block;
