@@ -184,6 +184,34 @@
       .home-latest-title { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.4; }
       .home-latest-desc { margin: 4px 0 0; font-size: 14px; line-height: 1.65; color: var(--dim); }
       .home-latest .poster { cursor: pointer; }
+      .home-section { margin-top: 24px; }
+      .home-section .home-latest-title { margin-bottom: 10px; }
+
+      /* ---------- Hàng chạy ngang (trang chủ) ---------- */
+      .hscroll {
+        display: flex; gap: 12px;
+        overflow-x: auto; overflow-y: hidden;
+        padding: 4px 2px 12px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+      }
+      .hscroll::-webkit-scrollbar { height: 6px; }
+      .hscroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+      .hscroll > * { scroll-snap-align: start; flex: none; }
+      .event-hcard { width: 240px; cursor: pointer; }
+      .event-hcard img {
+        width: 100%; height: 150px; object-fit: cover; display: block;
+        border-radius: 12px; border: 1px solid var(--border);
+      }
+      .event-hcard .t { margin-top: 8px; font-weight: 800; font-size: 15px; line-height: 1.4; }
+      .event-hcard .d { margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--accent); }
+      .member-hcard { width: 132px; text-align: center; }
+      .member-hcard .avatar { width: 72px; height: 72px; font-size: 26px; margin: 0 auto; }
+      .member-hcard .n { margin-top: 8px; font-weight: 800; font-size: 15px; line-height: 1.35; overflow-wrap: break-word; }
+      .member-hcard .c { margin-top: 2px; font-size: 13px; color: var(--dim); }
+      .hscroll-hint { margin: 0 0 2px; font-size: 13px; color: var(--dim); }
 
       /* ---------- Nút vàng lớn (giống app) ---------- */
       .cta-ball {
@@ -566,22 +594,17 @@
           </div>
         </div>
 
-        <div class="home-links">
-          <button type="button" class="home-link shadow-sm" data-goto="events" aria-label="Xem mục Giải đấu và Sự kiện">
-            <span class="t">🏆 Giải đấu &amp; Sự kiện</span>
-            <span class="d">Xem các giải đấu, buổi giao lưu của cộng đồng và ghi danh tham gia.</span>
-          </button>
-          <button type="button" class="home-link shadow-sm" data-goto="members" aria-label="Xem mục Thành viên">
-            <span class="t">👥 Thành viên</span>
-            <span class="d">Danh sách vận động viên của hội — đăng ký thành viên và xem điểm trình do Ban tổ chức chấm.</span>
-          </button>
+        <div class="home-section">
+          <h3 class="home-latest-title">🏆 Giải đấu &amp; Sự kiện</h3>
+          <p class="hscroll-hint">👉 Vuốt ngang để xem các giải</p>
+          <div class="hscroll" id="homeEvents"><article class="event-hcard" data-goto="events"><img src="https://drive.google.com/thumbnail?id=1-xkCZx8Ta3BfOsiaiWDeCZs7oKdy6QDZ&amp;sz=w800" alt="Poster Giải Pickleball Bo&amp;Boy — Chào năm mới 2027" loading="lazy" /><div class="t">Giải Pickleball Bo&amp;Boy — Chào năm mới 2027</div><div class="d">📅 26/12/2026</div></article><article class="event-hcard" data-goto="events"><img src="https://drive.google.com/thumbnail?id=1pvZut3e0N0jeTOMVk7IKopoS3bzQZbw9&amp;sz=w800" alt="Poster Giải Pickleball Cam Lâm 2026" loading="lazy" /><div class="t">Giải Pickleball Cam Lâm 2026</div><div class="d">📅 Tháng 12/2026 — Sắp diễn ra</div></article></div>
         </div>
 
-<!-- Chưa có giải mới: chờ BTC tạo và cập nhật -->
-        <div class="home-latest">
-          <h3 class="home-latest-title">🏆 Giải đấu &amp; Sự kiện</h3>
-          <p class="home-latest-desc">Giải Pickleball Cam Lâm 2026 sắp diễn ra tháng 12/2026 — xem poster và chờ Ban tổ chức cập nhật thể lệ trong mục Giải đấu.</p>
-          <button type="button" class="cta-ball shadow-sm" data-goto="events">Xem mục Giải đấu</button>
+        <div class="home-section">
+          <h3 class="home-latest-title">👥 Thành viên</h3>
+          <p class="hscroll-hint">👉 Vuốt ngang để xem các thành viên</p>
+          <div class="hscroll" id="homeMembers"><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=1cRtnZ04yNO4vQphblCTP9HohkBEAfCmV&amp;sz=w400" alt="Ảnh đại diện của Tuấn Decor" loading="lazy" /><div class="n">Tuấn Decor</div><div class="c">Tự do</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">T</span><div class="n">Trần Nhất Luân</div><div class="c">Bo&amp;Boy</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=1utHZX02yWFpqBs2UJjyHAzuTY9XNNgQ7&amp;sz=w400" alt="Ảnh đại diện của Hieu Nguyen" loading="lazy" /><div class="n">Hieu Nguyen</div><div class="c">Bo&amp;Boy</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">P</span><div class="n">Phan Thành Nhất</div><div class="c">Bo&amp;Boy</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">L</span><div class="n">Lê Duy Khoa</div><div class="c">Campick</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">Đ</span><div class="n">Đặng Trọng Nam</div><div class="c">Bo&amp;Boy, Campick</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=1tbxWJBOlpwctYmba8nvrcsKQaSClX-pQ&amp;sz=w400" alt="Ảnh đại diện của Hoàng Quốc Bảo" loading="lazy" /><div class="n">Hoàng Quốc Bảo</div><div class="c">Bo&amp;Boy</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">B</span><div class="n">Bùi Văn Lanh</div><div class="c">Campick</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">N</span><div class="n">Nguyễn Wee</div><div class="c">Lộc Pickleball</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=1DIINmNxUtHAA--mdGv6oJfIFOt7PWOj8&amp;sz=w400" alt="Ảnh đại diện của Trần Xuân Duy" loading="lazy" /><div class="n">Trần Xuân Duy</div><div class="c">Bo&amp;Boy</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">Q</span><div class="n">Quốc Võ</div><div class="c">Tự do</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">K</span><div class="n">Khánh Phú</div><div class="c">Lộc Pickleball</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">N</span><div class="n">Nguyễn Hữu Khánh</div><div class="c">Lộc Pickleball</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">N</span><div class="n">Nguyễn Thanh Phong</div><div class="c">Lộc Pickleball</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">N</span><div class="n">Nguyễn Thanh Hiền</div><div class="c">Lộc Pickleball</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">T</span><div class="n">Trương Bảo</div><div class="c">Bo&amp;Boy</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=1pAHATBnvFohz8A8puY74RQx3c12ZumRa&amp;sz=w400" alt="Ảnh đại diện của Kha Campick" loading="lazy" /><div class="n">Kha Campick</div><div class="c">Campick</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=1Dbbec4xzsIOTwvu1yW3llR4sFiJCKAj-&amp;sz=w400" alt="Ảnh đại diện của Trần Minh Khanh" loading="lazy" /><div class="n">Trần Minh Khanh</div><div class="c">Bo&amp;Boy</div></article><article class="member-hcard"><span class="avatar f" aria-hidden="true">V</span><div class="n">Võ Thị Thảo Nguyên</div><div class="c">Campick</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">N</span><div class="n">Nhiên</div><div class="c">Campick</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=1NUGdK3tRnJ0ebHq68pQPeDHHvQIeosjG&amp;sz=w400" alt="Ảnh đại diện của Nguyễn Châu Chương" loading="lazy" /><div class="n">Nguyễn Châu Chương</div><div class="c">Bo&amp;Boy, Campick</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">L</span><div class="n">Lê Hùng Cường</div><div class="c">Campick</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">V</span><div class="n">Võ Kế Thành</div><div class="c">Lộc Pickleball</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">T</span><div class="n">Tôn Thất Hải Dương</div><div class="c">Tự do</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=1pFVfPG4NsX0pMbm5561hz9HKHFR1G9-d&amp;sz=w400" alt="Ảnh đại diện của Nguyễn Hoài Thanh" loading="lazy" /><div class="n">Nguyễn Hoài Thanh</div><div class="c">Lộc Pickleball</div></article><article class="member-hcard"><span class="avatar f" aria-hidden="true">H</span><div class="n">Huỳnh Thị Quỳnh Giao</div><div class="c">Bo&amp;Boy</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">V</span><div class="n">Văn Long</div><div class="c">Bo&amp;Boy, Campick</div></article><article class="member-hcard"><span class="avatar f" aria-hidden="true">Đ</span><div class="n">Đinh Phượng Thu Thảo</div><div class="c">Tự do</div></article><article class="member-hcard"><span class="avatar f" aria-hidden="true">N</span><div class="n">Nguyễn Thị Ngọc Trúc</div><div class="c">Chờ BTC chấm điểm</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">N</span><div class="n">Nguyễn Quốc Sang</div><div class="c">Chờ BTC chấm điểm</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">D</span><div class="n">Dương Minh Tuấn</div><div class="c">Tự do</div></article><article class="member-hcard"><span class="avatar f" aria-hidden="true">Đ</span><div class="n">Đỗ Thị Minh Thư</div><div class="c">Campick</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=1rzRi0cNMA96ayf7uUaGCjPuJWL0vif5l&amp;sz=w400" alt="Ảnh đại diện của Phương Võ" loading="lazy" /><div class="n">Phương Võ</div><div class="c">Campick</div></article><article class="member-hcard"><span class="avatar f" aria-hidden="true">V</span><div class="n">Vũ Thị Hương</div><div class="c">Chờ BTC chấm điểm</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">N</span><div class="n">Nguyễn Anh Dũng</div><div class="c">Tự do</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">T</span><div class="n">Trần Nam</div><div class="c">Pikachu</div></article><article class="member-hcard"><span class="avatar f" aria-hidden="true">B</span><div class="n">Bồ Công Anh</div><div class="c">Tự do</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">T</span><div class="n">Trần Nguyễn Đức Nhân</div><div class="c">Chờ BTC chấm điểm</div></article><article class="member-hcard"><span class="avatar f" aria-hidden="true">C</span><div class="n">Chà My</div><div class="c">Bo&amp;Boy</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=1SU40Y8V2s3xg9JC78AkbWC8sMzB6YdaD&amp;sz=w400" alt="Ảnh đại diện của Quân Maruko" loading="lazy" /><div class="n">Quân Maruko</div><div class="c">Maruko Cam Ranh</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=16EUddqYjMBGHUv06e_vV5mONOW8Zxp6b&amp;sz=w400" alt="Ảnh đại diện của Như Quỳnh" loading="lazy" /><div class="n">Như Quỳnh</div><div class="c">Campick</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">L</span><div class="n">Lương Công Danh</div><div class="c">Tự do</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">T</span><div class="n">Tấn Nam</div><div class="c">Lộc Pickleball</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">P</span><div class="n">Phạm Văn Hoàng</div><div class="c">Bo&amp;Boy</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">S</span><div class="n">Sỹ</div><div class="c">Thế Trâm</div></article><article class="member-hcard"><span class="avatar f" aria-hidden="true">V</span><div class="n">Võ Thị Thanh Hà</div><div class="c">Mỹ Ca</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=1mOC7l00VrDiXvYVGwDcdMf6TtmmYw093&amp;sz=w400" alt="Ảnh đại diện của Vũ Nguyễn (James)" loading="lazy" /><div class="n">Vũ Nguyễn (James)</div><div class="c">Campick</div></article><article class="member-hcard"><span class="avatar f" aria-hidden="true">H</span><div class="n">Hương Nhật</div><div class="c">Tự do</div></article><article class="member-hcard"><img class="avatar avatar-img" src="https://drive.google.com/thumbnail?id=12RfYgArxcCrwihSRhMLH2qst0-XkAWSZ&amp;sz=w400" alt="Ảnh đại diện của Từ Quang Hiếu" loading="lazy" /><div class="n">Từ Quang Hiếu</div><div class="c">Lộc Pickleball</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">H</span><div class="n">Hoàng Anh Toàn</div><div class="c">Chờ BTC chấm điểm</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">T</span><div class="n">Từ Đức Tâm</div><div class="c">Army</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">Đ</span><div class="n">Đặng Thái Sơn</div><div class="c">Golden Bay</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">H</span><div class="n">Hồ Xuân Bằng</div><div class="c">Bo and boy</div></article><article class="member-hcard"><span class="avatar f" aria-hidden="true">N</span><div class="n">Nguyễn Thị Thúy Liên</div><div class="c">Campick</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">V</span><div class="n">Việt Du Lịch</div><div class="c">Tự do</div></article><article class="member-hcard"><span class="avatar m" aria-hidden="true">T</span><div class="n">Trương Thiện Tân</div><div class="c">CLB goldenbay</div></article></div>
+          <button type="button" class="cta-ball shadow-sm" data-goto="members">Xem tất cả thành viên</button>
         </div>
       </section>
 
@@ -593,7 +616,25 @@
         </div>
 
         <div style="margin-top:16px">
-          <img src="https://drive.google.com/thumbnail?id=1bDaz9TVVhIq42oF6kKqFlpQ-wqJVvkBx&amp;sz=w1600" alt="Poster Giải Pickleball Cam Lâm 2026 — sắp diễn ra tháng 12/2026" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--border)" />
+          <img src="https://drive.google.com/thumbnail?id=1-xkCZx8Ta3BfOsiaiWDeCZs7oKdy6QDZ&amp;sz=w1600" alt="Poster Giải Pickleball Bo&amp;Boy — Chào năm mới 2027, ngày 26/12/2026" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--border)" />
+          <p style="margin:10px 4px 0;font-size:14px;color:var(--dim);line-height:1.6">Giải Pickleball Bo&amp;Boy — Chào năm mới 2027 (Lần 3 • Năm 2026), ngày 26/12/2026 tại sân Pickleball Bo&amp;Boy, Cam Lâm, Khánh Hòa.</p>
+        </div>
+
+        <div class="card shadow-sm" style="margin-top:16px">
+          <h3 style="margin:0 0 8px;font-size:18px">📋 Thể lệ giải</h3>
+          <ul style="margin:0;padding-left:20px;line-height:1.8;font-size:15px">
+            <li><b>Đôi hỗn hợp 4.8</b> (dung sai 0.109): Vô địch <b>8.000.000đ</b>, Nhì <b>4.000.000đ</b>, Ba <b>2.000.000đ</b></li>
+            <li><b>Đôi hỗn hợp 5.3</b> (dung sai 0.059): Vô địch <b>10.000.000đ</b>, Nhì <b>5.000.000đ</b>, Ba <b>2.000.000đ</b></li>
+            <li>Dung sai nhà tài trợ: 4.8 – 0.159 | 5.3 – 0.109</li>
+            <li>Giải thưởng kèm cúp + quà nhà tài trợ (nếu có)</li>
+            <li>Lệ phí: <b>500.000đ / vận động viên</b></li>
+            <li>Đăng ký: liên hệ <b>0903 305 634</b></li>
+          </ul>
+          <a href="https://zaloapp.com/qr/g/2auf2cvrzn47nsasuori?src=qr" target="_blank" rel="noopener" class="cta-ball shadow-sm" style="display:inline-block;margin-top:14px;text-decoration:none">💬 Vào nhóm Zalo “VĐV Bo&amp;Boy 2027”</a>
+        </div>
+
+        <div style="margin-top:16px">
+          <img src="https://drive.google.com/thumbnail?id=1pvZut3e0N0jeTOMVk7IKopoS3bzQZbw9&amp;sz=w1600" alt="Poster Giải Pickleball Cam Lâm 2026 — sắp diễn ra tháng 12/2026" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--border)" />
           <p style="margin:10px 4px 0;font-size:14px;color:var(--dim);line-height:1.6">Giải Pickleball Cam Lâm 2026 — sắp diễn ra tháng 12/2026. Thể lệ và đăng ký cặp đấu sẽ được Ban tổ chức cập nhật tại đây.</p>
         </div>
       </section>
@@ -987,6 +1028,7 @@
           });
           searchInput.value = "";
           renderMembers();
+          renderHomeMembers();
           setRegOpen(false);
           memberForm.reset();
           resetAvatarPreview();
@@ -1005,7 +1047,93 @@
         });
       });
 
+      /* ===== Trang chủ: giải đấu & thành viên chạy ngang ===== */
+      // Danh sách giải (xếp theo ngày diễn ra: giải sắp diễn ra trước nằm trước).
+      var EVENTS = [
+        {
+          title: "Giải Pickleball Bo&Boy — Chào năm mới 2027",
+          date: "2026-12-26",
+          dateLabel: "26/12/2026",
+          poster: "https://drive.google.com/thumbnail?id=1-xkCZx8Ta3BfOsiaiWDeCZs7oKdy6QDZ&sz=w800"
+        },
+        {
+          title: "Giải Pickleball Cam Lâm 2026",
+          date: "2026-12-31",
+          dateLabel: "Tháng 12/2026 — Sắp diễn ra",
+          poster: "https://drive.google.com/thumbnail?id=1pvZut3e0N0jeTOMVk7IKopoS3bzQZbw9&sz=w800"
+        }
+      ];
+
+      function renderHomeEvents() {
+        var row = document.getElementById("homeEvents");
+        if (!row) return;
+        row.innerHTML = "";
+        EVENTS.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).forEach(function (ev) {
+          var card = document.createElement("article");
+          card.className = "event-hcard";
+          card.setAttribute("data-goto", "events");
+          card.innerHTML =
+            '<img src="' + esc(ev.poster) + '" alt="Poster ' + esc(ev.title) + '" loading="lazy" />' +
+            '<div class="t"></div>' +
+            '<div class="d">📅 ' + esc(ev.dateLabel) + "</div>";
+          card.querySelector(".t").textContent = ev.title;
+          row.appendChild(card);
+        });
+      }
+
+      function renderHomeMembers() {
+        var row = document.getElementById("homeMembers");
+        if (!row) return;
+        row.innerHTML = "";
+        MEMBERS.forEach(function (m) {
+          var card = document.createElement("article");
+          card.className = "member-hcard";
+          var initial = m.name.trim().charAt(0).toUpperCase() || "?";
+          var thumb = m.photoLink ? driveThumb(m.photoLink) : "";
+          var avatarHTML = thumb
+            ? '<img class="avatar avatar-img" src="' + esc(thumb) + '" alt="Ảnh đại diện của ' + esc(m.name) + '" loading="lazy" />'
+            : '<span class="avatar ' + (m.gender === "F" ? "f" : "m") + '" aria-hidden="true">' + esc(initial) + "</span>";
+          var sub = m.rating != null ? "Điểm " + fmt(m.rating) : (m.club ? esc(m.club) : "Chờ BTC chấm điểm");
+          card.innerHTML =
+            avatarHTML +
+            '<div class="n"></div>' +
+            '<div class="c">' + sub + "</div>";
+          card.querySelector(".n").textContent = m.name;
+          var avatarImg = card.querySelector(".avatar-img");
+          if (avatarImg) {
+            avatarImg.addEventListener("error", function () {
+              var span = document.createElement("span");
+              span.className = "avatar " + (m.gender === "F" ? "f" : "m");
+              span.setAttribute("aria-hidden", "true");
+              span.textContent = initial;
+              avatarImg.replaceWith(span);
+            });
+          }
+          row.appendChild(card);
+        });
+      }
+
+      /* Tu cuon ngang: chay lien tuc, ro rang; dung 5 giay khi cham/cuon tay. */
+      function autoScrollRows() {
+        document.querySelectorAll(".hscroll").forEach(function (row) {
+          var pausedUntil = 0;
+          function pause(ms) { pausedUntil = Date.now() + ms; }
+          row.addEventListener("pointerdown", function () { pause(5000); });
+          row.addEventListener("touchstart", function () { pause(5000); }, { passive: true });
+          row.addEventListener("wheel", function () { pause(5000); }, { passive: true });
+          setInterval(function () {
+            if (Date.now() > pausedUntil && !document.hidden) {
+              row.scrollLeft += 2;
+              if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) row.scrollLeft = 0;
+            }
+          }, 30);
+        });
+      }
+
       renderMembers();
+      renderHomeEvents();
+      renderHomeMembers();
+      autoScrollRows();
     </script>
   </body>
 </html>
