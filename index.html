@@ -614,7 +614,7 @@
           <p class="tab-desc">Đây là nơi ban tổ chức công bố các giải đấu và buổi giao lưu cho cộng đồng Pickleball Cam Lâm. Anh chị em xem thể lệ, bấm vào từng giải để ghi danh tham gia.</p>
         </div>
 
-        <div style="margin-top:16px">
+        <div id="event-boboy" style="margin-top:16px">
           <img src="https://drive.google.com/thumbnail?id=1-xkCZx8Ta3BfOsiaiWDeCZs7oKdy6QDZ&amp;sz=w1600" alt="Poster Giải Pickleball Bo&amp;Boy — Chào năm mới 2027, ngày 26/12/2026" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--border)" />
           <p style="margin:10px 4px 0;font-size:14px;color:var(--dim);line-height:1.6">Giải Pickleball Bo&amp;Boy — Chào năm mới 2027 (Lần 3 • Năm 2026), ngày 26/12/2026 tại sân Pickleball Bo&amp;Boy, Cam Lâm, Khánh Hòa.</p>
         </div>
@@ -632,7 +632,7 @@
           <a href="https://zaloapp.com/qr/g/2auf2cvrzn47nsasuori?src=qr" target="_blank" rel="noopener" class="cta-ball shadow-sm" style="display:inline-block;margin-top:14px;text-decoration:none">💬 Vào nhóm Zalo “VĐV Bo&amp;Boy 2027”</a>
         </div>
 
-        <div style="margin-top:16px">
+        <div id="event-camlam" style="margin-top:16px">
           <img src="https://drive.google.com/thumbnail?id=1pvZut3e0N0jeTOMVk7IKopoS3bzQZbw9&amp;sz=w1600" alt="Poster Giải Pickleball Cam Lâm 2026 — sắp diễn ra tháng 12/2026" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--border)" />
           <p style="margin:10px 4px 0;font-size:14px;color:var(--dim);line-height:1.6">Giải Pickleball Cam Lâm 2026 — sắp diễn ra tháng 12/2026. Thể lệ và đăng ký cặp đấu sẽ được Ban tổ chức cập nhật tại đây.</p>
         </div>
@@ -804,8 +804,15 @@
       tabBtns.forEach(function (b) {
         b.addEventListener("click", function () { goTab(b.getAttribute("data-tab")); });
       });
-      document.querySelectorAll("[data-goto]").forEach(function (b) {
-        b.addEventListener("click", function () { goTab(b.getAttribute("data-goto")); });
+      document.addEventListener("click", function (e) {
+        var t = e.target.closest("[data-goto]");
+        if (!t) return;
+        goTab(t.getAttribute("data-goto"));
+        var evId = t.getAttribute("data-event");
+        if (evId) {
+          var el = document.getElementById("event-" + evId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
 
       /* ---------------- Mục Thành viên ---------------- */
@@ -1050,12 +1057,14 @@
       // Danh sách giải (xếp theo ngày diễn ra: giải sắp diễn ra trước nằm trước).
       var EVENTS = [
         {
+          id: "boboy",
           title: "Giải Pickleball Bo&Boy — Chào năm mới 2027",
           date: "2026-12-26",
           dateLabel: "26/12/2026",
           poster: "https://drive.google.com/thumbnail?id=1-xkCZx8Ta3BfOsiaiWDeCZs7oKdy6QDZ&sz=w800"
         },
         {
+          id: "camlam",
           title: "Giải Pickleball Cam Lâm 2026",
           date: "2026-12-31",
           dateLabel: "Tháng 12/2026 — Sắp diễn ra",
@@ -1071,6 +1080,7 @@
           var card = document.createElement("article");
           card.className = "event-hcard";
           card.setAttribute("data-goto", "events");
+          card.setAttribute("data-event", ev.id);
           card.innerHTML =
             '<img src="' + esc(ev.poster) + '" alt="Poster ' + esc(ev.title) + '" loading="lazy" />' +
             '<div class="t"></div>' +
