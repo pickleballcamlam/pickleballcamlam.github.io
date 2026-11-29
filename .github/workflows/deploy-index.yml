@@ -1,0 +1,27 @@
+name: Deploy index.html cap nhat
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiem tra file demo
+        run: |
+          test -f demo-trang-dang-ky-cap-dau.html
+          test -f index.html
+          test $(stat -c%s demo-trang-dang-ky-cap-dau.html) -gt 4000000
+          grep -qi "thái phụng" demo-trang-dang-ky-cap-dau.html
+      - name: Thay index.html bang file demo
+        run: |
+          git config user.name "pickleballcamlam"
+          git config user.email "pickleballcamlam@users.noreply.github.com"
+          git rm index.html
+          git mv demo-trang-dang-ky-cap-dau.html index.html
+          git rm .github/workflows/deploy-index.yml
+          git add -A
+          git status --short
+          git commit -m "Cap nhat 57 thanh vien - them nguyen thai phung"
+          git push origin main
