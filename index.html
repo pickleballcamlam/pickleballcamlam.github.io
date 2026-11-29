@@ -270,22 +270,22 @@
 
       /* ---------- Huy hiệu điểm trình (giống app) ---------- */
       .rating-badge {
-        display: inline-flex; align-items: center; gap: 10px;
-        border-radius: 16px;
+        display: inline-flex; align-items: center; gap: 8px;
+        border-radius: 999px;
         background: var(--ball);
-        padding: 10px 16px;
+        padding: 6px 14px;
         box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
       }
-      .rating-badge .rb-label { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ball-ink); }
-      .rating-badge .rb-num { font-size: 36px; font-weight: 900; line-height: 1; color: var(--ball-ink); }
-      .rating-badge.small .rb-num { font-size: 30px; }
+      .rating-badge .rb-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ball-ink); }
+      .rating-badge .rb-num { font-size: 21px; font-weight: 900; line-height: 1; color: var(--ball-ink); font-variant-numeric: tabular-nums; }
+      .rating-badge.small .rb-num { font-size: 18px; }
       .rating-wait {
-        display: inline-flex; align-items: center;
-        border-radius: 16px;
-        border: 2px dashed var(--border);
+        display: inline-flex; align-items: center; gap: 6px;
+        border-radius: 999px;
+        border: 1.5px dashed var(--border);
         background: var(--surface);
-        padding: 12px 16px;
-        font-size: 16px; font-weight: 700; color: var(--dim);
+        padding: 6px 14px;
+        font-size: 13px; font-weight: 700; color: var(--dim);
       }
       .rating-note { margin-top: 12px; font-size: 16px; color: var(--dim); }
 
@@ -310,6 +310,13 @@
       .member-meta { margin-top: 8px; font-size: 14px; color: var(--dim); }
       .member-meta p { margin: 2px 0; }
       .member-meta a { color: var(--accent); font-weight: 600; text-decoration: none; }
+      .member-address { color: var(--text); font-weight: 600; }
+      .member-address .addr-missing { color: var(--dim); font-weight: 500; font-style: italic; }
+      .member-history { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
+      .member-history .mh-title { margin: 0; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+      .member-history ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--text); }
+      .member-history ul li { margin: 3px 0; }
+      .member-history .mh-empty { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--dim); }
       .new-tag {
         font-size: 11px; font-weight: 800;
         background: var(--surface-alt); color: var(--accent);
@@ -627,10 +634,682 @@
             <li>Dung sai nhà tài trợ: 4.8 – 0.159 | 5.3 – 0.109</li>
             <li>Giải thưởng kèm cúp + quà nhà tài trợ (nếu có)</li>
             <li>Lệ phí: <b>500.000đ / vận động viên</b></li>
-            <li>Đăng ký: liên hệ <b>0903 305 634</b></li>
+            <li>Đăng ký: liên hệ <b>0903 305 634</b> (Ms. Uyên)</li>
           </ul>
           <a href="https://zaloapp.com/qr/g/2auf2cvrzn47nsasuori?src=qr" target="_blank" rel="noopener" class="cta-ball shadow-sm" style="display:inline-block;margin-top:14px;text-decoration:none">💬 Vào nhóm Zalo “VĐV Bo&amp;Boy 2027”</a>
         </div>
+
+<div class="card shadow-sm" style="margin-top:16px">
+          <h3 style="margin:0 0 10px;font-size:18px">🏓 Thi đấu</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span style="padding:8px 14px;border-radius:999px;background:var(--surface-alt);font-size:14px;font-weight:700">📋 Bảng đấu</span>
+            <span style="padding:8px 14px;border-radius:999px;background:var(--surface-alt);font-size:14px;font-weight:700">📅 Lịch thi đấu</span>
+            <span style="padding:8px 14px;border-radius:999px;background:var(--surface-alt);font-size:14px;font-weight:700">🔀 Chia bảng</span>
+            <span style="padding:8px 14px;border-radius:999px;background:var(--surface-alt);font-size:14px;font-weight:700">🏆 Kết quả</span>
+          </div>
+          <p style="margin:10px 0 0;font-size:14px;color:var(--dim)">Chưa chia bảng — sẽ cập nhật tại đây sau khi có cặp đăng ký và BTC duyệt xong.</p>
+        </div>
+<div style="margin-top:16px">
+  <h3 style="margin:0 0 4px;font-size:18px">Danh sách cặp đã đăng ký (0 cặp)</h3>
+  <p style="margin:0 0 12px;font-size:13px;color:var(--dim)">Điểm trong bảng là điểm đôi PVNA đã kiểm chứng của từng VĐV; “Tổng điểm” là tổng điểm của cả cặp. Cặp vượt trần điểm của hạng sẽ không được nhận đăng ký · Chỉ cặp “Đã duyệt” mới được chia bảng.</p>
+  <style>
+    .pairs-2col{display:grid;gap:12px;align-items:start}
+    @media(min-width:768px){.pairs-2col{grid-template-columns:1fr 1fr}}
+    .div-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+    .div-head h4{margin:0;font-size:15px}
+    .div-head .div-meta{font-size:12.5px;font-weight:600;color:var(--dim)}
+    .pair-cols{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding:0 2px 6px;border-bottom:2px solid var(--border);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+    .pair-card{padding:10px 2px;border-bottom:1px solid var(--border)}
+    .pair-card:last-child{border-bottom:0;padding-bottom:2px}
+    .pl-row{display:flex;align-items:center;gap:8px;padding:2px 0}
+    .pl-idx{width:18px;flex:none;text-align:right;font-size:13px;font-weight:800;color:var(--dim)}
+    .pl-name{flex:1;min-width:0;font-size:14.5px;font-weight:700;line-height:1.35}
+    .pl-sex{flex:none;font-size:11px;font-weight:700;color:var(--dim);background:var(--surface-alt);border-radius:999px;padding:2px 8px}
+    .pl-score{flex:none;min-width:54px;text-align:center;font-size:14px;font-weight:800;color:var(--accent);background:var(--surface-alt);border-radius:8px;padding:4px 6px;font-variant-numeric:tabular-nums}
+    .pair-foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:7px;padding-left:26px}
+    .pair-total{display:inline-flex;align-items:baseline;gap:7px;background:var(--ball);color:var(--ball-ink);border-radius:8px;padding:4px 11px}
+    .pair-total .pt-label{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    .pair-total .pt-num{font-size:17px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+    .pair-tags{display:inline-flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;font-weight:700}
+    .pair-tags .ok{color:#137333}
+    .pair-tags .wait{color:#b06000}
+  </style>
+  <div class="pairs-2col">
+  <div class="card shadow-sm">
+    <div class="div-head"><h4>🎯 Đôi hỗn hợp 4.8</h4><span class="div-meta">Trần 4,91 · 0 cặp</span></div>
+    <p class="pair-empty" style="margin-top:10px">Chưa có cặp nào đăng ký hạng này — hãy là cặp đầu tiên đăng ký nhé!</p>
+  </div>
+  <div class="card shadow-sm">
+    <div class="div-head"><h4>🎯 Đôi hỗn hợp 5.3</h4><span class="div-meta">Trần 5,36 · 0 cặp</span></div>
+    <p class="pair-empty" style="margin-top:10px">Chưa có cặp nào đăng ký hạng này — hãy là cặp đầu tiên đăng ký nhé!</p>
+  </div>
+  </div>
+</div>
+        <button type="button" class="cta-ball shadow-sm" id="togglePairBtn" aria-expanded="false" aria-controls="pair-form-2" style="margin-top:16px">🤚 Đăng ký tham gia theo cặp <span aria-hidden="true">▾</span></button>
+        <form class="form-frame shadow-sm" id="pair-form-2" style="margin-top:12px" hidden novalidate>
+          <h3>Đăng ký tham gia theo cặp</h3>
+          <p class="intro">Nhập điểm đôi PVNA + họ tên, SĐT, giới tính, địa chỉ của 2 VĐV. Hệ thống tự đối chiếu PVNA — đăng ký xong cặp ở trạng thái “Chờ BTC duyệt”. Cặp có tổng điểm vượt trần của hạng sẽ không được nhận đăng ký.</p>
+          <div class="lbl" style="margin-top:12px">Nội dung thi đấu</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="pair-cat" data-cat="1" data-name="Đôi hỗn hợp 4.8" data-cap="4.909" style="flex:1;min-width:140px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:15px;line-height:1.5">Đôi hỗn hợp 4.8<br/><span style="color:var(--dim)">Tổng điểm tối đa 4,91</span></button>
+            <button type="button" class="pair-cat" data-cat="2" data-name="Đôi hỗn hợp 5.3" data-cap="5.359" style="flex:1;min-width:140px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:15px;line-height:1.5">Đôi hỗn hợp 5.3<br/><span style="color:var(--dim)">Tổng điểm tối đa 5,36</span></button>
+          </div>
+          <div style="margin-top:16px;font-size:17px;font-weight:700">Vận động viên 1</div>
+          <label class="lbl" style="margin-top:12px" for="pf-2-p1-name">Họ tên VĐV 1 *</label>
+          <input id="pf-2-p1-name" class="input" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="name" />
+          <label class="lbl" style="margin-top:12px" for="pf-2-p1-phone">Số điện thoại VĐV 1 *</label>
+          <input id="pf-2-p1-phone" class="input" type="tel" placeholder="Ví dụ: 0905 123 456" autocomplete="tel" />
+          <div class="lbl" style="margin-top:12px">Giới tính VĐV 1 *</div>
+          <div data-gender-for="1" style="display:flex;gap:10px">
+            <button type="button" class="pair-gender" data-value="nam" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:15px">Nam</button>
+            <button type="button" class="pair-gender" data-value="nu" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:15px">Nữ</button>
+          </div>
+          <label class="lbl" style="margin-top:12px" for="pf-2-p1-address">Địa chỉ nơi cư trú VĐV 1 *</label>
+          <input id="pf-2-p1-address" class="input" placeholder="Ví dụ: Cam Đức, Cam Lâm, Khánh Hòa" />
+          <label class="lbl" style="margin-top:12px" for="pf-2-p1-pvna">Điểm PVNA (điểm đôi) của VĐV 1 *</label>
+          <input id="pf-2-p1-pvna" class="input" type="number" step="0.01" min="0" max="5" placeholder="Ví dụ: 2.88" />
+          <p class="note">Hệ thống sẽ tự tra số điện thoại này trên PVNA để đối chiếu điểm.</p>
+          <div style="margin-top:16px;font-size:17px;font-weight:700">Vận động viên 2</div>
+          <label class="lbl" style="margin-top:12px" for="pf-2-p2-name">Họ tên VĐV 2 *</label>
+          <input id="pf-2-p2-name" class="input" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="name" />
+          <label class="lbl" style="margin-top:12px" for="pf-2-p2-phone">Số điện thoại VĐV 2 *</label>
+          <input id="pf-2-p2-phone" class="input" type="tel" placeholder="Ví dụ: 0905 123 456" autocomplete="tel" />
+          <div class="lbl" style="margin-top:12px">Giới tính VĐV 2 *</div>
+          <div data-gender-for="2" style="display:flex;gap:10px">
+            <button type="button" class="pair-gender" data-value="nam" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:15px">Nam</button>
+            <button type="button" class="pair-gender" data-value="nu" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:15px">Nữ</button>
+          </div>
+          <label class="lbl" style="margin-top:12px" for="pf-2-p2-address">Địa chỉ nơi cư trú VĐV 2 *</label>
+          <input id="pf-2-p2-address" class="input" placeholder="Ví dụ: Cam Đức, Cam Lâm, Khánh Hòa" />
+          <label class="lbl" style="margin-top:12px" for="pf-2-p2-pvna">Điểm PVNA (điểm đôi) của VĐV 2 *</label>
+          <input id="pf-2-p2-pvna" class="input" type="number" step="0.01" min="0" max="5" placeholder="Ví dụ: 2.88" />
+          <p class="note">Hệ thống sẽ tự tra số điện thoại này trên PVNA để đối chiếu điểm.</p>
+          <div style="margin-top:16px;padding:12px;border-radius:12px;background:#eef3ec"><div id="pf-2-total" style="font-size:16px;font-weight:700;line-height:1.6">Tổng điểm PVNA của cặp: chưa tính được — anh/chị nhập điểm PVNA (điểm đôi) của cả 2 VĐV nhé.</div></div>
+          <p style="margin:12px 0 0;font-size:13px;color:var(--dim);line-height:1.6">Đăng ký giải = gia nhập thành viên cộng đồng. Điểm trình do BTC chấm sau.</p>
+          <p class="form-error" id="pair-error-2" role="alert" hidden></p>
+          <div class="form-actions"><button type="submit" class="btn-accent" id="pair-submit-2">🤚 Đăng ký cặp tham gia</button></div>
+          <div class="status-ok" id="pair-success-2" role="status" style="margin-top:12px" hidden></div>
+        </form>
+
+        <script>
+        (function(){
+          var btn = document.getElementById("togglePairBtn");
+          var frm = document.getElementById("pair-form-2");
+          if (btn && frm) {
+            btn.addEventListener("click", function(){
+              var open = frm.hidden;
+              frm.hidden = !open;
+              btn.setAttribute("aria-expanded", open ? "true" : "false");
+              btn.innerHTML = open ? '🤚 Đăng ký tham gia theo cặp <span aria-hidden="true">▴</span>' : '🤚 Đăng ký tham gia theo cặp <span aria-hidden="true">▾</span>';
+              if (open) frm.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          }
+        })();
+        </script>
+        <script>
+        (function(){
+          var EID = "2";
+          var form = document.getElementById("pair-form-" + EID);
+          if (!form) return;
+          var errEl = document.getElementById("pair-error-" + EID);
+          var okEl = document.getElementById("pair-success-" + EID);
+          var submitBtn = document.getElementById("pair-submit-" + EID);
+          var PVNA = "1" === "1";
+          var catBtns = form.querySelectorAll(".pair-cat");
+          var selCat = catBtns[0] || null;
+          function fmt(n){ return (Math.round(n * 100) / 100).toString().replace(".", ","); }
+          function capOf(b){ var c = parseFloat(b.getAttribute("data-cap")); return isNaN(c) ? null : c; }
+          function paintCats(){
+            catBtns.forEach(function(b){
+              var on = b === selCat;
+              b.style.border = on ? "2px solid #2e7d32" : "1px solid var(--border)";
+              b.style.background = on ? "#e8f5e9" : "#fff";
+              b.style.fontWeight = on ? "700" : "400";
+            });
+          }
+          catBtns.forEach(function(b){ b.addEventListener("click", function(){ selCat = b; paintCats(); updateTotal(); }); });
+          paintCats();
+          form.querySelectorAll(".pair-gender").forEach(function(b){
+            b.addEventListener("click", function(){
+              var wrap = b.parentElement;
+              wrap.querySelectorAll(".pair-gender").forEach(function(x){
+                x.style.border = "1px solid var(--border)"; x.style.background = "#fff"; x.style.fontWeight = "400";
+              });
+              b.style.border = "2px solid #2e7d32"; b.style.background = "#e8f5e9"; b.style.fontWeight = "700";
+              wrap.setAttribute("data-selected", b.getAttribute("data-value"));
+            });
+          });
+          var totalEl = document.getElementById("pf-" + EID + "-total");
+          function updateTotal(){
+            if (!PVNA || !totalEl) return;
+            var a = parseFloat(document.getElementById("pf-" + EID + "-p1-pvna").value);
+            var b = parseFloat(document.getElementById("pf-" + EID + "-p2-pvna").value);
+            var cap = selCat ? capOf(selCat) : null;
+            if (isNaN(a) || isNaN(b)) {
+              totalEl.textContent = "Tổng điểm PVNA của cặp: chưa tính được — anh/chị nhập điểm PVNA (điểm đôi) của cả 2 VĐV nhé. Khi tra được điểm thật trên PVNA, tổng sẽ tính theo điểm thật" + (cap !== null ? " (trần của hạng mục này: " + fmt(cap) + ")." : ".");
+              return;
+            }
+            var t = Math.round((a + b) * 100) / 100;
+            var over = cap !== null && t > cap;
+            totalEl.innerHTML = "Tổng điểm PVNA của cặp: <b>" + fmt(t) + "</b>" + (cap !== null ? " (trần của hạng mục này: " + fmt(cap) + ")" : "") + (over ? ' <span style="color:#b3261e">⛔ Vượt trần — hệ thống không nhận đăng ký cặp vượt trần. Anh/chị chọn hạng cao hơn hoặc ghép cặp khác nhé.</span>' : "");
+          }
+          ["pf-" + EID + "-p1-pvna", "pf-" + EID + "-p2-pvna"].forEach(function(id){
+            var el = document.getElementById(id);
+            if (el) el.addEventListener("input", updateTotal);
+          });
+          updateTotal();
+          function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+          function genderOf(n){
+            var wrap = form.querySelector('[data-gender-for="' + n + '"]');
+            return wrap ? (wrap.getAttribute("data-selected") || "") : "";
+          }
+          form.addEventListener("submit", function(e){
+            e.preventDefault();
+            errEl.hidden = true; okEl.hidden = true;
+            if (!selCat) { errEl.textContent = "Anh/chị chọn nội dung thi đấu trước nhé."; errEl.hidden = false; return; }
+            var d = { form: "pair", eventId: parseInt(EID, 10), categoryId: parseInt(selCat.getAttribute("data-cat"), 10), categoryName: selCat.getAttribute("data-name") || "" };
+            for (var n = 1; n <= 2; n++) {
+              var name = val("pf-" + EID + "-p" + n + "-name");
+              var phone = val("pf-" + EID + "-p" + n + "-phone").replace(/[^0-9]/g, "");
+              var gender = genderOf(n);
+              var addr = val("pf-" + EID + "-p" + n + "-address");
+              if (!name) { errEl.textContent = "Thiếu họ tên VĐV " + n + "."; errEl.hidden = false; return; }
+              if (!/^0[0-9]{8,10}$/.test(phone)) { errEl.textContent = "Số điện thoại VĐV " + n + " chưa đúng (10 số, bắt đầu bằng 0)."; errEl.hidden = false; return; }
+              if (!gender) { errEl.textContent = "Anh/chị chọn giới tính VĐV " + n + " nhé."; errEl.hidden = false; return; }
+              if (!addr) { errEl.textContent = "Thiếu địa chỉ nơi cư trú VĐV " + n + "."; errEl.hidden = false; return; }
+              d["player" + n + "Name"] = name;
+              d["player" + n + "Phone"] = phone;
+              d["player" + n + "Gender"] = gender;
+              d["player" + n + "Address"] = addr;
+              if (PVNA) {
+                var pv = parseFloat(val("pf-" + EID + "-p" + n + "-pvna"));
+                if (isNaN(pv) || pv < 0 || pv > 5) { errEl.textContent = "Điểm PVNA của VĐV " + n + " chưa đúng (0 – 5)."; errEl.hidden = false; return; }
+                d["player" + n + "PvnaRating"] = pv;
+              }
+            }
+            if (PVNA) {
+              var capNow = capOf(selCat);
+              var totNow = Math.round(((d.player1PvnaRating || 0) + (d.player2PvnaRating || 0)) * 100) / 100;
+              if (capNow !== null && totNow > capNow) {
+                errEl.textContent = "⛔ Tổng điểm PVNA của cặp là " + fmt(totNow) + " — vượt trần " + fmt(capNow) + " của hạng " + (selCat.getAttribute("data-name") || "") + ". Hệ thống không nhận đăng ký cặp vượt trần; anh/chị chọn hạng cao hơn hoặc ghép cặp khác nhé.";
+                errEl.hidden = false;
+                errEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+              }
+            }
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Đang gửi đăng ký...";
+            fetch("https://script.google.com/macros/s/AKfycbxf2UFn4ZHM8BNRnQNvIpEtHZFwKfwp1z3-gSAEzrFccegWMUw64zCI3fdy6gyS0xtV/exec", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })
+              .then(function(res){ return res.json().catch(function(){ return null; }).then(function(data){
+                if (!data || data.ok !== true) { var t = data && (data.error || data.message) ? " (" + (data.error || data.message) + ")" : ""; throw new Error("server" + t); }
+                return data;
+              }); })
+              .then(function(){
+                form.reset();
+                form.querySelectorAll(".pair-gender").forEach(function(x){ x.style.border = "1px solid var(--border)"; x.style.background = "#fff"; x.style.fontWeight = "400"; });
+                form.querySelectorAll("[data-gender-for]").forEach(function(w){ w.removeAttribute("data-selected"); });
+                paintCats(); updateTotal();
+                okEl.textContent = "✅ Đã gửi đăng ký! Cặp của anh/chị đang ở trạng thái “Chờ BTC duyệt” — BTC duyệt rồi cặp mới vào danh sách thi đấu. Anh/chị theo dõi danh sách cặp phía trên nhé.";
+                okEl.hidden = false;
+                okEl.scrollIntoView({ behavior: "smooth", block: "start" });
+              })
+              .catch(function(){
+                errEl.textContent = "Đăng ký chưa thành công — có thể do mạng chập chờn hoặc máy chủ đang bận. Anh/chị kiểm tra lại kết nối rồi bấm “Đăng ký cặp tham gia” thử lại nhé. Thông tin đã nhập vẫn còn nguyên, không bị mất.";
+                errEl.hidden = false;
+                errEl.scrollIntoView({ behavior: "smooth", block: "center" });
+              })
+              .then(function(){ submitBtn.disabled = false; submitBtn.textContent = "🤚 Đăng ký cặp tham gia"; });
+          });
+        })();
+        </script>
+
+        <!-- BTC-REVIEW-START:2 -->
+        <div class="card shadow-sm" id="btc-review-boboy" data-event-id="2" style="margin-top:16px">
+          <h3 style="margin:0 0 8px;font-size:18px">🔒 BTC duyệt cặp — Giải Bo&amp;Boy</h3>
+          <p style="margin:0 0 12px;font-size:14px;color:var(--dim);line-height:1.6">Khu vực riêng của Ban tổ chức. Chỉ người có số điện thoại và mã duyệt do anh Tony cấp mới vào được.</p>
+          <div id="btc-login-2">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="btc-phone-2" type="tel" inputmode="tel" placeholder="Số điện thoại BTC" autocomplete="off" style="flex:1 1 160px;min-width:0;padding:10px 12px;font-size:15px;border:1px solid var(--border);border-radius:10px" />
+              <input id="btc-code-2" type="password" inputmode="numeric" placeholder="Mã duyệt" autocomplete="off" style="flex:1 1 120px;min-width:0;padding:10px 12px;font-size:15px;border:1px solid var(--border);border-radius:10px" />
+              <button type="button" id="btc-login-btn-2" class="cta-ball shadow-sm" style="border:0;cursor:pointer">Đăng nhập</button>
+            </div>
+            <p id="btc-login-msg-2" style="margin:8px 0 0;font-size:14px;color:#b3261e" hidden></p>
+          </div>
+          <div id="btc-panel-2" hidden>
+            <p style="margin:0 0 10px;font-size:15px">Xin chào <b id="btc-name-2"></b> <button type="button" id="btc-logout-2" style="background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;font-size:14px">Đăng xuất</button></p>
+            <p id="btc-status-2" style="margin:0 0 10px;font-size:14px;color:var(--dim)"></p>
+            <button type="button" id="btc-reload-2" hidden style="margin:0 0 10px;padding:9px 14px;font-size:14px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer">↻ Tải lại danh sách</button>
+            <div id="btc-pairs-2"></div>
+            <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:14px">
+              <button type="button" id="btc-add-toggle-2" aria-expanded="false" aria-controls="btc-add-2" style="width:100%;padding:11px 14px;font-size:15px;font-weight:700;border:1px dashed var(--border);border-radius:10px;background:var(--surface-alt);color:var(--text);cursor:pointer">➕ Đăng ký bổ sung cặp (BTC nhập tay)</button>
+              <div id="btc-add-2" hidden style="margin-top:12px">
+                <p style="margin:0 0 10px;font-size:14px;color:var(--dim);line-height:1.6">Dành cho BTC nhập bổ sung (ví dụ cặp đăng ký trực tiếp tại sân): <b style="color:var(--text)">không kiểm chứng PVNA, không xét vượt trần</b>. Cặp thêm vào sẽ nằm trong danh sách chờ duyệt ở trên.</p>
+                <div class="lbl">Nội dung thi đấu *</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" class="btc-add-cat" data-cat="1" data-name="Đôi hỗn hợp 4.8" style="flex:1;min-width:130px;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px">Đôi hỗn hợp 4.8</button>
+                  <button type="button" class="btc-add-cat" data-cat="2" data-name="Đôi hỗn hợp 5.3" style="flex:1;min-width:130px;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px">Đôi hỗn hợp 5.3</button>
+                </div>
+                <div style="margin-top:14px;font-size:15px;font-weight:700">Vận động viên 1</div>
+                <label class="lbl" style="margin-top:8px" for="btc-add-p1-name">Họ tên VĐV 1 *</label>
+                <input id="btc-add-p1-name" class="input" placeholder="Họ tên VĐV 1" autocomplete="off" />
+                <label class="lbl" style="margin-top:10px" for="btc-add-p1-phone">Số điện thoại VĐV 1 *</label>
+                <input id="btc-add-p1-phone" class="input" type="tel" placeholder="Ví dụ: 0905 123 456" autocomplete="off" />
+                <div class="lbl" style="margin-top:10px">Giới tính VĐV 1 *</div>
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="btc-add-gender" data-player="1" data-value="nam" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px">Nam</button>
+                  <button type="button" class="btc-add-gender" data-player="1" data-value="nu" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px">Nữ</button>
+                </div>
+                <label class="lbl" style="margin-top:10px" for="btc-add-p1-pvna">Điểm đôi PVNA của VĐV 1 (không bắt buộc — không kiểm chứng)</label>
+                <input id="btc-add-p1-pvna" class="input" type="number" step="0.01" min="0" max="5" placeholder="Để trống nếu chưa có" />
+                <div style="margin-top:14px;font-size:15px;font-weight:700">Vận động viên 2</div>
+                <label class="lbl" style="margin-top:8px" for="btc-add-p2-name">Họ tên VĐV 2 *</label>
+                <input id="btc-add-p2-name" class="input" placeholder="Họ tên VĐV 2" autocomplete="off" />
+                <label class="lbl" style="margin-top:10px" for="btc-add-p2-phone">Số điện thoại VĐV 2 *</label>
+                <input id="btc-add-p2-phone" class="input" type="tel" placeholder="Ví dụ: 0905 123 456" autocomplete="off" />
+                <div class="lbl" style="margin-top:10px">Giới tính VĐV 2 *</div>
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="btc-add-gender" data-player="2" data-value="nam" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px">Nam</button>
+                  <button type="button" class="btc-add-gender" data-player="2" data-value="nu" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px">Nữ</button>
+                </div>
+                <label class="lbl" style="margin-top:10px" for="btc-add-p2-pvna">Điểm đôi PVNA của VĐV 2 (không bắt buộc — không kiểm chứng)</label>
+                <input id="btc-add-p2-pvna" class="input" type="number" step="0.01" min="0" max="5" placeholder="Để trống nếu chưa có" />
+                <p id="btc-add-msg-2" style="margin:10px 0 0;font-size:14px" hidden></p>
+                <button type="button" id="btc-add-submit-2" class="btn-accent" style="margin-top:12px;width:100%">➕ Thêm cặp bổ sung</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script>
+        (function () {
+          var BLOCK = document.getElementById("btc-review-boboy");
+          if (!BLOCK) return;
+          var EVENT_ID = BLOCK.getAttribute("data-event-id") || "2";
+          var EXEC_URL = "https://script.google.com/macros/s/AKfycbxf2UFn4ZHM8BNRnQNvIpEtHZFwKfwp1z3-gSAEzrFccegWMUw64zCI3fdy6gyS0xtV/exec";
+          var SKEY = "btc_session_" + EVENT_ID;
+          var $ = function (id) { return document.getElementById(id); };
+          function esc(s) {
+            return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+          }
+          function getSession() {
+            try { return JSON.parse(sessionStorage.getItem(SKEY) || "null"); } catch (e) { return null; }
+          }
+          function setSession(v) {
+            try {
+              if (v) sessionStorage.setItem(SKEY, JSON.stringify(v));
+              else sessionStorage.removeItem(SKEY);
+            } catch (e) {}
+          }
+          // Máy chủ Google (Apps Script) thỉnh thoảng chập chờn theo đợt và có lúc
+          // phản hồi rất chậm (khởi động nguội + đọc Sheet): một lần gọi lỗi mạng
+          // không có nghĩa là máy chủ chết, và một lần gọi treo quá 20 giây vẫn có
+          // thể thành công nếu chờ lâu hơn. Mọi lần gọi đều tự thử lại tối đa 5 lần,
+          // mỗi lần chờ tối đa 30 giây, giãn cách tăng dần; chỉ bỏ cuộc khi đã có câu
+          // trả lời JSON rõ ràng từ máy chủ (đúng/sai thông tin) hoặc hết số lần thử.
+          var RETRY_DELAYS = [2000, 4000, 7000, 10000];
+          var MAX_TRIES = 5;
+          var TRY_TIMEOUT_MS = 30000;
+          function delay(ms) {
+            return new Promise(function (resolve) { setTimeout(resolve, ms); });
+          }
+          function fetchWithTimeout(url, options) {
+            if (typeof AbortController === "undefined") return fetch(url, options);
+            try {
+              var controller = new AbortController();
+              var opts = {};
+              for (var k in options) opts[k] = options[k];
+              opts.signal = controller.signal;
+              var timer = setTimeout(function () { controller.abort(); }, TRY_TIMEOUT_MS);
+              return fetch(url, opts).then(function (res) {
+                clearTimeout(timer);
+                return res;
+              }, function (err) {
+                clearTimeout(timer);
+                throw err;
+              });
+            } catch (e) {
+              return fetch(url, options);
+            }
+          }
+          function parseJSONResponse(text) {
+            var data = null;
+            try { data = JSON.parse(text); } catch (e) { data = null; }
+            // Trang lỗi HTML của Google hoặc phản hồi rỗng = máy chủ chưa trả lời
+            // thật, coi như lỗi tạm thời để thử lại.
+            if (!data || typeof data.ok === "undefined") throw new Error("bad-response");
+            // Phản hồi mặc định của doGet ({ok:true, service:...}) nghĩa là máy chủ
+            // chưa hỗ trợ đường truyền này — không phải kết quả thật của yêu cầu,
+            // tuyệt đối không được coi là thành công.
+            if (typeof data.service !== "undefined") throw new Error("unsupported-transport");
+            return data;
+          }
+          function fetchJSON(url, options, onRetry) {
+            var attempt = 0;
+            function once() {
+              attempt++;
+              return fetchWithTimeout(url, options)
+                .then(function (res) { return res.text(); })
+                .then(parseJSONResponse)
+                .catch(function (err) {
+                  if (err && err.message === "unsupported-transport") throw err;
+                  if (attempt >= MAX_TRIES) throw err;
+                  if (onRetry) onRetry(attempt + 1, MAX_TRIES);
+                  return delay(RETRY_DELAYS[Math.min(attempt - 1, RETRY_DELAYS.length - 1)]).then(once);
+                });
+            }
+            return once();
+          }
+          function postJSON(payload, onRetry, noGetFallback) {
+            var postReq = fetchJSON(EXEC_URL + "?t=" + Date.now(), {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            }, onRetry);
+            if (noGetFallback) return postReq;
+            // Đường dự phòng: POST tới Apps Script luôn phải qua một bước chuyển
+            // hướng 302 rồi mới tới được nội dung trả lời — bước chuyển hướng này
+            // là chỗ hay rớt nhất trên mạng điện thoại chập chờn (đây là nguyên
+            // nhân "chưa kết nối được" dù máy chủ vẫn sống). Nếu POST rớt hẳn,
+            // gửi lại nguyên dữ liệu bằng GET qua tham số "payload" (máy chủ có
+            // nhánh doGet đọc tham số này). Máy chủ chưa có nhánh đó thì phản hồi
+            // mặc định bị parseJSONResponse chặn lại và báo lỗi như cũ — không
+            // bao giờ báo thành công ảo.
+            return postReq.catch(function (err) {
+              if (err && err.message === "unsupported-transport") throw err;
+              var url = EXEC_URL + "?payload=" + encodeURIComponent(JSON.stringify(payload)) + "&t=" + Date.now();
+              return fetchJSON(url, { method: "GET" }, onRetry);
+            });
+          }
+          function getJSON(url, onRetry) {
+            return fetchJSON(url, { method: "GET" }, onRetry);
+          }
+          // Gọi nhẹ một lần GET khi khu BTC sắp được dùng tới để máy chủ Apps
+          // Script "khởi động" sẵn (tránh khởi động nguội ở ngay lần đăng nhập),
+          // tối đa 1 lần mỗi phút. Lỗi thì thôi, không hiện gì cho người dùng.
+          var lastWarm = 0;
+          function warmUp() {
+            var now = Date.now();
+            if (now - lastWarm < 60000) return;
+            lastWarm = now;
+            try {
+              fetchWithTimeout(EXEC_URL + "?action=ping&t=" + now, { method: "GET" })
+                .then(function (res) { return res.text(); })
+                .catch(function () {});
+            } catch (e) {}
+          }
+          function loginMsg(t, kind) {
+            var m = $("btc-login-msg-" + EVENT_ID);
+            if (t) {
+              m.textContent = t;
+              m.style.color = kind === "info" ? "var(--dim)" : "#b3261e";
+              m.hidden = false;
+            } else { m.hidden = true; }
+          }
+          function showLogin() {
+            $("btc-login-" + EVENT_ID).hidden = false;
+            $("btc-panel-" + EVENT_ID).hidden = true;
+          }
+          function showPanel(name) {
+            $("btc-login-" + EVENT_ID).hidden = true;
+            $("btc-panel-" + EVENT_ID).hidden = false;
+            $("btc-name-" + EVENT_ID).textContent = name;
+          }
+          function playerLine(p, label) {
+            var pvna = esc(p.pvnaEntered == null ? "" : p.pvnaEntered);
+            var real = esc(p.pvnaReal == null ? "" : p.pvnaReal);
+            var verified = (p.pvnaReal != null && String(p.pvnaEntered) === String(p.pvnaReal));
+            var chip = verified
+              ? '<span style="color:#137333">✓ Đã kiểm chứng ' + real + "</span>"
+              : (p.pvnaReal != null
+                ? '<span style="color:#b3261e">⚠ Điểm thật PVNA: ' + real + "</span>"
+                : '<span style="color:#b06000">Chưa có trên PVNA — BTC kiểm tra tay</span>');
+            return "<div style=\"margin-top:6px\"><b>" + label + ":</b> " + esc(p.name) + " (" + esc(p.gender || "") + ") — " + esc(p.phone) +
+              "<br/>Điểm PVNA đã nhập: <b>" + pvna + "</b> — " + chip +
+              "<br/>Địa chỉ: " + esc(p.address || "—") +
+              ' <a href="https://pickleballvna.org/players?search=' + encodeURIComponent(p.phone) + '" target="_blank" rel="noopener">Soi PVNA</a></div>';
+          }
+          function renderPairs(pairs) {
+            var box = $("btc-pairs-" + EVENT_ID);
+            var st = $("btc-status-" + EVENT_ID);
+            if (!pairs.length) {
+              st.textContent = "Hiện không có cặp nào chờ duyệt.";
+              box.innerHTML = "";
+              return;
+            }
+            st.textContent = "Có " + pairs.length + " cặp chờ duyệt.";
+            box.innerHTML = pairs.map(function (pr) {
+              var over = Number(pr.total) > Number(pr.cap);
+              return '<div data-pair="' + esc(pr.pairId) + '" style="border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px">' +
+                "<div style=\"font-size:15px\"><b>" + esc(pr.category) + "</b> — Tổng điểm: <b style=\"" + (over ? "color:#b3261e" : "") + "\">" + esc(pr.total) + " / trần " + esc(pr.cap) + "</b>" + (over ? ' <span style="color:#b3261e">⚠ Vượt trần</span>' : "") + "</div>" +
+                playerLine(pr.p1, "VĐV 1") + playerLine(pr.p2, "VĐV 2") +
+                (pr.flags ? "<div style=\"margin-top:6px;font-size:14px;color:#b06000\">⚠ " + esc(pr.flags) + "</div>" : "") +
+                '<div class="btc-reason" hidden style="margin-top:10px"><input type="text" placeholder="Lý do không duyệt (bắt buộc)" style="width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--border);border-radius:10px" /></div>' +
+                '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">' +
+                '<button type="button" class="btc-approve" style="flex:1;padding:10px 12px;font-size:15px;border:0;border-radius:10px;background:#137333;color:#fff;cursor:pointer">✓ Duyệt cặp này</button>' +
+                '<button type="button" class="btc-reject" style="flex:1;padding:10px 12px;font-size:15px;border:1px solid #b3261e;border-radius:10px;background:#fff;color:#b3261e;cursor:pointer">✕ Không duyệt</button>' +
+                "</div>" +
+                '<p class="btc-pair-msg" style="margin:8px 0 0;font-size:14px;color:#b3261e" hidden></p>' +
+                "</div>";
+            }).join("");
+            var cards = box.querySelectorAll("[data-pair]");
+            Array.prototype.forEach.call(cards, function (card) {
+              var pairId = card.getAttribute("data-pair");
+              var msg = card.querySelector(".btc-pair-msg");
+              function pairMsg(t) { if (t) { msg.textContent = t; msg.hidden = false; } else { msg.hidden = true; } }
+              card.querySelector(".btc-approve").addEventListener("click", function () {
+                pairMsg("");
+                decide(pairId, "approve", "", card);
+              });
+              card.querySelector(".btc-reject").addEventListener("click", function () {
+                var wrap = card.querySelector(".btc-reason");
+                var input = wrap.querySelector("input");
+                if (wrap.hidden) { wrap.hidden = false; input.focus(); return; }
+                var reason = input.value.trim();
+                if (!reason) { pairMsg("Ghi lý do không duyệt rồi mới gửi nhé."); input.focus(); return; }
+                pairMsg("");
+                decide(pairId, "reject", reason, card);
+              });
+            });
+          }
+          function decide(pairId, decision, reason, card) {
+            var sess = getSession();
+            if (!sess) { showLogin(); loginMsg("Phiên đăng nhập hết hạn, đăng nhập lại nhé."); return; }
+            var btns = card.querySelectorAll("button");
+            Array.prototype.forEach.call(btns, function (b) { b.disabled = true; });
+            var msgEl = card.querySelector(".btc-pair-msg");
+            postJSON({ action: "btcSubmitDecision", token: sess.token, eventId: EVENT_ID, pairId: pairId, decision: decision, reason: reason }, function (nextTry, maxTries) {
+              msgEl.textContent = "Mạng chập chờn — đang gửi lại lần " + nextTry + "/" + maxTries + "…";
+              msgEl.hidden = false;
+            })
+              .then(function (data) {
+                if (!data || data.ok !== true) throw new Error((data && data.error) || "server");
+                loadPairs();
+              })
+              .catch(function (err) {
+                Array.prototype.forEach.call(btns, function (b) { b.disabled = false; });
+                var m = card.querySelector(".btc-pair-msg");
+                m.textContent = err && err.message === "already-decided"
+                  ? "Cặp này đã có quyết định rồi."
+                  : "Chưa gửi được, thử lại nhé. (" + (err && err.message ? err.message : "lỗi mạng") + ")";
+                m.hidden = false;
+              });
+          }
+          function loadPairs() {
+            var sess = getSession();
+            if (!sess) { showLogin(); return; }
+            var st = $("btc-status-" + EVENT_ID);
+            var reloadBtn = $("btc-reload-" + EVENT_ID);
+            reloadBtn.hidden = true;
+            st.textContent = "Đang tải cặp chờ duyệt...";
+            getJSON(EXEC_URL + "?action=btcListPending&eventId=" + encodeURIComponent(EVENT_ID) + "&token=" + encodeURIComponent(sess.token), function (nextTry, maxTries) {
+              st.textContent = "Máy chủ phản hồi chậm — đang thử tải lại lần " + nextTry + "/" + maxTries + "…";
+            })
+              .then(function (data) {
+                if (!data || data.ok !== true) {
+                  if (data && data.error === "need-login") {
+                    setSession(null); showLogin();
+                    loginMsg("Phiên đăng nhập hết hạn, đăng nhập lại nhé.");
+                    return;
+                  }
+                  throw new Error((data && data.error) || "server");
+                }
+                renderPairs(data.pairs || []);
+              })
+              .catch(function () {
+                st.textContent = "Chưa tải được danh sách cặp (đã thử " + MAX_TRIES + " lần). Máy chủ đang chập chờn — bấm “Tải lại danh sách” để thử tiếp nhé.";
+                reloadBtn.hidden = false;
+              });
+          }
+          $("btc-login-btn-" + EVENT_ID).addEventListener("click", function () {
+            var phone = $("btc-phone-" + EVENT_ID).value.trim();
+            var code = $("btc-code-" + EVENT_ID).value.trim();
+            if (!phone || !code) { loginMsg("Nhập số điện thoại và mã duyệt nhé."); return; }
+            var btn = $("btc-login-btn-" + EVENT_ID);
+            var btnLabel = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = "Đang kết nối…";
+            warmUp();
+            loginMsg("Đang kết nối máy chủ…", "info");
+            postJSON({ action: "btcLogin", phone: phone, code: code }, function (nextTry, maxTries) {
+              loginMsg("Máy chủ phản hồi chậm — đang thử lại lần " + nextTry + "/" + maxTries + "…", "info");
+            })
+              .then(function (data) {
+                btn.disabled = false;
+                btn.textContent = btnLabel;
+                if (!data || data.ok !== true) {
+                  loginMsg(data && data.error === "locked-try-later"
+                    ? "Sai nhiều lần quá, chờ 15 phút rồi thử lại nhé."
+                    : "SĐT hoặc mã chưa đúng, kiểm tra lại nhé.");
+                  return;
+                }
+                loginMsg("");
+                setSession({ token: data.token, name: data.name });
+                showPanel(data.name);
+                loadPairs();
+              })
+              .catch(function () {
+                btn.disabled = false;
+                btn.textContent = btnLabel;
+                loginMsg("Chưa kết nối được máy chủ sau " + MAX_TRIES + " lần thử — máy chủ Google đang chập chờn lúc này. Chờ khoảng 1 phút rồi bấm Đăng nhập lại nhé.");
+              });
+          });
+          $("btc-reload-" + EVENT_ID).addEventListener("click", function () { loadPairs(); });
+          $("btc-code-" + EVENT_ID).addEventListener("keydown", function (e) {
+            if (e.key === "Enter") $("btc-login-btn-" + EVENT_ID).click();
+          });
+          $("btc-logout-" + EVENT_ID).addEventListener("click", function () {
+            setSession(null); showLogin(); loginMsg("");
+          });
+          // ---- Đăng ký bổ sung cặp (BTC nhập tay): không kiểm chứng PVNA, không xét vượt trần ----
+          var addToggle = $("btc-add-toggle-" + EVENT_ID);
+          var addBox = $("btc-add-" + EVENT_ID);
+          var addMsgEl = $("btc-add-msg-" + EVENT_ID);
+          var addCat = null;
+          var addGender = { "1": "", "2": "" };
+          function addMsgShow(t, ok) {
+            if (!addMsgEl) return;
+            if (t) { addMsgEl.textContent = t; addMsgEl.style.color = ok ? "#137333" : "#b3261e"; addMsgEl.hidden = false; }
+            else { addMsgEl.hidden = true; }
+          }
+          if (addToggle && addBox) {
+            addToggle.addEventListener("click", function () {
+              var open = addBox.hidden;
+              addBox.hidden = !open;
+              addToggle.setAttribute("aria-expanded", open ? "true" : "false");
+            });
+          }
+          Array.prototype.forEach.call(BLOCK.querySelectorAll(".btc-add-cat"), function (b) {
+            b.addEventListener("click", function () {
+              addCat = b;
+              Array.prototype.forEach.call(BLOCK.querySelectorAll(".btc-add-cat"), function (x) {
+                var on = x === b;
+                x.style.border = on ? "2px solid #2e7d32" : "1px solid var(--border)";
+                x.style.background = on ? "#e8f5e9" : "#fff";
+                x.style.fontWeight = on ? "700" : "400";
+              });
+            });
+          });
+          Array.prototype.forEach.call(BLOCK.querySelectorAll(".btc-add-gender"), function (b) {
+            b.addEventListener("click", function () {
+              var p = b.getAttribute("data-player");
+              addGender[p] = b.getAttribute("data-value");
+              Array.prototype.forEach.call(BLOCK.querySelectorAll('.btc-add-gender[data-player="' + p + '"]'), function (x) {
+                var on = x === b;
+                x.style.border = on ? "2px solid #2e7d32" : "1px solid var(--border)";
+                x.style.background = on ? "#e8f5e9" : "#fff";
+                x.style.fontWeight = on ? "700" : "400";
+              });
+            });
+          });
+          var addSubmit = $("btc-add-submit-" + EVENT_ID);
+          if (addSubmit) addSubmit.addEventListener("click", function () {
+            var sess = getSession();
+            if (!sess) { showLogin(); loginMsg("Phiên đăng nhập hết hạn, đăng nhập lại nhé."); return; }
+            addMsgShow("");
+            if (!addCat) { addMsgShow("Chọn nội dung thi đấu cho cặp bổ sung nhé."); return; }
+            var d = { form: "pair", eventId: parseInt(EVENT_ID, 10), categoryId: parseInt(addCat.getAttribute("data-cat"), 10), categoryName: addCat.getAttribute("data-name") || "", source: "btc-supplement", token: sess.token };
+            for (var n = 1; n <= 2; n++) {
+              var nm = $("btc-add-p" + n + "-name").value.trim();
+              var ph = $("btc-add-p" + n + "-phone").value.replace(/[^0-9]/g, "");
+              var gd = addGender[String(n)];
+              var pvRaw = $("btc-add-p" + n + "-pvna").value.trim();
+              if (!nm) { addMsgShow("Thiếu họ tên VĐV " + n + "."); return; }
+              if (!/^0[0-9]{8,10}$/.test(ph)) { addMsgShow("Số điện thoại VĐV " + n + " chưa đúng (10 số, bắt đầu bằng 0)."); return; }
+              if (!gd) { addMsgShow("Chọn giới tính VĐV " + n + " nhé."); return; }
+              d["player" + n + "Name"] = nm;
+              d["player" + n + "Phone"] = ph;
+              d["player" + n + "Gender"] = gd;
+              if (pvRaw !== "") {
+                var pv = parseFloat(pvRaw);
+                if (isNaN(pv) || pv < 0 || pv > 5) { addMsgShow("Điểm PVNA của VĐV " + n + " chưa đúng (0 – 5) — hoặc để trống ô điểm."); return; }
+                d["player" + n + "PvnaRating"] = pv;
+              }
+            }
+            addSubmit.disabled = true;
+            var addLbl = addSubmit.textContent;
+            addSubmit.textContent = "Đang thêm cặp...";
+            // Thêm cặp không gửi lại bằng GET: nếu POST đã tới máy chủ mà chỉ mất
+            // phản hồi trên đường về, gửi lại sẽ tạo cặp trùng trong danh sách chờ.
+            postJSON(d, function (nextTry, maxTries) {
+              addMsgShow("Mạng chập chờn — đang gửi lại lần " + nextTry + "/" + maxTries + "…", true);
+            }, true)
+              .then(function (data) {
+                if (!data || data.ok !== true) throw new Error((data && data.error) || "server");
+                ["1", "2"].forEach(function (n) {
+                  $("btc-add-p" + n + "-name").value = "";
+                  $("btc-add-p" + n + "-phone").value = "";
+                  $("btc-add-p" + n + "-pvna").value = "";
+                });
+                addMsgShow("✅ Đã thêm cặp bổ sung vào danh sách chờ duyệt.", true);
+                loadPairs();
+              })
+              .catch(function () {
+                addMsgShow("Chưa thêm được cặp — máy chủ đang chập chờn, bấm “Thêm cặp bổ sung” thử lại nhé. Thông tin đã nhập vẫn còn nguyên.");
+              })
+              .then(function () {
+                addSubmit.disabled = false;
+                addSubmit.textContent = addLbl;
+              });
+          });
+          // Khởi động sẵn máy chủ khi khu BTC hiện lên màn hình hoặc khi người
+          // dùng bắt đầu nhập SĐT/mã — lần đăng nhập ngay sau đó đỡ rớt hơn hẳn.
+          if (typeof IntersectionObserver !== "undefined") {
+            try {
+              var warmObs = new IntersectionObserver(function (entries) {
+                if (entries && entries[0] && entries[0].isIntersecting) warmUp();
+              }, { rootMargin: "200px" });
+              warmObs.observe(BLOCK);
+            } catch (e) {}
+          }
+          ["btc-phone-", "btc-code-"].forEach(function (prefix) {
+            var inp = $(prefix + EVENT_ID);
+            if (inp) inp.addEventListener("focus", warmUp);
+          });
+          // Mở lại phiên cũ nếu còn hạn.
+          if (getSession()) { showPanel(getSession().name); loadPairs(); }
+        })();
+        </script>
+        <!-- BTC-REVIEW-END:2 -->
 
         <div id="event-camlam" style="margin-top:16px">
           <img src="https://drive.google.com/thumbnail?id=1pvZut3e0N0jeTOMVk7IKopoS3bzQZbw9&amp;sz=w1600" alt="Poster Giải Pickleball Cam Lâm 2026 — sắp diễn ra tháng 12/2026" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--border)" />
@@ -642,7 +1321,7 @@
       <section id="tab-members" hidden>
         <div class="card shadow-sm">
           <h2 class="tab-title">👥 Vận động viên của cộng đồng</h2>
-          <p class="tab-desc">Thành viên tự đăng ký với ảnh đại diện, số điện thoại, địa chỉ và hội sân đang chơi. Điểm trình chính thức do <span class="strong">Ban tổ chức chấm</span> để ghép cặp và xếp giải công bằng. Hiện hội có <b id="memberCount">53</b> thành viên trong danh sách này.</p>
+          <p class="tab-desc">Mỗi thẻ thành viên có mục <span class="strong">địa chỉ nơi cư trú</span> và <span class="strong">lịch sử thi đấu</span> — thông tin được cập nhật dần theo dữ liệu đã ghi nhận, thẻ nào chưa có sẽ ghi “Chưa cập nhật”. Điểm trình chính thức do <span class="strong">Ban tổ chức chấm</span> để ghép cặp và xếp giải công bằng. Hiện hội có <b id="memberCount">53</b> thành viên trong danh sách này.</p>
         </div>
 
         <button type="button" class="cta-ball shadow-sm" id="toggleRegBtn" aria-expanded="false">🙋 Đăng ký thành viên</button>
@@ -701,7 +1380,7 @@
 
         <div class="search-box">
           <label class="sr-only" for="member-search">Tìm thành viên</label>
-          <input id="member-search" class="input" placeholder="🔎 Tìm theo tên, số điện thoại, địa chỉ, hội sân…" />
+          <input id="member-search" class="input" placeholder="🔎 Tìm theo tên, địa chỉ nơi cư trú, hội sân, giải đấu…" />
         </div>
 
         <div class="member-grid" id="memberGrid"></div>
@@ -721,63 +1400,63 @@
       // Danh sách 57 thành viên thật của Cộng Đồng Pickleball Cam Lâm (theo thứ tự đăng ký).
       // Tất cả đều chưa được BTC chấm điểm trình — điểm sẽ cập nhật khi BTC chấm trong app chấm trình.
       var MEMBERS = [
-        { name: "Tuấn Decor",           gender: "M", rating: null, club: "Tự do", photoLink: "https://drive.google.com/file/d/1cRtnZ04yNO4vQphblCTP9HohkBEAfCmV/view?usp=sharing" },
-        { name: "Trần Nhất Luân",       gender: "M", rating: null, club: "Bo&Boy" },
-        { name: "Hieu Nguyen",          gender: "M", rating: null, club: "Bo&Boy", photoLink: "https://drive.google.com/file/d/1utHZX02yWFpqBs2UJjyHAzuTY9XNNgQ7/view?usp=sharing" },
-        { name: "Phan Thành Nhất",      gender: "M", rating: null, club: "Bo&Boy" },
-        { name: "Lê Duy Khoa",          gender: "M", rating: null, club: "Campick" },
-        { name: "Đặng Trọng Nam",       gender: "M", rating: null, club: "Bo&Boy, Campick" },
-        { name: "Hoàng Quốc Bảo",       gender: "M", rating: null, club: "Bo&Boy", photoLink: "https://drive.google.com/file/d/1tbxWJBOlpwctYmba8nvrcsKQaSClX-pQ/view?usp=sharing" },
-        { name: "Bùi Văn Lanh",         gender: "M", rating: null, club: "Campick" },
-        { name: "Nguyễn Wee",           gender: "M", rating: null, club: "Lộc Pickleball" },
-        { name: "Trần Xuân Duy",        gender: "M", rating: null, club: "Bo&Boy", photoLink: "https://drive.google.com/file/d/1DIINmNxUtHAA--mdGv6oJfIFOt7PWOj8/view?usp=sharing" },
-        { name: "Quốc Võ",              gender: "M", rating: null, club: "Tự do" },
-        { name: "Khánh Phú",            gender: "M", rating: null, club: "Lộc Pickleball" },
-        { name: "Nguyễn Hữu Khánh",     gender: "M", rating: null, club: "Lộc Pickleball" },
-        { name: "Nguyễn Thanh Phong",   gender: "M", rating: null, club: "Lộc Pickleball" },
-        { name: "Nguyễn Thanh Hiền",    gender: "M", rating: null, club: "Lộc Pickleball" },
-        { name: "Trương Bảo",           gender: "M", rating: null, club: "Bo&Boy" },
-        { name: "Kha Campick",                  gender: "M", rating: null, club: "Campick", photoLink: "https://drive.google.com/file/d/1pAHATBnvFohz8A8puY74RQx3c12ZumRa/view?usp=sharing" },
-        { name: "Trần Minh Khanh",      gender: "M", rating: null, club: "Bo&Boy", photoLink: "https://drive.google.com/file/d/1Dbbec4xzsIOTwvu1yW3llR4sFiJCKAj-/view?usp=sharing" },
-        { name: "Võ Thị Thảo Nguyên",   gender: "F", rating: null, club: "Campick" },
-        { name: "Nhiên",                gender: "M", rating: null, club: "Campick" },
-        { name: "Nguyễn Châu Chương",   gender: "M", rating: null, club: "Bo&Boy, Campick", photoLink: "https://drive.google.com/file/d/1NUGdK3tRnJ0ebHq68pQPeDHHvQIeosjG/view?usp=sharing" },
-        { name: "Lê Hùng Cường",        gender: "M", rating: null, club: "Campick" },
-        { name: "Võ Kế Thành",          gender: "M", rating: null, club: "Lộc Pickleball" },
-        { name: "Tôn Thất Hải Dương",   gender: "M", rating: null, club: "Tự do" },
+        { name: "Tuấn Decor",           gender: "M", rating: null, club: "Tự do", photoLink: "https://drive.google.com/file/d/1cRtnZ04yNO4vQphblCTP9HohkBEAfCmV/view?usp=sharing", address: "Cam Đức – Cam Lâm" },
+        { name: "Trần Nhất Luân",       gender: "M", rating: null, club: "Bo&Boy", address: "Cù Hin – Cam Lâm" },
+        { name: "Hieu Nguyen",          gender: "M", rating: null, club: "Bo&Boy", photoLink: "https://drive.google.com/file/d/1utHZX02yWFpqBs2UJjyHAzuTY9XNNgQ7/view?usp=sharing", address: "Cam Lâm" },
+        { name: "Phan Thành Nhất",      gender: "M", rating: null, club: "Bo&Boy", address: "Cam Ranh" },
+        { name: "Lê Duy Khoa",          gender: "M", rating: null, club: "Campick", address: "Cam Đức – Cam Lâm" },
+        { name: "Đặng Trọng Nam",       gender: "M", rating: null, club: "Bo&Boy, Campick", address: "Tân Hải – Cam Lâm" },
+        { name: "Hoàng Quốc Bảo",       gender: "M", rating: null, club: "Bo&Boy", photoLink: "https://drive.google.com/file/d/1tbxWJBOlpwctYmba8nvrcsKQaSClX-pQ/view?usp=sharing", address: "Cam Lâm" },
+        { name: "Bùi Văn Lanh",         gender: "M", rating: null, club: "Campick", address: "Bãi Giếng 2 – Cam Lâm" },
+        { name: "Nguyễn Wee",           gender: "M", rating: null, club: "Lộc Pickleball", address: "Cam Hải Đông" },
+        { name: "Trần Xuân Duy",        gender: "M", rating: null, club: "Bo&Boy", photoLink: "https://drive.google.com/file/d/1DIINmNxUtHAA--mdGv6oJfIFOt7PWOj8/view?usp=sharing", address: "Cam Lâm" },
+        { name: "Quốc Võ",              gender: "M", rating: null, club: "Tự do", address: "Cam Lâm" },
+        { name: "Khánh Phú",            gender: "M", rating: null, club: "Lộc Pickleball", address: "Cam Lâm" },
+        { name: "Nguyễn Hữu Khánh",     gender: "M", rating: null, club: "Lộc Pickleball", address: "Bãi Giếng 1 – Cam Lâm" },
+        { name: "Nguyễn Thanh Phong",   gender: "M", rating: null, club: "Lộc Pickleball", address: "Cam Lâm" },
+        { name: "Nguyễn Thanh Hiền",    gender: "M", rating: null, club: "Lộc Pickleball", address: "Cam Lâm" },
+        { name: "Trương Bảo",           gender: "M", rating: null, club: "Bo&Boy", address: "Cam Lâm" },
+        { name: "Kha Campick",                  gender: "M", rating: null, club: "Campick", photoLink: "https://drive.google.com/file/d/1pAHATBnvFohz8A8puY74RQx3c12ZumRa/view?usp=sharing", address: "Cam Lâm" },
+        { name: "Trần Minh Khanh",      gender: "M", rating: null, club: "Bo&Boy", photoLink: "https://drive.google.com/file/d/1Dbbec4xzsIOTwvu1yW3llR4sFiJCKAj-/view?usp=sharing", address: "Bãi Giếng 3 – Cam Lâm" },
+        { name: "Võ Thị Thảo Nguyên",   gender: "F", rating: null, club: "Campick", address: "Cam Lâm" },
+        { name: "Nhiên",                gender: "M", rating: null, club: "Campick", address: "Bắc Cam Ranh" },
+        { name: "Nguyễn Châu Chương",   gender: "M", rating: null, club: "Bo&Boy, Campick", photoLink: "https://drive.google.com/file/d/1NUGdK3tRnJ0ebHq68pQPeDHHvQIeosjG/view?usp=sharing", address: "Cam Lâm" },
+        { name: "Lê Hùng Cường",        gender: "M", rating: null, club: "Campick", address: "Cam Lâm" },
+        { name: "Võ Kế Thành",          gender: "M", rating: null, club: "Lộc Pickleball", address: "Cam Đức – Cam Lâm" },
+        { name: "Tôn Thất Hải Dương",   gender: "M", rating: null, club: "Tự do", address: "Bắc Nha Trang" },
         { name: "Nguyễn Hoài Thanh",    gender: "F", rating: null, club: "Lộc Pickleball", photoLink: "https://drive.google.com/file/d/1pFVfPG4NsX0pMbm5561hz9HKHFR1G9-d/view?usp=sharing" },
-        { name: "Huỳnh Thị Quỳnh Giao", gender: "F", rating: null, club: "Bo&Boy" },
-        { name: "Văn Long",             gender: "M", rating: null, club: "Bo&Boy, Campick" },
-        { name: "Đinh Phượng Thu Thảo", gender: "F", rating: null, club: "Tự do" },
-        { name: "Nguyễn Thị Ngọc Trúc", gender: "F", rating: null, club: "" },
-        { name: "Nguyễn Quốc Sang",     gender: "M", rating: null, club: "" },
+        { name: "Huỳnh Thị Quỳnh Giao", gender: "F", rating: null, club: "Bo&Boy", address: "Cam Lâm" },
+        { name: "Văn Long",             gender: "M", rating: null, club: "Bo&Boy, Campick", address: "Cam Lâm" },
+        { name: "Đinh Phượng Thu Thảo", gender: "F", rating: null, club: "Tự do", address: "Bắc Nha Trang" },
+        { name: "Nguyễn Thị Ngọc Trúc", gender: "F", rating: null, club: "", address: "Bãi Giếng 3 – Cam Lâm" },
+        { name: "Nguyễn Quốc Sang",     gender: "M", rating: null, club: "", address: "Cam Lâm" },
         { name: "Dương Minh Tuấn",      gender: "M", rating: null, club: "Tự do" },
-        { name: "Đỗ Thị Minh Thư",      gender: "F", rating: null, club: "Campick" },
-        { name: "Phương Võ",            gender: "F", rating: null, club: "Campick", photoLink: "https://drive.google.com/file/d/1rzRi0cNMA96ayf7uUaGCjPuJWL0vif5l/view?usp=sharing" },
-        { name: "Vũ Thị Hương",         gender: "F", rating: null, club: "" },
-        { name: "Nguyễn Anh Dũng",      gender: "M", rating: null, club: "Tự do" },
-        { name: "Trần Nam",             gender: "M", rating: null, club: "Pikachu" },
-        { name: "Bồ Công Anh",          gender: "F", rating: null, club: "Tự do" },
-        { name: "Trần Nguyễn Đức Nhân", gender: "M", rating: null, club: "" },
-        { name: "Chà My",               gender: "F", rating: null, club: "Bo&Boy" },
-        { name: "Quân Maruko",          gender: "M", rating: null, club: "Maruko Cam Ranh", photoLink: "https://drive.google.com/file/d/1SU40Y8V2s3xg9JC78AkbWC8sMzB6YdaD/view?usp=sharing" },
-        { name: "Như Quỳnh",            gender: "F", rating: null, club: "Campick", photoLink: "https://drive.google.com/file/d/16EUddqYjMBGHUv06e_vV5mONOW8Zxp6b/view?usp=sharing" },
-        { name: "Lương Công Danh",      gender: "M", rating: null, club: "Tự do" },
-        { name: "Tấn Nam",              gender: "M", rating: null, club: "Lộc Pickleball" },
-        { name: "Phạm Văn Hoàng",       gender: "M", rating: null, club: "Bo&Boy" },
-        { name: "Sỹ",                   gender: "M", rating: null, club: "Thế Trâm" },
-        { name: "Võ Thị Thanh Hà",      gender: "F", rating: null, club: "Mỹ Ca" },
-        { name: "Vũ Nguyễn (James)",    gender: "M", rating: null, club: "Campick", photoLink: "https://drive.google.com/file/d/1mOC7l00VrDiXvYVGwDcdMf6TtmmYw093/view?usp=sharing" },
-        { name: "Hương Nhật",           gender: "F", rating: null, club: "Tự do" },
+        { name: "Đỗ Thị Minh Thư",      gender: "F", rating: null, club: "Campick", address: "Cam Lâm" },
+        { name: "Phương Võ",            gender: "F", rating: null, club: "Campick", photoLink: "https://drive.google.com/file/d/1rzRi0cNMA96ayf7uUaGCjPuJWL0vif5l/view?usp=sharing", address: "Bãi Giếng 1 – Cam Lâm" },
+        { name: "Vũ Thị Hương",         gender: "F", rating: null, club: "", address: "Khánh Hòa" },
+        { name: "Nguyễn Anh Dũng",      gender: "M", rating: null, club: "Tự do", address: "Cam Lâm" },
+        { name: "Trần Nam",             gender: "M", rating: null, club: "Pikachu", address: "Cam Lâm" },
+        { name: "Bồ Công Anh",          gender: "F", rating: null, club: "Tự do", address: "Cam Lâm" },
+        { name: "Trần Nguyễn Đức Nhân", gender: "M", rating: null, club: "", address: "Bắc Cam Ranh" },
+        { name: "Chà My",               gender: "F", rating: null, club: "Bo&Boy", address: "Cam Lâm" },
+        { name: "Quân Maruko",          gender: "M", rating: null, club: "Maruko Cam Ranh", photoLink: "https://drive.google.com/file/d/1SU40Y8V2s3xg9JC78AkbWC8sMzB6YdaD/view?usp=sharing", address: "Cam Lâm" },
+        { name: "Như Quỳnh",            gender: "F", rating: null, club: "Campick", photoLink: "https://drive.google.com/file/d/16EUddqYjMBGHUv06e_vV5mONOW8Zxp6b/view?usp=sharing", address: "Vùng 4" },
+        { name: "Lương Công Danh",      gender: "M", rating: null, club: "Tự do", address: "Cam Lâm" },
+        { name: "Tấn Nam",              gender: "M", rating: null, club: "Lộc Pickleball", address: "Cam Thành Bắc" },
+        { name: "Phạm Văn Hoàng",       gender: "M", rating: null, club: "Bo&Boy", address: "Cam Lâm" },
+        { name: "Sỹ",                   gender: "M", rating: null, club: "Thế Trâm", address: "Cam Lâm" },
+        { name: "Võ Thị Thanh Hà",      gender: "F", rating: null, club: "Mỹ Ca", address: "Mỹ Ca" },
+        { name: "Vũ Nguyễn (James)",    gender: "M", rating: null, club: "Campick", photoLink: "https://drive.google.com/file/d/1mOC7l00VrDiXvYVGwDcdMf6TtmmYw093/view?usp=sharing", address: "Cam Đức – Cam Lâm" },
+        { name: "Hương Nhật",           gender: "F", rating: null, club: "Tự do", address: "Cam Lâm" },
         { name: "Từ Quang Hiếu",        gender: "M", rating: null, club: "Lộc Pickleball", photoLink: "https://drive.google.com/file/d/12RfYgArxcCrwihSRhMLH2qst0-XkAWSZ/view?usp=sharing" },
-        { name: "Hoàng Anh Toàn",       gender: "M", rating: null, club: "" },
-        { name: "Từ Đức Tâm",           gender: "M", rating: null, club: "Army" },
-        { name: "Đặng Thái Sơn",        gender: "M", rating: null, club: "Golden Bay" },
-        { name: "Hồ Xuân Bằng",         gender: "M", rating: null, club: "Bo and boy" },
-        { name: "Nguyễn Thị Thúy Liên", gender: "F", rating: null, club: "Campick" },
-        { name: "Việt Du Lịch",         gender: "M", rating: null, club: "Tự do" },
-        { name: "Trương Thiện Tân",     gender: "M", rating: null, club: "CLB goldenbay" },
-        { name: "nguyễn thái phụng",    gender: "M", rating: null, club: "chưa có" }
+        { name: "Hoàng Anh Toàn",       gender: "M", rating: null, club: "", address: "Bắc Cam Ranh" },
+        { name: "Từ Đức Tâm",           gender: "M", rating: null, club: "Army", address: "Bắc Nha Trang" },
+        { name: "Đặng Thái Sơn",        gender: "M", rating: null, club: "Golden Bay", address: "Cù Hin – Cam Lâm" },
+        { name: "Hồ Xuân Bằng",         gender: "M", rating: null, club: "Bo and boy", address: "Cam Đức – Cam Lâm" },
+        { name: "Nguyễn Thị Thúy Liên", gender: "F", rating: null, club: "Campick", address: "Cam Lâm" },
+        { name: "Việt Du Lịch",         gender: "M", rating: null, club: "Tự do", address: "Cam Ranh" },
+        { name: "Trương Thiện Tân",     gender: "M", rating: null, club: "CLB goldenbay", address: "Cam Đức – Cam Lâm" },
+        { name: "nguyễn thái phụng",    gender: "M", rating: null, club: "chưa có", address: "Cam Hải Tây" }
       ];
 
       // Định dạng điểm như app: 3,42 · 8,5 · 10
@@ -844,9 +1523,9 @@
 
       function ratingBadgeHTML(m) {
         if (m.rating == null) {
-          return '<span class="rating-wait">🔒 Điểm trình: chờ BTC chấm</span>';
+          return '<span class="rating-wait">Điểm trình · Chờ BTC chấm</span>';
         }
-        return '<span class="rating-badge"><span class="rb-label">🔒 Điểm trình BTC</span><span class="rb-num">' + fmt(m.rating) + "</span></span>";
+        return '<span class="rating-badge"><span class="rb-label">Điểm trình</span><span class="rb-num">' + fmt(m.rating) + "</span></span>";
       }
 
       function renderMembers() {
@@ -854,7 +1533,8 @@
         memberGrid.innerHTML = "";
         var shown = 0;
         MEMBERS.forEach(function (m) {
-          var hay = (m.name + " " + (m.club || "") + " " + (m.phone || "") + " " + (m.address || "")).toLowerCase();
+          var histText = (m.history && m.history.length) ? m.history.join(" ") : "";
+          var hay = (m.name + " " + (m.club || "") + " " + (m.phone || "") + " " + (m.address || "") + " " + histText).toLowerCase();
           if (q && hay.indexOf(q) === -1) return;
           shown++;
           var card = document.createElement("article");
@@ -862,8 +1542,16 @@
           var initial = m.name.trim().charAt(0).toUpperCase() || "?";
           var meta = "";
           if (m.phone) meta += '<p>📞 <a href="tel:' + esc(m.phone.replace(/\s+/g, "")) + '">' + esc(m.phone) + "</a></p>";
-          if (m.address) meta += "<p>🏠 " + esc(m.address) + "</p>";
+          if (m.address) meta += '<p class="member-address">🏠 Nơi cư trú: ' + esc(m.address) + "</p>";
+          else meta += '<p class="member-address">🏠 Nơi cư trú: <span class="addr-missing">Chưa cập nhật</span></p>';
           if (m.club) meta += "<p>🏓 Đang chơi: " + esc(m.club) + "</p>";
+          var historyHTML = "";
+          if (m.history && m.history.length) {
+            historyHTML = '<div class="member-history"><p class="mh-title">🏆 Lịch sử thi đấu</p><ul>' +
+              m.history.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul></div>";
+          } else {
+            historyHTML = '<div class="member-history"><p class="mh-title">🏆 Lịch sử thi đấu</p><p class="mh-empty">Chưa có lịch sử thi đấu — chỉ ghi nhận khi VĐV đăng ký thi đấu các giải trên diễn đàn.</p></div>';
+          }
           // Có ảnh đại diện thật (photoLink trên Drive) thì hiện ảnh thumbnail, chưa có ảnh mới hiện chữ cái đầu.
           var thumb = m.photoLink ? driveThumb(m.photoLink) : "";
           var avatarHTML = thumb
@@ -876,6 +1564,7 @@
               (m.isNew ? '<span class="new-tag">Vừa đăng ký</span>' : "") + "</div>" +
               '<div style="margin-top:8px">' + ratingBadgeHTML(m) + "</div>" +
               (meta ? '<div class="member-meta">' + meta + "</div>" : "") +
+              historyHTML +
             "</div>";
           card.querySelector(".member-name").textContent = m.name;
           // Ảnh Drive lỗi/không tải được thì quay về chữ cái đầu, không để ô trống.
