@@ -1528,13 +1528,18 @@
         return '<span class="rating-badge"><span class="rb-label">Điểm trình</span><span class="rb-num">' + fmt(m.rating) + "</span></span>";
       }
 
+      // Tìm không phân biệt dấu: gõ "tuan" vẫn tìm được "Tuấn", "nguyen" tìm được "Nguyễn".
+      function stripAccents(s) {
+        return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
+      }
+
       function renderMembers() {
-        var q = searchInput.value.trim().toLowerCase();
+        var q = stripAccents(searchInput.value.trim().toLowerCase());
         memberGrid.innerHTML = "";
         var shown = 0;
         MEMBERS.forEach(function (m) {
           var histText = (m.history && m.history.length) ? m.history.join(" ") : "";
-          var hay = (m.name + " " + (m.club || "") + " " + (m.phone || "") + " " + (m.address || "") + " " + histText).toLowerCase();
+          var hay = stripAccents((m.name + " " + (m.club || "") + " " + (m.phone || "") + " " + (m.address || "") + " " + histText).toLowerCase());
           if (q && hay.indexOf(q) === -1) return;
           shown++;
           var card = document.createElement("article");
@@ -1581,7 +1586,7 @@
           memberGrid.appendChild(card);
         });
         memberEmpty.hidden = shown !== 0;
-        memberCount.textContent = String(MEMBERS.length);
+        memberCount.textContent = q ? shown + " / " + MEMBERS.length : String(MEMBERS.length);
       }
       searchInput.addEventListener("input", renderMembers);
 
