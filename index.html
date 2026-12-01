@@ -650,7 +650,7 @@
           <p style="margin:10px 0 0;font-size:14px;color:var(--dim)">Chưa chia bảng — sẽ cập nhật tại đây sau khi có cặp đăng ký và BTC duyệt xong.</p>
         </div>
 <div style="margin-top:16px">
-  <h3 style="margin:0 0 4px;font-size:18px">Danh sách cặp đã đăng ký (0 cặp)</h3>
+  <h3 style="margin:0 0 4px;font-size:18px">Danh sách cặp đã đăng ký (1 cặp)</h3>
   <p style="margin:0 0 12px;font-size:13px;color:var(--dim)">Điểm trong bảng là điểm đôi PVNA đã kiểm chứng của từng VĐV; “Tổng điểm” là tổng điểm của cả cặp. Cặp vượt trần điểm của hạng sẽ không được nhận đăng ký · Chỉ cặp “Đã duyệt” mới được chia bảng.</p>
   <style>
     .pairs-2col{display:grid;gap:12px;align-items:start}
@@ -680,8 +680,13 @@
     <p class="pair-empty" style="margin-top:10px">Chưa có cặp nào đăng ký hạng này — hãy là cặp đầu tiên đăng ký nhé!</p>
   </div>
   <div class="card shadow-sm">
-    <div class="div-head"><h4>🎯 Đôi hỗn hợp 5.3</h4><span class="div-meta">Trần 5,36 · 0 cặp</span></div>
-    <p class="pair-empty" style="margin-top:10px">Chưa có cặp nào đăng ký hạng này — hãy là cặp đầu tiên đăng ký nhé!</p>
+    <div class="div-head"><h4>🎯 Đôi hỗn hợp 5.3</h4><span class="div-meta">Trần 5,36 · 1 cặp</span></div>
+    <div class="pair-cols"><span>Vận động viên</span><span>Điểm PVNA</span></div>
+    <div class="pair-card">
+      <div class="pl-row"><span class="pl-idx">1</span><span class="pl-name">Bằng hồ</span><span class="pl-sex">Nam</span><span class="pl-score">2,69</span></div>
+      <div class="pl-row"><span class="pl-idx">2</span><span class="pl-name">Phú</span><span class="pl-sex">Nam</span><span class="pl-score">2,6</span></div>
+      <div class="pair-foot"><span class="pair-total"><span class="pt-label">Tổng điểm</span><span class="pt-num">5,29</span></span><span class="pair-tags"><span class="wait">⏳ Chờ BTC duyệt</span></span></div>
+    </div>
   </div>
   </div>
 </div>
@@ -1838,6 +1843,29 @@
       renderHomeEvents();
       renderHomeMembers();
       autoScrollRows();
+    </script>
+    <script>
+    /* TU CAP NHAT BAN MOI (01/12/2026): moi lan mo trang, trang hoi may chu
+       co ban moi khong (version.json, luon tai moi, khong dung bo nho dem).
+       Co ban moi thi tu tai lai trang 1 lan voi duong dan moi (?v=<ban moi>)
+       de trinh duyet / Zalo khong dung ban cu da luu. Khong co mang hoac
+       khong co ban moi thi khong lam gi. Chi tai lai toi da 1 lan: neu
+       duong dan da co ?v= dung ban moi thi dung (tranh lap vo han). */
+    (function () {
+      var SITE_BUILD = "20261201-1327";
+      try {
+        fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || !d.version || d.version === SITE_BUILD) return;
+            var u = new URL(location.href);
+            if (u.searchParams.get("v") === d.version) return;
+            u.searchParams.set("v", d.version);
+            location.replace(u.toString());
+          })
+          .catch(function () {});
+      } catch (e) {}
+    })();
     </script>
   </body>
 </html>
