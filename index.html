@@ -1983,7 +1983,7 @@
        khong co ban moi thi khong lam gi. Chi tai lai toi da 1 lan: neu
        duong dan da co ?v= dung ban moi thi dung (tranh lap vo han). */
     (function () {
-      var SITE_BUILD = "20261201-2149";
+      var SITE_BUILD = "20261201-2232";
       try {
         fetch("version.json?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -2010,7 +2010,12 @@
     <script>
     /* Nút cài app PWA (01/12/2026): Android bấm là hiện bảng cài đặt của máy;
        iPhone không cho cài thẳng nên bấm nút sẽ hiện 1 dòng hướng dẫn ngắn.
-       Đã cài rồi (mở từ icon màn hình chính) thì ẩn hẳn. */
+       Đã cài rồi (mở từ icon màn hình chính) thì ẩn hẳn.
+       Mở trong Zalo/Facebook (01/12/2026): bấm "Cài đặt app" là mở thẳng ra
+       trình duyệt thật (iPhone/iPad -> Safari, Android -> Chrome), khỏi mất
+       1 bước bấm nút ở khung dưới — vì trình duyệt trong ứng dụng không cài được app.
+       Vừa nhảy sang Safari từ Zalo/Facebook thì dòng hướng dẫn hiện sẵn luôn,
+       khỏi mất thêm 1 lần bấm nút nữa. */
     (function () {
       var strip = document.getElementById('installStrip');
       var btn = document.getElementById('installBtn');
@@ -2018,9 +2023,24 @@
       if (!strip || !btn || !help) return;
       if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) { strip.hidden = true; return; }
       var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isChromeIos = /CriOS/i.test(navigator.userAgent || '');
       var deferredPrompt = null;
       var IOS_HTML = 'Trên iPhone: bấm nút <strong>Chia sẻ</strong> ở dưới màn hình rồi chọn <strong>Thêm vào MH chính</strong>.';
       var ANDROID_HTML = 'Trình duyệt chưa hiện bảng cài đặt — bấm dấu ba chấm ở góc trên rồi chọn <strong>Thêm vào màn hình chính</strong>.';
+      var ua = navigator.userAgent || '';
+      var appName = /Zalo/i.test(ua) ? 'Zalo' : /FBAN|FBAV/i.test(ua) ? 'Facebook' : /Instagram/i.test(ua) ? 'Instagram' : /TikTok/i.test(ua) ? 'TikTok' : /Line/i.test(ua) ? 'Line' : /MicroMessenger/i.test(ua) ? 'WeChat' : '';
+      function withParam(url, k, v) {
+        try {
+          var u = new URL(url);
+          u.searchParams.set(k, v);
+          return u.href;
+        } catch (e) {
+          return url + (url.indexOf('?') === -1 ? '?' : '&') + k + '=' + v;
+        }
+      }
+      var realBrowserUrl = isIos
+        ? 'x-safari-' + withParam(location.href, 'fromapp', '1')
+        : 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
       window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
         deferredPrompt = e;
@@ -2030,12 +2050,10 @@
         if (deferredPrompt) {
           deferredPrompt.prompt();
           deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+        } else if (appName) {
+          location.href = realBrowserUrl;
         } else {
-          if (appName) {
-            help.innerHTML = 'Anh chị đang mở web trong ' + appName + ' — bấm nút <strong>Mở bằng ' + (isIos ? 'Safari' : 'Chrome') + '</strong> ở khung dưới để mở bằng trình duyệt thật rồi bấm <strong>Cài đặt app</strong>.';
-          } else {
-            help.innerHTML = isIos ? IOS_HTML : ANDROID_HTML;
-          }
+          help.innerHTML = isIos ? IOS_HTML : ANDROID_HTML;
           help.hidden = !help.hidden;
         }
       });
@@ -2043,8 +2061,6 @@
          trinh duyet trong ung dung khong cai duoc app, nen hien ngay 2 nut
          Mo bang Chrome / Mo bang Safari de VDV bam 1 cai la mo ra trinh duyet that. */
       var hint = document.getElementById('inAppHint');
-      var ua = navigator.userAgent || '';
-      var appName = /Zalo/i.test(ua) ? 'Zalo' : /FBAN|FBAV/i.test(ua) ? 'Facebook' : /Instagram/i.test(ua) ? 'Instagram' : /TikTok/i.test(ua) ? 'TikTok' : /Line/i.test(ua) ? 'Line' : /MicroMessenger/i.test(ua) ? 'WeChat' : '';
       if (hint && appName) {
         var chromeUrl, safariUrl;
         if (isIos) {
@@ -2056,6 +2072,17 @@
         }
         hint.innerHTML = '<strong>Anh chị đang mở web trong ' + appName + ' — trình duyệt này không cài được app.</strong> Bấm 1 trong 2 nút dưới để mở bằng trình duyệt thật, rồi bấm <strong>Cài đặt app</strong> là xong.<br><div class="inapp-open-row"><a class="inapp-open-btn" href="' + chromeUrl + '">Mở bằng Chrome</a><a class="inapp-open-btn" href="' + safariUrl + '">Mở bằng Safari</a></div>';
         hint.hidden = false;
+      }
+      /* Vua nhay sang Safari tu Zalo/Facebook (01/12/2026): hien luon dong
+         huong dan cai app, khoi mat them 1 lan bam nut "Cai dat app" nua. */
+      if (!appName && isIos && !isChromeIos && /(?:\?|&)fromapp=1(?:&|$)/.test(location.search)) {
+        help.innerHTML = IOS_HTML;
+        help.hidden = false;
+        try {
+          var u = new URL(location.href);
+          u.searchParams.delete('fromapp');
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (e) {}
       }
     })();
     </script>
