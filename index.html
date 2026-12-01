@@ -610,6 +610,7 @@
         <button type="button" class="install-btn" id="installBtn">Cài đặt app</button>
       </div>
       <div class="install-help" id="installHelp" hidden></div>
+      <div class="install-help" id="inAppHint" hidden></div>
       <!-- ============================ TRANG CHỦ ============================ -->
       <section id="tab-home">
         <div class="card home-hero shadow-sm">
@@ -1873,7 +1874,7 @@
        khong co ban moi thi khong lam gi. Chi tai lai toi da 1 lan: neu
        duong dan da co ?v= dung ban moi thi dung (tranh lap vo han). */
     (function () {
-      var SITE_BUILD = "20261201-1655";
+      var SITE_BUILD = "20261201-1758";
       try {
         fetch("version.json?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -1925,6 +1926,17 @@
           help.hidden = !help.hidden;
         }
       });
+      /* Nhac mo bang trinh duyet ngoai khi mo trong Zalo/Facebook (01/12/2026):
+         trinh duyet trong ung dung khong cai duoc app, nen hien ngay dong nhac
+         de VDV bam dau ba cham mo bang Safari/Chrome roi moi bam Cai dat app. */
+      var hint = document.getElementById('inAppHint');
+      var ua = navigator.userAgent || '';
+      var appName = /Zalo/i.test(ua) ? 'Zalo' : /FBAN|FBAV/i.test(ua) ? 'Facebook' : /Instagram/i.test(ua) ? 'Instagram' : /TikTok/i.test(ua) ? 'TikTok' : /Line/i.test(ua) ? 'Line' : /MicroMessenger/i.test(ua) ? 'WeChat' : '';
+      if (hint && appName) {
+        var browserName = isIos ? 'Safari' : 'Chrome';
+        hint.innerHTML = '<strong>Anh chị đang mở web trong ' + appName + ' — trình duyệt này không cài được app.</strong> Bấm dấu ba chấm ở góc trên rồi chọn <strong>Mở bằng ' + browserName + '</strong>, sau đó bấm nút <strong>Cài đặt app</strong> là xong.';
+        hint.hidden = false;
+      }
     })();
     </script>
   </body>
