@@ -569,8 +569,8 @@
       .locked-note { margin: 4px 0 0; font-size: 14px; line-height: 1.65; color: var(--dim); }
       .search-box { margin-top: 16px; }
       /* Nut cai app PWA (01/12/2026) */
-      .install-strip { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 0; padding: 14px 16px; background: linear-gradient(120deg, #0d264e 0%, #163c63 60%, #2c6580 100%); color: #fff; border: 2px solid #eab308; border-radius: 14px; }
-      .install-strip-text { flex: 1 1 220px; font-size: 20px; font-weight: 800; line-height: 1.4; color: #fbbf24; }
+      .install-strip { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 12px 0 0; padding: 14px 16px; background: linear-gradient(120deg, #0d264e 0%, #163c63 60%, #2c6580 100%); color: #fff; border: 2px solid #eab308; border-radius: 14px; }
+      .install-strip-text { flex: none; font-size: clamp(13px, 4.2vw, 15px); font-weight: 800; line-height: 1.4; color: #fbbf24; white-space: nowrap; }
       .install-btn { flex: 0 0 auto; padding: 12px 24px; border: 0; border-radius: 999px; background: #eab308; color: #422006; font: 800 16px/1.2 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; box-shadow: 0 0 0 0 rgb(234 179 8 / .55); animation: installPulse 2s infinite; }
       @keyframes installPulse { 0% { box-shadow: 0 0 0 0 rgb(234 179 8 / .55); } 70% { box-shadow: 0 0 0 12px rgb(234 179 8 / 0); } 100% { box-shadow: 0 0 0 0 rgb(234 179 8 / 0); } }
       .install-help { margin: 10px 0 0; padding: 12px 16px; background: #f0f5ec; border: 1px solid #dde5d8; border-radius: 12px; font-size: 15px; line-height: 1.55; }
@@ -1873,7 +1873,7 @@
        khong co ban moi thi khong lam gi. Chi tai lai toi da 1 lan: neu
        duong dan da co ?v= dung ban moi thi dung (tranh lap vo han). */
     (function () {
-      var SITE_BUILD = "20261201-1627";
+      var SITE_BUILD = "20261201-1646";
       try {
         fetch("version.json?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
