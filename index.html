@@ -1591,7 +1591,8 @@
         { name: "Nguyễn Thị Thúy Liên", gender: "F", rating: null, club: "Campick", address: "Cam Lâm" },
         { name: "Việt Du Lịch",         gender: "M", rating: null, club: "Tự do", address: "Cam Ranh" },
         { name: "Trương Thiện Tân",     gender: "M", rating: null, club: "CLB goldenbay", address: "Cam Đức – Cam Lâm" },
-        { name: "nguyễn thái phụng",    gender: "M", rating: null, club: "chưa có", address: "Cam Hải Tây" }
+        { name: "nguyễn thái phụng",    gender: "M", rating: null, club: "chưa có", address: "Cam Hải Tây" },
+        { name: "Phú",                  gender: "M", rating: null, club: "Tự do", address: "Cam Đức – Cam Lâm" }
       ];
 
       // Định dạng điểm như app: 3,42 · 8,5 · 10
@@ -1982,7 +1983,7 @@
        khong co ban moi thi khong lam gi. Chi tai lai toi da 1 lan: neu
        duong dan da co ?v= dung ban moi thi dung (tranh lap vo han). */
     (function () {
-      var SITE_BUILD = "20261201-2148";
+      var SITE_BUILD = "20261201-2149";
       try {
         fetch("version.json?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
