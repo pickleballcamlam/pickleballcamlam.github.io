@@ -878,9 +878,12 @@
                 form.querySelectorAll(".pair-gender").forEach(function(x){ x.style.border = "1px solid var(--border)"; x.style.background = "#fff"; x.style.fontWeight = "400"; });
                 form.querySelectorAll("[data-gender-for]").forEach(function(w){ w.removeAttribute("data-selected"); });
                 paintCats(); updateTotal();
+                var shownEl = null;
+                if (window.camlamShowPendingPair) { shownEl = window.camlamShowPendingPair(d, capOf(selCat)); }
                 okEl.textContent = "✅ Đã gửi đăng ký! Cặp của anh/chị đang ở trạng thái “Chờ BTC duyệt” — BTC duyệt rồi cặp mới vào danh sách thi đấu. Anh/chị theo dõi danh sách cặp phía trên nhé.";
                 okEl.hidden = false;
-                okEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                if (shownEl) { shownEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
+                else { okEl.scrollIntoView({ behavior: "smooth", block: "start" }); }
               })
               .catch(function(){
                 errEl.textContent = "Đăng ký chưa thành công — có thể do mạng chập chờn hoặc máy chủ đang bận. Anh/chị kiểm tra lại kết nối rồi bấm “Đăng ký cặp tham gia” thử lại nhé. Thông tin đã nhập vẫn còn nguyên, không bị mất.";
@@ -891,6 +894,109 @@
           });
         })();
         </script>
+<script>
+/* Cặp đăng ký hiện ngay sau khi gửi (Tony chốt 01/12/2026): VĐV vừa bấm gửi là thấy cặp mình trong danh sách với trạng thái "Chờ BTC duyệt", không phải chờ cron — để không tưởng đăng ký lỗi rồi đăng ký lại. Cặp hiện ngay này chỉ nằm trên máy của người đăng ký (lưu localStorage, tự hết hạn sau 12 giờ); danh sách thật từ app sẽ thay thế nó khi đồng bộ xong (khớp theo tên 2 VĐV, không phân biệt dấu). */
+(function(){
+  var KEY = "camlam_pending_pairs_v1";
+  var TTL_MS = 12 * 60 * 60 * 1000;
+  function norm(s){
+    s = (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+    return s.replace(/\s+/g, " ").trim();
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function fmt(n){ return (Math.round(n * 100) / 100).toString().replace(".", ","); }
+  function pairsSection(){
+    var h = null;
+    var hs = document.querySelectorAll("h3");
+    for (var i = 0; i < hs.length; i++) {
+      if (hs[i].textContent.indexOf("Danh sách cặp đã đăng ký") !== -1) { h = hs[i]; break; }
+    }
+    return h ? h.parentElement : null;
+  }
+  function findCatCard(sec, catName){
+    var cards = sec.querySelectorAll(".pairs-2col > .card");
+    var want = norm(catName);
+    for (var i = 0; i < cards.length; i++) {
+      var t = cards[i].querySelector(".div-head h4");
+      if (t && norm(t.textContent).indexOf(want) !== -1) return cards[i];
+    }
+    return null;
+  }
+  function alreadyShown(sec, p){
+    var txt = norm(sec.textContent);
+    return txt.indexOf(norm(p.p1.name)) !== -1 && txt.indexOf(norm(p.p2.name)) !== -1;
+  }
+  function insertPair(p){
+    var sec = pairsSection();
+    if (!sec) return null;
+    if (alreadyShown(sec, p)) return null;
+    var card = findCatCard(sec, p.categoryName);
+    if (!card) return null;
+    var empty = card.querySelector(".pair-empty");
+    if (empty) {
+      empty.parentNode.removeChild(empty);
+      var cols = document.createElement("div");
+      cols.className = "pair-cols";
+      cols.innerHTML = "<span>Vận động viên</span><span>Điểm PVNA</span>";
+      card.appendChild(cols);
+    }
+    var div = document.createElement("div");
+    div.className = "pair-card";
+    div.setAttribute("data-pending-pair", "1");
+    var sex1 = p.p1.gender === "nu" ? "Nữ" : "Nam";
+    var sex2 = p.p2.gender === "nu" ? "Nữ" : "Nam";
+    div.innerHTML =
+      '<div class="pl-row"><span class="pl-idx">1</span><span class="pl-name">' + esc(p.p1.name) + '</span><span class="pl-sex">' + sex1 + '</span><span class="pl-score">' + esc(fmt(p.p1.score)) + '</span></div>' +
+      '<div class="pl-row"><span class="pl-idx">2</span><span class="pl-name">' + esc(p.p2.name) + '</span><span class="pl-sex">' + sex2 + '</span><span class="pl-score">' + esc(fmt(p.p2.score)) + '</span></div>' +
+      '<div class="pair-foot"><span class="pair-total"><span class="pt-label">Tổng điểm</span><span class="pt-num">' + esc(fmt(p.total)) + '</span></span><span class="pair-tags"><span class="wait">⏳ Chờ BTC duyệt</span></span></div>';
+    card.appendChild(div);
+    var meta = card.querySelector(".div-meta");
+    if (meta) {
+      var m = meta.textContent.match(/(\d+)\s*cặp/);
+      var n = m ? parseInt(m[1], 10) + 1 : 1;
+      meta.textContent = meta.textContent.replace(/(\d+)\s*cặp/, n + " cặp");
+    }
+    var h3 = sec.querySelector("h3");
+    if (h3) {
+      var m2 = h3.textContent.match(/\((\d+) cặp\)/);
+      var n2 = m2 ? parseInt(m2[1], 10) + 1 : 1;
+      h3.textContent = h3.textContent.replace(/\(\d+ cặp\)/, "(" + n2 + " cặp)");
+    }
+    return div;
+  }
+  function loadStored(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function(x){ return x && x.ts && (Date.now() - x.ts) < TTL_MS; });
+    } catch (e) { return []; }
+  }
+  function saveStored(arr){
+    try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  window.camlamShowPendingPair = function(d, cap){
+    var p = {
+      eventId: d.eventId, categoryId: d.categoryId, categoryName: d.categoryName, cap: cap,
+      p1: { name: d.player1Name, gender: d.player1Gender, score: d.player1PvnaRating },
+      p2: { name: d.player2Name, gender: d.player2Gender, score: d.player2PvnaRating },
+      total: Math.round(((d.player1PvnaRating || 0) + (d.player2PvnaRating || 0)) * 100) / 100,
+      ts: Date.now()
+    };
+    var arr = loadStored();
+    var exists = arr.some(function(x){ return norm(x.p1.name) === norm(p.p1.name) && norm(x.p2.name) === norm(p.p2.name) && x.categoryId === p.categoryId; });
+    if (!exists) { arr.push(p); saveStored(arr); }
+    return insertPair(p);
+  };
+  var stored = loadStored();
+  var kept = [];
+  stored.forEach(function(p){ if (insertPair(p)) kept.push(p); });
+  saveStored(kept);
+})();
+</script>
 
         <!-- BTC-REVIEW-START:2 -->
         <div class="card shadow-sm" id="btc-review-boboy" data-event-id="2" style="margin-top:16px">
@@ -1426,7 +1532,7 @@
     </footer>
 
     <script>
-      // Danh sách 58 thành viên thật của Cộng Đồng Pickleball Cam Lâm (theo thứ tự đăng ký).
+      // Danh sách 57 thành viên thật của Cộng Đồng Pickleball Cam Lâm (theo thứ tự đăng ký).
       // Tất cả đều chưa được BTC chấm điểm trình — điểm sẽ cập nhật khi BTC chấm trong app chấm trình.
       var MEMBERS = [
         { name: "Tuấn Decor",           gender: "M", rating: null, club: "Tự do", photoLink: "https://drive.google.com/file/d/1cRtnZ04yNO4vQphblCTP9HohkBEAfCmV/view?usp=sharing", address: "Cam Đức – Cam Lâm" },
@@ -1485,8 +1591,7 @@
         { name: "Nguyễn Thị Thúy Liên", gender: "F", rating: null, club: "Campick", address: "Cam Lâm" },
         { name: "Việt Du Lịch",         gender: "M", rating: null, club: "Tự do", address: "Cam Ranh" },
         { name: "Trương Thiện Tân",     gender: "M", rating: null, club: "CLB goldenbay", address: "Cam Đức – Cam Lâm" },
-        { name: "nguyễn thái phụng",    gender: "M", rating: null, club: "chưa có", address: "Cam Hải Tây" },
-        { name: "Phú",                  gender: "M", rating: null, club: "Tự do", address: "Cam Đức – Cam Lâm" }
+        { name: "nguyễn thái phụng",    gender: "M", rating: null, club: "chưa có", address: "Cam Hải Tây" }
       ];
 
       // Định dạng điểm như app: 3,42 · 8,5 · 10
@@ -1877,7 +1982,7 @@
        khong co ban moi thi khong lam gi. Chi tai lai toi da 1 lan: neu
        duong dan da co ?v= dung ban moi thi dung (tranh lap vo han). */
     (function () {
-      var SITE_BUILD = "20261201-1932";
+      var SITE_BUILD = "20261201-2148";
       try {
         fetch("version.json?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
