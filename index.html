@@ -568,6 +568,13 @@
       .form-actions .btn-accent { flex: 2; }
       .locked-note { margin: 4px 0 0; font-size: 14px; line-height: 1.65; color: var(--dim); }
       .search-box { margin-top: 16px; }
+      /* Nut cai app PWA (01/12/2026) */
+      .install-strip { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 0; padding: 14px 16px; background: linear-gradient(120deg, #0d264e 0%, #163c63 60%, #2c6580 100%); color: #fff; border: 2px solid #eab308; border-radius: 14px; }
+      .install-strip-text { flex: 1 1 220px; font-size: 20px; font-weight: 800; line-height: 1.4; color: #fbbf24; }
+      .install-btn { flex: 0 0 auto; padding: 12px 24px; border: 0; border-radius: 999px; background: #eab308; color: #422006; font: 800 16px/1.2 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; box-shadow: 0 0 0 0 rgb(234 179 8 / .55); animation: installPulse 2s infinite; }
+      @keyframes installPulse { 0% { box-shadow: 0 0 0 0 rgb(234 179 8 / .55); } 70% { box-shadow: 0 0 0 12px rgb(234 179 8 / 0); } 100% { box-shadow: 0 0 0 0 rgb(234 179 8 / 0); } }
+      .install-help { margin: 10px 0 0; padding: 12px 16px; background: #f0f5ec; border: 1px solid #dde5d8; border-radius: 12px; font-size: 15px; line-height: 1.55; }
+      .install-help ol { margin: 6px 0 0; padding-left: 20px; }
       [hidden] { display: none !important; }
     </style>
   </head>
@@ -597,6 +604,12 @@
     </header>
 
     <main>
+      <!-- Nút cài app PWA (01/12/2026): hiện ngay trên trang, bấm là cài -->
+      <div class="install-strip" id="installStrip">
+        <span class="install-strip-text">📲 Cài app <strong>Cộng Đồng Pickleball Cam Lâm</strong></span>
+        <button type="button" class="install-btn" id="installBtn">Cài đặt app</button>
+      </div>
+      <div class="install-help" id="installHelp" hidden></div>
       <!-- ============================ TRANG CHỦ ============================ -->
       <section id="tab-home">
         <div class="card home-hero shadow-sm">
@@ -1860,7 +1873,7 @@
        khong co ban moi thi khong lam gi. Chi tai lai toi da 1 lan: neu
        duong dan da co ?v= dung ban moi thi dung (tranh lap vo han). */
     (function () {
-      var SITE_BUILD = "20261201-1555";
+      var SITE_BUILD = "20261201-1627";
       try {
         fetch("version.json?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -1883,6 +1896,36 @@
         navigator.serviceWorker.register('sw.js').catch(function () {});
       });
     }
+    </script>
+    <script>
+    /* Nút cài app PWA (01/12/2026): Android bấm là hiện bảng cài đặt của máy;
+       iPhone không cho cài thẳng nên bấm nút sẽ hiện hướng dẫn 3 bước.
+       Đã cài rồi (mở từ icon màn hình chính) thì ẩn hẳn. */
+    (function () {
+      var strip = document.getElementById('installStrip');
+      var btn = document.getElementById('installBtn');
+      var help = document.getElementById('installHelp');
+      if (!strip || !btn || !help) return;
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) { strip.hidden = true; return; }
+      var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var deferredPrompt = null;
+      var IOS_HTML = '<strong>Trên iPhone, cài app bằng 3 bước:</strong><ol><li>Bấm nút <strong>Chia sẻ</strong> (hình vuông có mũi tên lên) ở thanh dưới trình duyệt Safari.</li><li>Chọn <strong>Thêm vào MH chính</strong>.</li><li>Bấm <strong>Thêm</strong> ở góc trên.</li></ol>';
+      var ANDROID_HTML = '<strong>Trình duyệt này chưa hiện bảng cài đặt, anh chị cài bằng tay nhé:</strong><ol><li>Mở trang bằng trình duyệt Chrome trên điện thoại.</li><li>Bấm dấu ba chấm ở góc trên.</li><li>Chọn <strong>Thêm vào màn hình chính</strong>.</li></ol>';
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+      window.addEventListener('appinstalled', function () { strip.hidden = true; help.hidden = true; });
+      btn.addEventListener('click', function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+        } else {
+          help.innerHTML = isIos ? IOS_HTML : ANDROID_HTML;
+          help.hidden = !help.hidden;
+        }
+      });
+    })();
     </script>
   </body>
 </html>
