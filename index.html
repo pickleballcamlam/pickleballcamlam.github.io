@@ -674,7 +674,7 @@
           <p style="margin:10px 0 0;font-size:14px;color:var(--dim)">Chưa chia bảng — sẽ cập nhật tại đây sau khi có cặp đăng ký và BTC duyệt xong.</p>
         </div>
 <div style="margin-top:16px">
-  <h3 style="margin:0 0 4px;font-size:18px">Danh sách cặp đã đăng ký (2 cặp)</h3>
+  <h3 style="margin:0 0 4px;font-size:18px">Danh sách cặp đã đăng ký (3 cặp)</h3>
   <p style="margin:0 0 12px;font-size:13px;color:var(--dim)">Điểm trong bảng là điểm đôi PVNA đã kiểm chứng của từng VĐV; “Tổng điểm” là tổng điểm của cả cặp. Cặp vượt trần điểm của hạng sẽ không được nhận đăng ký · Chỉ cặp “Đã duyệt” mới được chia bảng.</p>
   <style>
     .pairs-2col{display:grid;gap:12px;align-items:start}
@@ -704,7 +704,7 @@
     <p class="pair-empty" style="margin-top:10px">Chưa có cặp nào đăng ký hạng này — hãy là cặp đầu tiên đăng ký nhé!</p>
   </div>
   <div class="card shadow-sm">
-    <div class="div-head"><h4>🎯 Đôi hỗn hợp 5.3</h4><span class="div-meta">Trần 5,36 · 2 cặp</span></div>
+    <div class="div-head"><h4>🎯 Đôi hỗn hợp 5.3</h4><span class="div-meta">Trần 5,36 · 3 cặp</span></div>
     <div class="pair-cols"><span>Vận động viên</span><span>Điểm PVNA</span></div>
     <div class="pair-card">
       <div class="pl-row"><span class="pl-idx">1</span><span class="pl-name">Bằng hồ</span><span class="pl-sex">Nam</span><span class="pl-score">2,69</span></div>
@@ -714,6 +714,11 @@
     <div class="pair-card">
       <div class="pl-row"><span class="pl-idx">1</span><span class="pl-name">Uyên</span><span class="pl-sex">Nữ</span><span class="pl-score">2,31</span></div>
       <div class="pl-row"><span class="pl-idx">2</span><span class="pl-name">Khánh</span><span class="pl-sex">Nam</span><span class="pl-score">2,78</span></div>
+      <div class="pair-foot"><span class="pair-total"><span class="pt-label">Tổng điểm</span><span class="pt-num">5,09</span></span><span class="pair-tags"><span class="ok">✔ Đã kiểm chứng PVNA</span></span></div>
+    </div>
+    <div class="pair-card">
+      <div class="pl-row"><span class="pl-idx">1</span><span class="pl-name">Huỳnh Thuỷ Uyên</span><span class="pl-sex">Nữ</span><span class="pl-score">2,31</span></div>
+      <div class="pl-row"><span class="pl-idx">2</span><span class="pl-name">Lương Khánh</span><span class="pl-sex">Nam</span><span class="pl-score">2,78</span></div>
       <div class="pair-foot"><span class="pair-total"><span class="pt-label">Tổng điểm</span><span class="pt-num">5,09</span></span><span class="pair-tags"><span class="ok">✔ Đã kiểm chứng PVNA</span></span></div>
     </div>
   </div>
@@ -1990,7 +1995,7 @@
        khong co ban moi thi khong lam gi. Chi tai lai toi da 1 lan: neu
        duong dan da co ?v= dung ban moi thi dung (tranh lap vo han). */
     (function () {
-      var SITE_BUILD = "20261202-0938";
+      var SITE_BUILD = "20261202-0947";
       try {
         fetch("version.json?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
