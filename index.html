@@ -658,10 +658,10 @@
           <ul style="margin:0;padding-left:20px;line-height:1.8;font-size:15px">
             <li><b>Đôi hỗn hợp 4.8</b> (dung sai 0.109): Vô địch <b>8.000.000đ</b>, Nhì <b>4.000.000đ</b>, Ba (đồng hạng 3) <b>2.000.000đ</b></li>
             <li><b>Đôi hỗn hợp 5.3</b> (dung sai 0.059): Vô địch <b>10.000.000đ</b>, Nhì <b>5.000.000đ</b>, Ba (đồng hạng 3) <b>2.000.000đ</b></li>
-            <li>Dung sai nhà tài trợ:<br /><span style="display:inline-block;padding-left:20px">– Nhà tài trợ Kim cương: dung sai 0.2 (1 đôi)</span><br /><span style="display:inline-block;padding-left:20px">– Nhà tài trợ Vàng: dung sai 0.159 (2 đôi)</span><br /><span style="display:inline-block;padding-left:20px">– Đồng tài trợ: dung sai 0.109 (2 đôi)</span></li>
+            <li>Dung sai nhà tài trợ:<br /><span style="display:inline-block;padding-left:20px;white-space:nowrap">– Kim cương: dung sai 0.2 (1 đôi)</span><br /><span style="display:inline-block;padding-left:20px;white-space:nowrap">– Vàng: dung sai 0.159 (2 đôi)</span><br /><span style="display:inline-block;padding-left:20px;white-space:nowrap">– Đồng tài trợ: dung sai 0.109 (2 đôi)</span></li>
             <li>Giải thưởng kèm cúp + quà nhà tài trợ (nếu có)</li>
             <li>Lệ phí: <b>500.000đ / vận động viên</b></li>
-            <li>Đăng ký: liên hệ <b>0903 305 634</b> (Ms. Uyên)</li>
+            <li style="white-space:nowrap">Đăng ký: <b>0903 305 634</b> (Ms. Uyên)</li>
           </ul>
           <a href="https://zaloapp.com/qr/g/2auf2cvrzn47nsasuori?src=qr" target="_blank" rel="noopener" class="cta-ball shadow-sm" style="display:inline-block;margin-top:14px;text-decoration:none">💬 Vào nhóm Zalo “VĐV Bo&amp;Boy 2027”</a>
         </div>
@@ -879,9 +879,44 @@
                 return;
               }
             }
+            // Kiểm tra số điện thoại TRƯỚC KHI gửi (quy tắc: 1 số điện thoại chỉ thuộc về đúng 1 VĐV).
+            if (d.player1Phone === d.player2Phone) {
+              errEl.textContent = "Hai VĐV trong cặp không được dùng chung một số điện thoại.";
+              errEl.hidden = false;
+              errEl.scrollIntoView({ behavior: "smooth", block: "center" });
+              return;
+            }
             submitBtn.disabled = true;
+            submitBtn.textContent = "Đang kiểm tra số điện thoại...";
+            var PAIR_EXEC_URL = "https://script.google.com/macros/s/AKfycbxf2UFn4ZHM8BNRnQNvIpEtHZFwKfwp1z3-gSAEzrFccegWMUw64zCI3fdy6gyS0xtV/exec";
+            function checkPhone(phone, name){
+              var url = PAIR_EXEC_URL + "?action=checkPhone&phone=" + encodeURIComponent(phone) + "&name=" + encodeURIComponent(name);
+              var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+              var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+              return fetch(url, ctrl ? { signal: ctrl.signal } : {})
+                .then(function(res){ return res.json().catch(function(){ return null; }); })
+                .then(function(data){ if (timer) clearTimeout(timer); return (data && data.ok === true) ? data : null; })
+                .catch(function(){ if (timer) clearTimeout(timer); return null; });
+            }
+            Promise.all([ checkPhone(d.player1Phone, d.player1Name), checkPhone(d.player2Phone, d.player2Name) ])
+              .then(function(results){
+                for (var i = 0; i < results.length; i++) {
+                  var r = results[i];
+                  if (r && r.known === true && r.samePerson === false) {
+                    var ph = i === 0 ? d.player1Phone : d.player2Phone;
+                    errEl.textContent = "Số điện thoại " + ph + " đã đăng ký cho VĐV " + (r.registeredName || "") + ". Vui lòng kiểm tra lại số điện thoại hoặc liên hệ BTC.";
+                    errEl.hidden = false;
+                    errEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "🤚 Đăng ký cặp tham gia";
+                    return;
+                  }
+                }
+                sendPair();
+              });
+            function sendPair(){
             submitBtn.textContent = "Đang gửi đăng ký...";
-            fetch("https://script.google.com/macros/s/AKfycbxf2UFn4ZHM8BNRnQNvIpEtHZFwKfwp1z3-gSAEzrFccegWMUw64zCI3fdy6gyS0xtV/exec", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })
+            fetch(PAIR_EXEC_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })
               .then(function(res){ return res.json().catch(function(){ return null; }).then(function(data){
                 if (!data || data.ok !== true) { var t = data && (data.error || data.message) ? " (" + (data.error || data.message) + ")" : ""; throw new Error("server" + t); }
                 return data;
@@ -904,6 +939,7 @@
                 errEl.scrollIntoView({ behavior: "smooth", block: "center" });
               })
               .then(function(){ submitBtn.disabled = false; submitBtn.textContent = "🤚 Đăng ký cặp tham gia"; });
+            }
           });
         })();
         </script>
@@ -2012,7 +2048,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261202-1205";
+      var SITE_BUILD = "20261202-1216";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
