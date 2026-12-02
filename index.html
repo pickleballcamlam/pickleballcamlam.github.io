@@ -712,12 +712,14 @@
     <div class="pair-card">
       <div class="pl-row"><span class="pl-idx">1</span><span class="pl-name">Bằng hồ</span><span class="pl-sex">Nam</span><span class="pl-score">2,69</span></div>
       <div class="pl-row"><span class="pl-idx">2</span><span class="pl-name">Phú</span><span class="pl-sex">Nam</span><span class="pl-score">2,6</span></div>
-      <div class="pair-foot"><span class="pair-total"><span class="pt-label">Tổng điểm</span><span class="pt-num">5,29</span></span><span class="pair-tags"><span class="wait">⏳ Chờ BTC duyệt</span></span></div>
+      <div class="pair-foot"><span class="pair-total"><span class="pt-label">Tổng điểm</span><span class="pt-num">5,29</span></span><span class="pair-tags"><span style="color:#b3261e">✘ Không duyệt</span></span></div>
+      <div style="margin-top:6px;font-size:13.5px;color:#b3261e;line-height:1.5">Lý do: Test</div>
     </div>
     <div class="pair-card">
       <div class="pl-row"><span class="pl-idx">1</span><span class="pl-name">Uyên</span><span class="pl-sex">Nữ</span><span class="pl-score">2,31</span></div>
       <div class="pl-row"><span class="pl-idx">2</span><span class="pl-name">Khánh</span><span class="pl-sex">Nam</span><span class="pl-score">2,78</span></div>
-      <div class="pair-foot"><span class="pair-total"><span class="pt-label">Tổng điểm</span><span class="pt-num">5,09</span></span><span class="pair-tags"><span class="ok">✔ Đã kiểm chứng PVNA</span></span></div>
+      <div class="pair-foot"><span class="pair-total"><span class="pt-label">Tổng điểm</span><span class="pt-num">5,09</span></span><span class="pair-tags"><span style="color:#b3261e">✘ Không duyệt</span></span></div>
+      <div style="margin-top:6px;font-size:13.5px;color:#b3261e;line-height:1.5">Lý do: Bị trùng</div>
     </div>
     <div class="pair-card">
       <div class="pl-row"><span class="pl-idx">1</span><span class="pl-name">Huỳnh Thuỷ Uyên</span><span class="pl-sex">Nữ</span><span class="pl-score">2,31</span></div>
@@ -1108,6 +1110,7 @@
           var BLOCK = document.getElementById("btc-review-boboy");
           if (!BLOCK) return;
           var EVENT_ID = BLOCK.getAttribute("data-event-id") || "2";
+          var lastBtcPairs = [];
           var EXEC_URL = "https://script.google.com/macros/s/AKfycbxf2UFn4ZHM8BNRnQNvIpEtHZFwKfwp1z3-gSAEzrFccegWMUw64zCI3fdy6gyS0xtV/exec";
           var SKEY = "btc_session_" + EVENT_ID;
           var $ = function (id) { return document.getElementById(id); };
@@ -1253,6 +1256,7 @@
               ' <a href="https://pickleballvna.org/players?search=' + encodeURIComponent(p.phone) + '" target="_blank" rel="noopener">Soi PVNA</a></div>';
           }
           function renderPairs(pairs) {
+            lastBtcPairs = pairs || [];
             var box = $("btc-pairs-" + EVENT_ID);
             var st = $("btc-status-" + EVENT_ID);
             if (!pairs.length) {
@@ -1295,6 +1299,42 @@
               });
             });
           }
+          // Cap nhat NGAY the cap trong danh sach dang ky cong khai tren cung trang
+          // (khong doi dong bo may chu): tim the .pair-card co ten 2 VDV, doi chip
+          // trang thai + them ly do khi bi tu choi. Khong tim thay the thi thoi —
+          // lan dong bo sau se ve lai dung.
+          function updatePublicPairCard(pairId, decision, reason) {
+            var pr = null;
+            for (var i = 0; i < lastBtcPairs.length; i++) {
+              if (String(lastBtcPairs[i].pairId) === String(pairId)) { pr = lastBtcPairs[i]; break; }
+            }
+            if (!pr) return;
+            var n1 = (pr.p1 && pr.p1.name) || "";
+            var n2 = (pr.p2 && pr.p2.name) || "";
+            if (!n1 || !n2) return;
+            var cards = BLOCK.querySelectorAll(".pair-card");
+            for (var j = 0; j < cards.length; j++) {
+              var txt = cards[j].textContent || "";
+              if (txt.indexOf(n1) < 0 || txt.indexOf(n2) < 0) continue;
+              var tags = cards[j].querySelector(".pair-tags");
+              if (tags) {
+                tags.innerHTML = decision === "approve"
+                  ? '<span class="ok">✔ Đã duyệt</span>'
+                  : '<span style="color:#b3261e">✘ Không duyệt</span>';
+              }
+              var foot = cards[j].querySelector(".pair-foot");
+              if (decision === "reject" && foot) {
+                var old = cards[j].querySelector(".btc-public-reason");
+                if (old) old.parentNode.removeChild(old);
+                var div = document.createElement("div");
+                div.className = "btc-public-reason";
+                div.setAttribute("style", "margin-top:6px;font-size:13.5px;color:#b3261e;line-height:1.5");
+                div.textContent = "Lý do: " + (reason || "");
+                foot.parentNode.insertBefore(div, foot.nextSibling);
+              }
+              return;
+            }
+          }
           function decide(pairId, decision, reason, card) {
             var sess = getSession();
             if (!sess) { showLogin(); loginMsg("Phiên đăng nhập hết hạn, đăng nhập lại nhé."); return; }
@@ -1307,6 +1347,7 @@
             })
               .then(function (data) {
                 if (!data || data.ok !== true) throw new Error((data && data.error) || "server");
+                updatePublicPairCard(pairId, decision, reason);
                 loadPairs();
               })
               .catch(function (err) {
@@ -2048,7 +2089,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261202-1216";
+      var SITE_BUILD = "20261202-1237";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
