@@ -1312,7 +1312,9 @@
             var n1 = (pr.p1 && pr.p1.name) || "";
             var n2 = (pr.p2 && pr.p2.name) || "";
             if (!n1 || !n2) return;
-            var cards = BLOCK.querySelectorAll(".pair-card");
+            var scope = BLOCK;
+            while (scope && !scope.querySelector(".pair-card")) scope = scope.parentElement;
+            var cards = scope ? scope.querySelectorAll(".pair-card") : [];
             for (var j = 0; j < cards.length; j++) {
               var txt = cards[j].textContent || "";
               if (txt.indexOf(n1) < 0 || txt.indexOf(n2) < 0) continue;
@@ -2089,7 +2091,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261202-1237";
+      var SITE_BUILD = "20261202-1244";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
