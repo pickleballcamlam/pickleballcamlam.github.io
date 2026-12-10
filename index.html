@@ -2074,7 +2074,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261210-1603";
+      var SITE_BUILD = "20261210-2044";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
@@ -2084,18 +2084,69 @@
           history.replaceState(null, "", u0.pathname + u0.search + u0.hash);
         }
       } catch (e) {}
-      try {
-        fetch("version.json?t=" + Date.now(), { cache: "no-store" })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
-            if (!d || !d.version || d.version === SITE_BUILD) return;
-            if (initialV === d.version) return;
-            var u = new URL(location.href);
-            u.searchParams.set("v", d.version);
-            location.replace(u.toString());
-          })
-          .catch(function () {});
-      } catch (e) {}
+      /* CAP NHAT KHI QUAY LAI APP (10/12/2026, anh Tony bao loi): app cai
+         tren man hinh chinh thuong van mo san trong may, quay lai xem sau
+         vai gio trang khong tai lai nen van hien du lieu cu (vd 0 cap).
+         Vi vay kiem tra ban moi ca khi: trang quay lai hien thi
+         (visibilitychange/pageshow/focus) va dinh ky 4 phut khi dang mo.
+         Chong goi lien tuc: toi da 1 lan kiem tra moi 45 giay. Dang go
+         do form / form da co du lieu nhap thi HOAN tai lai (khong lam mat
+         du lieu dang nhap), lan kiem tra sau se thu lai. Chong lap reload:
+         nho ban da tai lai trong sessionStorage + chot initialV o tren. */
+      var lastCheckAt = 0;
+      var checking = false;
+      function userBusy() {
+        try {
+          var ae = document.activeElement;
+          if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable)) return true;
+          var fields = document.querySelectorAll("input, textarea, select");
+          for (var i = 0; i < fields.length; i++) {
+            var f = fields[i];
+            var t = (f.type || "").toLowerCase();
+            if (t === "hidden" || t === "submit" || t === "button" || t === "reset" || t === "file") continue;
+            if (t === "checkbox" || t === "radio") { if (f.checked) return true; continue; }
+            if (f.tagName === "SELECT") { if (f.selectedIndex > 0) return true; continue; }
+            if (f.value && String(f.value).trim() !== "") return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+      function reloadFor(version) {
+        if (initialV === version) return;
+        try {
+          if (sessionStorage.getItem("camlam_reloaded_for") === version) return;
+          sessionStorage.setItem("camlam_reloaded_for", version);
+        } catch (e) {}
+        var u = new URL(location.href);
+        u.searchParams.set("v", version);
+        location.replace(u.toString());
+      }
+      function checkVersion(force) {
+        var now = Date.now();
+        if (checking) return;
+        if (!force && now - lastCheckAt < 45000) return;
+        if (document.hidden) return;
+        lastCheckAt = now;
+        checking = true;
+        try {
+          fetch("version.json?t=" + now, { cache: "no-store" })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+              checking = false;
+              if (!d || !d.version || d.version === SITE_BUILD) return;
+              if (userBusy()) return;
+              reloadFor(d.version);
+            })
+            .catch(function () { checking = false; });
+        } catch (e) { checking = false; }
+      }
+      checkVersion(true);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) checkVersion(false);
+      });
+      window.addEventListener("pageshow", function () { checkVersion(false); });
+      window.addEventListener("focus", function () { checkVersion(false); });
+      setInterval(function () { checkVersion(false); }, 4 * 60 * 1000);
     })();
     </script>
     <script>
