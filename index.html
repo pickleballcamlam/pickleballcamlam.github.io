@@ -1810,7 +1810,7 @@
         </div>
         <div class="rank-search">
           <label class="sr-only" for="rank-search">Tìm vận động viên trong bảng xếp hạng</label>
-          <input id="rank-search" class="input" placeholder="🔎 Tìm vận động viên (gõ không dấu cũng được)…" />
+          <input id="rank-search" class="input" placeholder="🔎 Tìm trong tốp 10 (gõ không dấu cũng được)…" />
         </div>
         <div class="rank-list" id="rankList"></div>
         <div class="empty-box" id="rankEmpty" style="margin-top:16px" hidden>
@@ -1818,7 +1818,7 @@
           <p class="t">Không tìm thấy vận động viên nào</p>
           <p class="d">Anh/chị thử gõ tên khác nhé.</p>
         </div>
-        <p class="rank-note">Chưa xếp hạng: Lê Trang — thành viên mới, Ban tổ chức sẽ chấm và cập nhật thứ hạng sau.</p>
+        <p class="rank-note">Vinh danh tốp 10 vận động viên dẫn đầu cộng đồng.</p>
       </section>
 
       <!-- ============================ THÀNH VIÊN ============================ -->
@@ -2307,7 +2307,7 @@
         var q = stripAccents(rankSearch.value.trim().toLowerCase());
         rankList.innerHTML = "";
         var shown = 0;
-        RANKING.forEach(function (e) {
+        RANKING.slice(0, 10).forEach(function (e) {
           var hay = stripAccents((e.name + " " + (e.club || "")).toLowerCase());
           if (q && hay.indexOf(q) === -1) return;
           shown++;
@@ -2468,7 +2468,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261223-2003";
+      var SITE_BUILD = "20261223-2009";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
