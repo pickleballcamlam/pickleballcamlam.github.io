@@ -678,8 +678,20 @@
       .hscroll { overflow: visible; -webkit-mask-image: none; mask-image: none; padding: 0; }
       .event-hcard { width: 100%; max-width: 560px; }
       .event-hcard .t { padding: 12px 16px 0; font-size: 17px; color: var(--navy); }
-      .event-hcard .d { padding: 2px 16px 14px; font-size: 15px; color: #b97e10; }
+      .event-hcard .d { padding: 2px 16px 0; font-size: 15px; color: #b97e10; }
       .home-latest-title { color: var(--navy); font-size: 21px; font-weight: 900; }
+      /* Chi tiet giai la man hinh rieng nhu app: mac dinh an, bam the moi mo */
+      #tab-events:not(.detail-open) > *:not(.section-head):not(.home-section--list) { display: none !important; }
+      #tab-events.detail-open > .section-head,
+      #tab-events.detail-open > .home-section--list { display: none !important; }
+      .event-back-btn { display: inline-flex; align-items: center; gap: 6px; margin: 30px 0 2px;
+        background: var(--navy); color: #fff; border: 0; border-radius: 999px; cursor: pointer;
+        font-weight: 900; font-size: 15.5px; padding: 11px 20px; min-height: 46px; font-family: inherit; }
+      .event-hcard .event-more { display: inline-flex; align-items: center; gap: 6px;
+        margin: 2px 14px 14px; background: var(--amber); color: #241a00; border-radius: 999px;
+        font-weight: 900; font-size: 14.5px; padding: 10px 18px; }
+      .event-hcard:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+      body.event-detail-open .install-strip { display: none !important; }
 
 
       /* Giải đấu */
@@ -825,7 +837,6 @@
       .event-hcard .d { padding: 4px 14px 0; font-size: 14px; font-weight: 700; }
       .event-hcard .m { padding: 3px 14px 13px; font-size: 13.5px; color: var(--dim); line-height: 1.45; }
       .home-latest-title { font-size: 19px; margin: 20px 0 0; }
-      #event-boboy { display: none; }
       .podium { gap: 8px; }
       .podium-card { padding: 14px 5px 12px; border-radius: 15px; }
       .podium-card.first { padding-top: 20px; }
@@ -914,9 +925,10 @@
           <h2 class="tab-title">Giải đấu đang mở đăng ký</h2>
           <div class="rule"></div>
         </div>
-        <div class="home-section">
-          <div class="hscroll" id="homeEvents"><article class="event-hcard" data-goto="events"><span class="poster-frame"><img class="poster-bg" src="https://drive.google.com/thumbnail?id=1ezYmcicVbnmf9bJftcsNFDOY873_01iM&amp;sz=w800" alt="" aria-hidden="true" loading="lazy" /><img class="poster-main" src="https://drive.google.com/thumbnail?id=1ezYmcicVbnmf9bJftcsNFDOY873_01iM&amp;sz=w800" alt="Poster Giải Pickleball Bo&amp;Boy — Chào năm mới 2027" loading="lazy" /></span><div class="t">Giải Pickleball Bo&amp;Boy — Chào năm mới 2027</div><div class="d">📅 10/01/2027 &nbsp;·&nbsp; 📍 Sân Bo&amp;Boy, Cam Lâm</div><div class="m">Đang mở đăng ký · BTC duyệt từng cặp theo điểm PVNA</div></article></div>
+        <div class="home-section home-section--list">
+          <div class="hscroll" id="homeEvents"><article class="event-hcard" data-open-event="boboy" tabindex="0" role="button" aria-label="Xem chi tiết Giải Pickleball Bo&amp;Boy — Chào năm mới 2027"><span class="poster-frame"><img class="poster-bg" src="https://drive.google.com/thumbnail?id=1ezYmcicVbnmf9bJftcsNFDOY873_01iM&amp;sz=w800" alt="" aria-hidden="true" loading="lazy" /><img class="poster-main" src="https://drive.google.com/thumbnail?id=1ezYmcicVbnmf9bJftcsNFDOY873_01iM&amp;sz=w800" alt="Poster Giải Pickleball Bo&amp;Boy — Chào năm mới 2027" loading="lazy" /></span><div class="t">Giải Pickleball Bo&amp;Boy — Chào năm mới 2027</div><div class="d">📅 10/01/2027 &nbsp;·&nbsp; 📍 Sân Bo&amp;Boy, Cam Lâm</div><div class="m">Đang mở đăng ký · BTC duyệt từng cặp theo điểm PVNA</div><span class="event-more">Xem chi tiết →</span></article></div>
         </div>
+        <button type="button" class="event-back-btn" id="eventBackBtn">← Giải đấu</button>
         <div class="home-section">
           <h3 class="home-latest-title">Chi tiết giải Bo&amp;Boy</h3>
         </div>
@@ -1930,9 +1942,6 @@
         <a href="https://camlampickleball.dpdns.org">Website: camlampickleball.dpdns.org</a>
       </nav>
     </footer>
-    <div class="sticky-reg" id="stickyReg">
-      <button type="button" data-open-reg="1">🙋 Đăng ký thành viên</button>
-    </div>
 
     <script>
       // Danh sách 60 thành viên thật của Cộng Đồng Pickleball Cam Lâm (theo thứ tự đăng ký).
@@ -2014,7 +2023,24 @@
 
       /* ---------------- Chuyển tab ---------------- */
       var tabBtns = document.querySelectorAll(".nav-btn");
+      var eventsSection = document.getElementById("tab-events");
+      function openEventDetail(targetEl) {
+        if (eventsSection) eventsSection.classList.add("detail-open");
+        document.body.classList.add("event-detail-open");
+        tabBtns.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-nav") === "events");
+        });
+        requestAnimationFrame(function () {
+          var el = targetEl || eventsSection;
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+      function closeEventDetail() {
+        if (eventsSection) eventsSection.classList.remove("detail-open");
+        document.body.classList.remove("event-detail-open");
+      }
       function goTab(key) {
+        if (key === "events") closeEventDetail();
         tabBtns.forEach(function (b) {
           b.classList.toggle("active", b.getAttribute("data-nav") === key);
         });
@@ -2026,14 +2052,21 @@
         b.addEventListener("click", function () { goTab(b.getAttribute("data-nav")); });
       });
       document.addEventListener("click", function (e) {
+        var card = e.target.closest("[data-open-event]");
+        if (card) { openEventDetail(); return; }
         var t = e.target.closest("[data-goto]");
         if (!t) return;
         goTab(t.getAttribute("data-goto"));
-        var evId = t.getAttribute("data-event");
-        if (evId) {
-          var el = document.getElementById("event-" + evId);
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var card = e.target.closest ? e.target.closest("[data-open-event]") : null;
+        if (card) { e.preventDefault(); openEventDetail(); }
+      });
+      var eventBackBtn = document.getElementById("eventBackBtn");
+      if (eventBackBtn) eventBackBtn.addEventListener("click", function () {
+        closeEventDetail();
+        if (eventsSection) eventsSection.scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
       /* ---------------- Mục Thành viên ---------------- */
@@ -2338,18 +2371,10 @@
       document.getElementById("logoHomeBtn").addEventListener("click", function () { goTab("home"); });
       document.getElementById("footerLogoBtn").addEventListener("click", function () { goTab("home"); });
       document.getElementById("footerBtcBtn").addEventListener("click", function () {
-        var el = document.getElementById("btc-review-boboy");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        openEventDetail(document.getElementById("btc-review-boboy"));
       });
 
-      /* ===== Thanh đăng ký dính đáy: hiện sau hero (mobile) ===== */
-      var stickyReg = document.getElementById("stickyReg");
       if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (entries) {
-          var past = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
-          stickyReg.classList.toggle("show", past);
-          document.body.classList.toggle("has-sticky-reg", past);
-        }, { threshold: 0 }).observe(document.getElementById("tab-home"));
         /* ===== Gạch vàng mục đang xem ===== */
         var spy = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
@@ -2385,13 +2410,16 @@
         EVENTS.filter(function (ev) { return ev.id === "boboy"; }).forEach(function (ev) {
           var card = document.createElement("article");
           card.className = "event-hcard";
-          card.setAttribute("data-goto", "events");
-          card.setAttribute("data-event", ev.id);
+          card.setAttribute("data-open-event", ev.id);
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", "Xem chi tiết " + ev.title);
           card.innerHTML =
             '<span class="poster-frame"><img class="poster-bg" src="' + esc(ev.poster) + '" alt="" aria-hidden="true" loading="lazy" /><img class="poster-main" src="' + esc(ev.poster) + '" alt="Poster ' + esc(ev.title) + '" loading="lazy" /></span>' +
             '<div class="t"></div>' +
             '<div class="d">📅 ' + esc(ev.dateLabel) + " &nbsp;·&nbsp; 📍 Sân Bo&amp;Boy, Cam Lâm</div>" +
-            '<div class="m">Đang mở đăng ký · BTC duyệt từng cặp theo điểm PVNA</div>';
+            '<div class="m">Đang mở đăng ký · BTC duyệt từng cặp theo điểm PVNA</div>' +
+            '<span class="event-more">Xem chi tiết →</span>';
           card.querySelector(".t").textContent = ev.title;
           row.appendChild(card);
         });
@@ -2468,7 +2496,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261223-2009";
+      var SITE_BUILD = "20261223-2011";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
