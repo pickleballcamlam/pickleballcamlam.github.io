@@ -1648,6 +1648,10 @@
       .finished-events h3{font-size:19px;font-weight:800;color:#f7f2e7;margin:0 0 8px}
       .finished-empty{font-size:13px;color:#a9bcd2;line-height:1.55;border:1px dashed rgba(247,242,231,.28);border-radius:14px;padding:11px 13px;margin:0}
       @media (min-width:760px){.event-hcard{max-width:720px}.finished-events{max-width:720px}}
+
+      /* Muc giai da thi dau phai hien duoi the giai sap dien ra */
+      #tab-events:not(.detail-open) > div.finished-events#finishedEvents{display:block !important}
+      #tab-events.detail-open > .finished-events{display:none !important}
 </style>
   </head>
   <body>
@@ -3641,7 +3645,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261224-1312";
+      var SITE_BUILD = "20261224-1315";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
