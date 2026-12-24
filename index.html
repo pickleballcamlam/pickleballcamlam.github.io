@@ -2605,12 +2605,7 @@
           <h2 class="tab-title">Vinh danh<span class="amber-line">top đầu</span></h2>
           <div class="rule"></div>
         </div>
-        <p class="section-intro">Xếp theo điểm trình diễn đàn Cam Lâm do Ban tổ chức chấm, điểm hiện ở cột phải mỗi vận động viên. Tìm theo tên hoặc sân/CLB, gõ không dấu cũng ra.</p>
-        <div class="rank-search">
-          <label class="sr-only" for="rank-search">Tìm vận động viên trong bảng xếp hạng</label>
-          <input id="rank-search" class="input" placeholder="Tìm vận động viên…" />
-        </div>
-        <p class="rank-search-info" id="rankSearchInfo" hidden></p>
+        <p class="section-intro">Vinh danh tốp 10 theo điểm trình diễn đàn Cam Lâm do Ban tổ chức chấm.</p>
         <div class="podium" id="rankPodium">
           <div class="podium-card"><img src="https://drive.google.com/thumbnail?id=1SO8jAdyalGZblfI_d2QUWyDSA66t43Ux&amp;sz=w160" width="76" height="76" alt="Ảnh đại diện của Nhiên" loading="lazy" decoding="async" /><div class="pname">Nhiên<span class="tick-badge tick-gold" title="Tick vàng — BTC duyệt bảo lãnh hoặc đủ 10 trận" aria-label="Tick vàng — BTC duyệt bảo lãnh hoặc đủ 10 trận">✓</span></div><div class="pclub">Campick</div><div class="pscore"><span class="score-pill">2.75</span></div><div class="prank-band" aria-label="Hạng 2">2</div></div>
           <div class="podium-card first"><img src="https://drive.google.com/thumbnail?id=1pAHATBnvFohz8A8puY74RQx3c12ZumRa&amp;sz=w160" width="76" height="76" alt="Ảnh đại diện của Kha Campick" loading="lazy" decoding="async" /><div class="pname">Kha Campick<span class="tick-badge tick-gold" title="Tick vàng — BTC duyệt bảo lãnh hoặc đủ 10 trận" aria-label="Tick vàng — BTC duyệt bảo lãnh hoặc đủ 10 trận">✓</span></div><div class="pclub">Campick</div><div class="pscore"><span class="score-pill">2.80</span></div><div class="prank-band" aria-label="Hạng 1">1</div></div>
@@ -3377,7 +3372,7 @@
         return row;
       }
       function renderRanking() {
-        var q = stripAccents(rankSearch.value.trim().toLowerCase());
+        var q = rankSearch ? stripAccents(rankSearch.value.trim().toLowerCase()) : "";
         var podium = document.getElementById("rankPodium");
         var info = document.getElementById("rankSearchInfo");
         rankList.innerHTML = "";
@@ -3419,7 +3414,7 @@
             : "Xem tất cả " + RANKING.length + " vận động viên đã chấm điểm";
         }
       }
-      rankSearch.addEventListener("input", function () {
+      if (rankSearch) rankSearch.addEventListener("input", function () {
         rankSearchExpanded = false;
         renderRanking();
       });
@@ -3572,7 +3567,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261224-1239";
+      var SITE_BUILD = "20261224-1241";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
