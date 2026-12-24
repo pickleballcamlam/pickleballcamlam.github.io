@@ -1586,6 +1586,42 @@
       /* Ghi chu tick nam o muc danh sach thanh vien (Tony 24/12/2026) */
       #tab-members .tick-legend{justify-content:flex-start;margin:10px 0 14px;font-size:13px;gap:6px 14px}
       #tab-members .tick-legend .tick-badge{width:16px;height:16px;font-size:10px}
+
+      /* The thanh vien + ho so gon theo dien thoai (anh Tony chup 12:51 24/12/2026) */
+      .member-tile{padding:10px 6px;border-radius:14px}
+      .member-tile .avatar,.member-tile .avatar-initial{width:44px;height:44px}
+      .member-tile .mt-name{font-size:14px;margin-top:6px;min-height:2.5em;line-height:1.25}
+      .member-tile .mt-name .tick-badge{width:15px;height:15px;font-size:10px}
+      .member-tile .mt-sub{font-size:12px;margin-top:2px}
+      .member-tile .mt-score{margin-top:6px}
+      .member-tile .score-pill{font-size:14px;padding:3px 12px;border-width:1.5px}
+      .member-tile .score-pill small{font-size:9.5px}
+      .member-profile{padding:12px;border-radius:16px}
+      .member-profile .mp-head{gap:10px}
+      .member-profile .avatar,.member-profile .avatar-initial{width:48px;height:48px}
+      .member-profile .mp-name{font-size:17px}
+      .member-profile .mp-name .tick-badge{width:16px;height:16px;font-size:10px}
+      .member-profile .mp-gender{font-size:12.5px}
+      .member-profile .mp-club{font-size:12.5px}
+      .mp-score{padding:10px 12px;margin-top:10px;border-radius:12px;gap:10px}
+      .mp-score .ms-num{font-size:32px}
+      .mp-score .ms-txt{font-size:13px;line-height:1.4}
+      .mp-stats{gap:6px;margin-top:8px}
+      .mp-stat{padding:7px 2px;border-radius:11px}
+      .mp-stat .st-num{font-size:18px}
+      .mp-stat .st-label{font-size:10px}
+      .mp-progress{margin-top:8px;padding:9px 11px;border-radius:11px}
+      .mp-progress .pg-txt{font-size:13px;line-height:1.45}
+      .pg-bar{height:7px;margin-top:7px}
+      .mp-history-btn{font-size:13px;padding:9px 11px;margin-top:8px;border-radius:11px}
+
+      /* Ho so xo ngay cho VDV trong luoi (Tony 12:51 24/12/2026) */
+      .member-grid .member-profile{grid-column:1/-1;margin-top:0}
+
+      /* Diem trong ho so giu to noi bat nhu cu (Tony 12:52 24/12/2026) */
+      .mp-score{padding:14px 16px}
+      .mp-score .ms-num{font-size:44px}
+      .mp-score .ms-txt{font-size:14px}
 </style>
   </head>
   <body>
@@ -3015,9 +3051,12 @@
       }
       function renderMembers() {
         var q = stripAccents(searchInput.value.trim().toLowerCase());
+        var profileBox = document.getElementById("memberProfile");
+        if (profileBox && profileBox.parentNode) profileBox.parentNode.removeChild(profileBox);
         memberGrid.innerHTML = "";
         var shown = 0;
         var displayed = 0;
+        var selectedIndex = -1;
         orderedMembers().forEach(function (m) {
           var hay = stripAccents((memberDisplayName(m) + " " + memberSubText(m)).toLowerCase());
           if (q && hay.indexOf(q) === -1) return;
@@ -3049,6 +3088,7 @@
           card.addEventListener("keydown", function (e) {
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleProfile(); }
           });
+          if (selectedMember === m) selectedIndex = displayed;
           memberGrid.appendChild(card);
           displayed++;
         });
@@ -3061,6 +3101,16 @@
         if (moreBtn) {
           moreBtn.hidden = !!q || MEMBERS.length <= 12;
           moreBtn.textContent = membersExpanded ? "Thu gọn danh sách" : "Xem tất cả " + MEMBERS.length + " thành viên";
+        }
+        if (profileBox) {
+          if (selectedMember && selectedIndex >= 0) {
+            var cols = window.innerWidth >= 760 ? 4 : 2;
+            var rowEnd = Math.min(displayed - 1, Math.floor(selectedIndex / cols) * cols + cols - 1);
+            var ref = memberGrid.children[rowEnd + 1] || null;
+            memberGrid.insertBefore(profileBox, ref);
+          } else if (memberGrid.parentNode) {
+            memberGrid.parentNode.insertBefore(profileBox, memberGrid.nextSibling);
+          }
         }
         renderMemberProfile();
       }
@@ -3565,7 +3615,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261224-1244";
+      var SITE_BUILD = "20261224-1253";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
