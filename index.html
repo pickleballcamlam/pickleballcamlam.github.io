@@ -1652,6 +1652,38 @@
       /* Muc giai da thi dau phai hien duoi the giai sap dien ra */
       #tab-events:not(.detail-open) > div.finished-events#finishedEvents{display:block !important}
       #tab-events.detail-open > .finished-events{display:none !important}
+
+      /* The giai tang ti le + bo 0 cap + huy hieu hien ro (Tony 13:23 24/12/2026) */
+      .event-hcard{gap:14px;padding:12px}
+      .event-hcard .poster-frame{width:102px;height:128px}
+      .event-hcard .poster-main{width:102px;height:128px}
+      .event-hcard .event-official{position:static;display:inline-block;font-size:11px;padding:3px 9px}
+      .event-hcard .event-body .t{font-size:18px;margin-top:6px}
+      .event-meta{font-size:14px;margin-top:4px}
+      .event-chips{gap:7px;margin-top:9px}
+      .event-chip{font-size:12.5px;padding:4px 10px}
+      .event-row{justify-content:flex-end;margin-top:11px}
+      .event-pairs{font-size:13px;margin-right:auto}
+      .event-hcard .event-body .event-more{font-size:14px;padding:9px 16px}
+
+      /* Hai vien hang muc cung mot hang ngang (Tony 13:26 24/12/2026) */
+      .event-hcard{gap:12px}
+      .event-hcard .poster-frame{width:94px;height:118px}
+      .event-hcard .poster-main{width:94px;height:118px}
+      .event-chips{display:flex;flex-wrap:wrap;gap:7px}
+      .event-chip{font-size:12px;padding:4px 9px;white-space:nowrap}
+      .event-chips .event-chip:nth-child(1),.event-chips .event-chip:nth-child(2){flex:1 1 0;text-align:center}
+
+      /* Vien hang muc nam duoi poster, ngang het the (Tony 13:27 24/12/2026) */
+      .event-hcard{gap:14px}
+      .event-hcard .poster-frame{width:102px;height:128px}
+      .event-hcard .poster-main{width:102px;height:128px}
+      .event-chips{display:flex;flex-wrap:wrap;gap:7px;margin-left:-116px;width:calc(100% + 116px);margin-top:12px}
+      .event-chip{font-size:12.5px;padding:5px 11px;white-space:nowrap;flex:0 1 auto;min-width:0}
+      .event-chips .event-chip:nth-child(1),.event-chips .event-chip:nth-child(2){flex:0 1 auto;text-align:center}
+
+      /* Nut Xem chi tiet ngang hang vien 500k cho gon */
+      .event-row{margin-top:-40px}
 </style>
   </head>
   <body>
@@ -1711,7 +1743,7 @@
         </div>
         <p class="events-intro">Giải Bo&amp;Boy là giải chính thức mở màn năm mới và đang mở đăng ký. Bấm vào thẻ giải để xem hạng mục, trần điểm, giải thưởng, danh sách cặp và đăng ký cặp đấu.</p>
         <div class="home-section home-section--list">
-          <div class="hscroll" id="homeEvents"><article class="event-hcard" data-open-event="boboy" tabindex="0" role="button" aria-label="Xem chi tiết Giải Pickleball Bo&amp;Boy — Chào năm mới 2027"><span class="poster-frame"><img class="poster-main" src="https://drive.google.com/thumbnail?id=1ezYmcicVbnmf9bJftcsNFDOY873_01iM&amp;sz=w800" alt="Poster Giải Pickleball Bo&amp;Boy — Chào năm mới 2027" loading="lazy" decoding="async" /></span><div class="event-body"><span class="event-official">Giải chính thức</span><div class="t">Giải Pickleball Bo&amp;Boy — Chào năm mới 2027</div><div class="event-meta"><b>CN 10/01/2027</b> · Sân Bo&amp;Boy, Cam Lâm</div><div class="event-chips"><span class="event-chip">Đôi hỗn hợp 4.8</span><span class="event-chip">Đôi hỗn hợp 5.3</span><span class="event-chip">500k/VĐV</span></div><div class="event-row"><span class="event-pairs">0 cặp đã đăng ký</span><span class="event-more">Xem chi tiết ›</span></div></div></article></div>
+          <div class="hscroll" id="homeEvents"><article class="event-hcard" data-open-event="boboy" tabindex="0" role="button" aria-label="Xem chi tiết Giải Pickleball Bo&amp;Boy — Chào năm mới 2027"><span class="poster-frame"><img class="poster-main" src="https://drive.google.com/thumbnail?id=1ezYmcicVbnmf9bJftcsNFDOY873_01iM&amp;sz=w800" alt="Poster Giải Pickleball Bo&amp;Boy — Chào năm mới 2027" loading="lazy" decoding="async" /></span><div class="event-body"><span class="event-official">Giải chính thức</span><div class="t">Giải Pickleball Bo&amp;Boy — Chào năm mới 2027</div><div class="event-meta"><b>CN 10/01/2027</b> · Sân Bo&amp;Boy, Cam Lâm</div><div class="event-chips"><span class="event-chip">Đôi hỗn hợp 4.8</span><span class="event-chip">Đôi hỗn hợp 5.3</span><span class="event-chip">500k/VĐV</span></div><div class="event-row"><span class="event-more">Xem chi tiết ›</span></div></div></article></div>
         </div>
         <div class="finished-events" id="finishedEvents">
           <h3>Giải đã thi đấu</h3>
@@ -3567,7 +3599,7 @@
             '<div class="t"></div>' +
             '<div class="event-meta"><b>CN 10/01/2027</b> · Sân Bo&amp;Boy, Cam Lâm</div>' +
             '<div class="event-chips"><span class="event-chip">Đôi hỗn hợp 4.8</span><span class="event-chip">Đôi hỗn hợp 5.3</span><span class="event-chip">500k/VĐV</span></div>' +
-            '<div class="event-row"><span class="event-pairs">' + (ev.pairs || 0) + ' cặp đã đăng ký</span>' +
+            '<div class="event-row">' + ((ev.pairs || 0) > 0 ? '<span class="event-pairs">' + ev.pairs + ' cặp đã đăng ký</span>' : '') +
             '<span class="event-more">Xem chi tiết ›</span></div></div>';
           card.querySelector(".t").textContent = ev.title;
           row.appendChild(card);
@@ -3645,7 +3677,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261224-1315";
+      var SITE_BUILD = "20261224-1327";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
