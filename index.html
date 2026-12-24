@@ -1582,6 +1582,10 @@
       .podium-card .pname .tick-badge{width:14px;height:14px;font-size:9px;margin-left:4px}
       .podium-card .score-pill{font-size:14px;padding:2px 10px}
       .podium-card.first .score-pill{font-size:15px;padding:3px 12px}
+
+      /* Ghi chu tick nam o muc danh sach thanh vien (Tony 24/12/2026) */
+      #tab-members .tick-legend{justify-content:flex-start;margin:10px 0 14px;font-size:13px;gap:6px 14px}
+      #tab-members .tick-legend .tick-badge{width:16px;height:16px;font-size:10px}
 </style>
   </head>
   <body>
@@ -2618,8 +2622,6 @@
           <p class="t">Không tìm thấy vận động viên nào</p>
           <p class="d">Anh/chị thử gõ tên khác nhé.</p>
         </div>
-        <button type="button" class="cta-ball shadow-sm rank-more" id="rankMoreBtn">Xem tất cả 63 vận động viên đã chấm điểm</button>
-        <div class="tick-legend"><span><span class="tick-badge tick-black">✓</span>Tick đen: mới đăng ký</span><span><span class="tick-badge tick-gold">✓</span>Tick vàng: BTC duyệt bảo lãnh hoặc đủ 10 trận</span><span><span class="tick-badge tick-diamond">✓</span>Tick kim cương: đủ 20 trận</span></div>
       </section>
 
       <!-- ============================ THÀNH VIÊN ============================ -->
@@ -2630,6 +2632,7 @@
           <div class="rule"></div>
         </div>
         <p class="section-intro">Tìm thành viên theo tên hoặc sân/CLB — gõ không dấu cũng ra, ví dụ “quynh giao” hay “duy khoa”. Bấm vào một thành viên để xem hồ sơ và lịch sử thi đấu.</p>
+        <div class="tick-legend"><span><span class="tick-badge tick-black">✓</span>Tick đen: mới đăng ký</span><span><span class="tick-badge tick-gold">✓</span>Tick vàng: BTC duyệt bảo lãnh hoặc đủ 10 trận</span><span><span class="tick-badge tick-diamond">✓</span>Tick kim cương: đủ 20 trận</span></div>
 
         <div class="member-form-overlay" id="memberFormOverlay" hidden>
           <div class="detail-topbar">
@@ -3391,7 +3394,7 @@
             info.textContent = "Tìm thấy " + results.length + " vận động viên khớp \u201c" +
               rankSearch.value.trim() + "\u201d.";
           }
-          var show = rankSearchExpanded ? results : results.slice(0, 12);
+          var show = results.slice(0, 10);
           show.forEach(function (e) { rankList.appendChild(rankRowHTML(e, false)); });
           rankEmpty.hidden = results.length !== 0;
           if (rankMoreBtn) {
@@ -3406,7 +3409,7 @@
         if (podium) podium.hidden = false;
         if (info) info.hidden = true;
         var rest = RANKING.filter(function (e) { return PODIUM_NAMES.indexOf(e.name) === -1; });
-        var pool = rankExpanded ? rest : rest.slice(0, 7);
+        var pool = rest.slice(0, 7); // Chi hien thi top 10 (Tony chot 24/12/2026)
         pool.forEach(function (e) { rankList.appendChild(rankRowHTML(e, false)); });
         rankEmpty.hidden = true;
         if (rankMoreBtn) {
@@ -3569,7 +3572,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261224-1237";
+      var SITE_BUILD = "20261224-1239";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
