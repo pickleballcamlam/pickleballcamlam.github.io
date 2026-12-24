@@ -1684,6 +1684,9 @@
 
       /* Nut Xem chi tiet ngang hang vien 500k cho gon */
       .event-row{margin-top:-40px}
+
+      /* Desktop: hang vien khong de len mep duoi poster */
+      @media (min-width:760px){.event-chips{margin-top:70px}}
 </style>
   </head>
   <body>
@@ -3677,7 +3680,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261224-1327";
+      var SITE_BUILD = "20261224-1331";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
