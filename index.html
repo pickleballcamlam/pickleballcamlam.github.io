@@ -1454,11 +1454,9 @@
       .app-install-btn.android { background:#f2a81d; color:#06182e; border:0; }
       .app-install-btn.ios { background:#0e2f52; color:#f7f2e7;
         border:1.5px solid rgba(247,242,231,.85); }
-      .app-install-help, .app-install-hint { margin:12px 0 0; padding:12px 14px;
+      .app-install-help { margin:12px 0 0; padding:12px 14px;
         background:rgba(6,24,46,.8); border:1px solid rgba(247,242,231,.28);
         border-radius:12px; color:#f7f2e7; font-size:15px; line-height:1.65; text-align:left; }
-      .app-install-hint .inapp-open-btn { background:#f2a81d; color:#06182e;
-        font-size:14px; padding:10px 16px; }
       .app-install-copy { display:inline-block; margin-top:10px; padding:10px 16px;
         border:0; border-radius:999px; background:#f2a81d; color:#06182e;
         font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
@@ -1500,7 +1498,6 @@
               <button type="button" class="app-install-btn ios" id="installIosBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M6.5 9.5 12 15l5.5-5.5"/><path d="M4.5 19.5h15"/></svg>iPhone</button>
             </div>
             <p class="app-install-help" id="installHelp" hidden></p>
-            <div class="app-install-hint" id="inAppHint" hidden></div>
           </div>
           <span class="hero-badge"><span class="dot" aria-hidden="true"></span>Bo&amp;Boy 10/01/2027 · Đang mở đăng ký</span>
           <p class="hero-eyebrow">Cộng đồng Pickleball<br />Cam Lâm, Khánh Hòa</p>
@@ -3357,7 +3354,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261224-0955";
+      var SITE_BUILD = "20261224-1018";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
@@ -3474,18 +3471,27 @@
         ? 'googlechromes://' + location.host + location.pathname + location.search
         : 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
       var safariUrl = 'x-safari-' + withParam(location.href, 'fromapp', '1');
+      if (appName) {
+        var sub = strip.querySelector('.app-install-sub');
+        if (sub) sub.textContent = 'Anh chị đang mở trong ' + appName;
+        if (isIos) { androidBtn.style.display = 'none'; iosBtn.textContent = 'Mở Safari để cài app'; }
+        else { iosBtn.style.display = 'none'; androidBtn.textContent = 'Mở Chrome để cài app'; }
+      }
+      function bindCopy() {
+        var copyBtn = document.getElementById('installCopyBtn');
+        if (copyBtn) copyBtn.addEventListener('click', function () {
+          var link = 'https://camlampickleball.dpdns.org';
+          function done() { copyBtn.textContent = 'Đã sao chép link'; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(done).catch(function () { copyBtn.textContent = link; });
+          } else { copyBtn.textContent = link; }
+        });
+      }
       function showHelp(html) {
         if (help.hidden || help.innerHTML !== html) {
           help.innerHTML = html;
           help.hidden = false;
-          var copyBtn = document.getElementById('installCopyBtn');
-          if (copyBtn) copyBtn.addEventListener('click', function () {
-            var link = 'https://camlampickleball.dpdns.org';
-            function done() { copyBtn.textContent = 'Đã sao chép link'; }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(link).then(done).catch(function () { copyBtn.textContent = link; });
-            } else { copyBtn.textContent = link; }
-          });
+          bindCopy();
         } else {
           help.hidden = true;
         }
@@ -3506,13 +3512,7 @@
         if (appName) {
           help.innerHTML = inAppHelp('Chrome');
           help.hidden = false;
-          var copyBtn = document.getElementById('installCopyBtn');
-          if (copyBtn) copyBtn.addEventListener('click', function () {
-            var link = 'https://camlampickleball.dpdns.org';
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(link).then(function () { copyBtn.textContent = 'Đã sao chép link'; }).catch(function () { copyBtn.textContent = link; });
-            } else { copyBtn.textContent = link; }
-          });
+          bindCopy();
           location.href = chromeUrl;
           return;
         }
@@ -3538,23 +3538,12 @@
         if (appName) {
           help.innerHTML = inAppHelp('Safari');
           help.hidden = false;
-          var copyBtn = document.getElementById('installCopyBtn');
-          if (copyBtn) copyBtn.addEventListener('click', function () {
-            var link = 'https://camlampickleball.dpdns.org';
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(link).then(function () { copyBtn.textContent = 'Đã sao chép link'; }).catch(function () { copyBtn.textContent = link; });
-            } else { copyBtn.textContent = link; }
-          });
+          bindCopy();
           location.href = safariUrl;
           return;
         }
         showHelp(IOS_HTML);
       });
-      var hint = document.getElementById('inAppHint');
-      if (hint && appName) {
-        hint.innerHTML = '<strong>Anh chị đang mở web trong ' + appName + ' — trình duyệt này không cài được app.</strong> Bấm 1 trong 2 nút dưới để mở bằng trình duyệt thật, rồi bấm nút <strong>Android</strong> hoặc <strong>iPhone</strong> ở trên để cài.<br><div class="inapp-open-row"><a class="inapp-open-btn" href="' + chromeUrl + '">Mở bằng Chrome</a><a class="inapp-open-btn" href="' + (isIos ? safariUrl : 'x-safari-' + location.href) + '">Mở bằng Safari</a></div>';
-        hint.hidden = false;
-      }
       if (!appName && isIos && !isChromeIos && /(?:\?|&)fromapp=1(?:&|$)/.test(location.search)) {
         help.innerHTML = IOS_HTML;
         help.hidden = false;
