@@ -3357,7 +3357,7 @@
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261224-0948";
+      var SITE_BUILD = "20261224-0955";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
@@ -3442,11 +3442,9 @@
     }
     </script>
     <script>
-    /* Dai nut cai app Android/iPhone tren khung Bo&Boy (Tony duyet 24/12/2026).
-       Android mo bang Chrome: bam nut la hien hop cai dat cua may (beforeinstallprompt);
-       chua hien thi mo huong dan menu ba cham. iPhone khong cho cai thang nen bam nut
-       hien huong dan Chia se -> Them vao Man hinh chinh. Mo trong Zalo/Facebook thi
-       nhac mo Chrome/Safari truoc kem nut sao chep link. Mo tu icon app thi an dai nut. */
+    /* Dai nut cai app Android/iPhone tren khung Bo&Boy (Tony duyet 24/12/2026):
+       Android hien hop cai dat, chua hien thi huong dan menu ba cham; iPhone huong dan
+       Chia se -> Them vao Man hinh chinh; Zalo/Facebook nhac mo Chrome/Safari. */
     (function () {
       var strip = document.getElementById('installStrip');
       var androidBtn = document.getElementById('installAndroidBtn');
@@ -3461,7 +3459,8 @@
       var appName = /Zalo/i.test(ua) ? 'Zalo' : /FBAN|FBAV/i.test(ua) ? 'Facebook' : /Instagram/i.test(ua) ? 'Instagram' : /TikTok/i.test(ua) ? 'TikTok' : /Line/i.test(ua) ? 'Line' : /MicroMessenger/i.test(ua) ? 'WeChat' : '';
       var deferredPrompt = null;
       var IOS_HTML = 'Trên iPhone: bấm nút <strong>Chia sẻ</strong> ở dưới màn hình, kéo xuống chọn <strong>Thêm vào Màn hình chính</strong>, rồi bấm <strong>Thêm</strong>. Icon app <strong>Cam Lâm Pick</strong> sẽ ra màn hình chính.';
-      var ANDROID_HTML = 'Trình duyệt chưa hiện hộp cài đặt — bấm dấu <strong>ba chấm ⋮</strong> ở góc trên rồi chọn <strong>Cài đặt ứng dụng</strong> (hoặc <strong>Thêm vào màn hình chính</strong>). Nếu đã cài rồi, mở từ icon <strong>Cam Lâm Pick</strong> trên màn hình chính nhé.';
+      var ANDROID_HTML = 'Trình duyệt chưa hiện hộp cài đặt — bấm dấu <strong>ba chấm ⋮</strong> ở góc trên, chọn <strong>Cài đặt và tạo lối tắt</strong>, rồi bấm <strong>Cài đặt</strong>. Nếu đã cài rồi, mở từ icon <strong>Cam Lâm Pick</strong> trên màn hình chính nhé.';
+      var androidGuideShown = false;
       function withParam(url, k, v) {
         try {
           var u = new URL(url);
@@ -3497,6 +3496,9 @@
       window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
         deferredPrompt = e;
+        if (androidGuideShown && !help.hidden) {
+          help.innerHTML = 'Hộp cài đặt đã sẵn sàng — bấm lại nút <strong>Android</strong> ở trên để cài luôn nhé.';
+        }
       });
       window.addEventListener('appinstalled', function () { strip.hidden = true; help.hidden = true; });
       androidBtn.addEventListener('click', function () {
@@ -3524,6 +3526,7 @@
             }).catch(function () {});
           }
         } else {
+          androidGuideShown = true;
           showHelp(ANDROID_HTML);
         }
       });
@@ -3547,13 +3550,11 @@
         }
         showHelp(IOS_HTML);
       });
-      /* Mo trong Zalo/Facebook: hien san 2 nut mo bang trinh duyet that. */
       var hint = document.getElementById('inAppHint');
       if (hint && appName) {
         hint.innerHTML = '<strong>Anh chị đang mở web trong ' + appName + ' — trình duyệt này không cài được app.</strong> Bấm 1 trong 2 nút dưới để mở bằng trình duyệt thật, rồi bấm nút <strong>Android</strong> hoặc <strong>iPhone</strong> ở trên để cài.<br><div class="inapp-open-row"><a class="inapp-open-btn" href="' + chromeUrl + '">Mở bằng Chrome</a><a class="inapp-open-btn" href="' + (isIos ? safariUrl : 'x-safari-' + location.href) + '">Mở bằng Safari</a></div>';
         hint.hidden = false;
       }
-      /* Vua nhay sang Safari tu Zalo/Facebook: hien luon huong dan cai iPhone. */
       if (!appName && isIos && !isChromeIos && /(?:\?|&)fromapp=1(?:&|$)/.test(location.search)) {
         help.innerHTML = IOS_HTML;
         help.hidden = false;
