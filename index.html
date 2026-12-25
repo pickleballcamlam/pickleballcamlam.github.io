@@ -3189,19 +3189,19 @@ document.addEventListener("DOMContentLoaded", function () {
     <script>
       // Danh sach 64 thanh vien (moi nhat truoc), nhan san/CLB nhu app.
       var MEMBERS = [
-        { name: "Đình Nhã Nguyễn", tick: "black",      gender: "M", rating: null, club: "Lộc pickleball" },
-        { name: "Đỗ Trang Nhung", tick: "black",       gender: "F", rating: null, club: "CLB Golden Bay", photoLink: "https://drive.google.com/file/d/1erE2zmzTp6cZb8YYX2JfoMNPIO3CJCvt/view?usp=sharing", address: "Cam Lâm" },
-        { name: "Doan Anh Tu", tick: "black",          gender: "M", rating: null, club: "Tự do" },
-        { name: "Hảo", tick: "black",                  gender: "F", rating: null, club: "Tự do" },
-        { name: "Hồ Xuân Quang", tick: "black",        gender: "M", rating: null, club: "Bo and boy", address: "Cam Lâm" },
-        { name: "Nguyễn Hoàng Long", tick: "black",    gender: "M", rating: null, club: "Tự do", address: "Thuỷ Triều" },
-        { name: "Nguyễn Huỳnh Tâm", tick: "black",     gender: "M", rating: null, club: "hội Dũng điện và sân 79 Nha Trang", address: "Nha Trang" },
-        { name: "Nhật Tama", tick: "black",            gender: "M", rating: null, club: "Tự do", photoLink: "https://drive.google.com/file/d/1j8VHUnniruW4gWjsbA-iAg8mJ1w8n-Bc/view?usp=sharing", address: "Cam Lâm" },
-        { name: "Quốc Trung", tick: "black",           gender: "M", rating: null, club: "bo and boy", photoLink: "https://drive.google.com/file/d/1GPlzpFmRImwLpZBZlUXPL5HuFUHQalvn/view?usp=sharing", address: "Cam Đức – Cam Lâm" },
-        { name: "Sư Cọ", tick: "black",                gender: "M", rating: null, club: "Tự do", photoLink: "https://drive.google.com/file/d/1BecbErUEo6LQ7P5sR39fvQhq9ZRRoytM/view?usp=sharing", address: "Cam Ranh" },
-        { name: "Trần Duy Anh", tick: "black",         gender: "M", rating: null, club: "Sân Cam", address: "Cam Lâm" },
-        { name: "Trí CRP", tick: "black",              gender: "M", rating: null, club: "Sân Arena Cam Ranh", photoLink: "https://drive.google.com/file/d/1QdgDvLn-9InurZF5odrTxwCqAayBPPkn/view?usp=sharing", address: "Cam Ranh" },
-        { name: "Vũ Quang Hùng", tick: "black",        gender: "M", rating: null, club: "Trần hưng đạo", address: "Cam Linh" },
+        { name: "Đình Nhã Nguyễn", tick: "black",      gender: "M", rating: 2.10, club: "Lộc pickleball" },
+        { name: "Đỗ Trang Nhung", tick: "gold",       gender: "F", rating: 2.05, club: "CLB Golden Bay", photoLink: "https://drive.google.com/file/d/1erE2zmzTp6cZb8YYX2JfoMNPIO3CJCvt/view?usp=sharing", address: "Cam Lâm" },
+        { name: "Doan Anh Tu", tick: "black",          gender: "M", rating: 2.10, club: "Tự do" },
+        { name: "Hảo", tick: "black",                  gender: "F", rating: 2.20, club: "Tự do" },
+        { name: "Hồ Xuân Quang", tick: "black",        gender: "M", rating: 2.10, club: "Bo and boy", address: "Cam Lâm" },
+        { name: "Nguyễn Hoàng Long", tick: "black",    gender: "M", rating: 2.10, club: "Tự do", address: "Thuỷ Triều" },
+        { name: "Nguyễn Huỳnh Tâm", tick: "gold",     gender: "M", rating: 2.70, club: "hội Dũng điện và sân 79 Nha Trang", address: "Nha Trang" },
+        { name: "Nhật Tama", tick: "black",            gender: "M", rating: 2.10, club: "Tự do", photoLink: "https://drive.google.com/file/d/1j8VHUnniruW4gWjsbA-iAg8mJ1w8n-Bc/view?usp=sharing", address: "Cam Lâm" },
+        { name: "Quốc Trung", tick: "gold",           gender: "M", rating: 2.60, club: "bo and boy", photoLink: "https://drive.google.com/file/d/1GPlzpFmRImwLpZBZlUXPL5HuFUHQalvn/view?usp=sharing", address: "Cam Đức – Cam Lâm" },
+        { name: "Sư Cọ", tick: "black",                gender: "M", rating: 2.10, club: "Tự do", photoLink: "https://drive.google.com/file/d/1BecbErUEo6LQ7P5sR39fvQhq9ZRRoytM/view?usp=sharing", address: "Cam Ranh" },
+        { name: "Trần Duy Anh", tick: "black",         gender: "M", rating: 2.10, club: "Sân Cam", address: "Cam Lâm" },
+        { name: "Trí CRP", tick: "gold",              gender: "M", rating: 2.70, club: "Sân Arena Cam Ranh", photoLink: "https://drive.google.com/file/d/1QdgDvLn-9InurZF5odrTxwCqAayBPPkn/view?usp=sharing", address: "Cam Ranh" },
+        { name: "Vũ Quang Hùng", tick: "black",        gender: "M", rating: 2.10, club: "Trần hưng đạo", address: "Cam Linh" },
         { name: "Han Ni", tick: "gold", gender: "F", rating: 1.80, club: "", photoLink: "https://drive.google.com/file/d/1sSbMIE5nrZChdtrZah5sm48kcSg4QqUA/view?usp=sharing", address: "Cam Lâm" },
 { name: "Nguyễn Văn Trường", tick: "black", gender: "M", rating: 2.10, club: "Lộc Pickleball", photoLink: "https://drive.google.com/file/d/19HBow0Wr8dS9A_YGgL0lv2AeLXj6QpcM/view?usp=sharing", address: "Cam Lâm" },
         { name: "Huê Thiên Hương sport", tick: "gold", gender: "F", rating: 2.05, club: "", photoLink: "https://drive.google.com/file/d/1kO4S-WaUCUcVaJiA7B1J-h3PlZbz8Yvz/view?usp=sharing", address: "Cam Ranh" },
@@ -4099,7 +4099,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261225-2309";
+      var SITE_BUILD = "20261225-2330";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
