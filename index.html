@@ -3758,88 +3758,56 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
 
-      /* ===== Xếp hạng / vinh danh (không thể hiện điểm trình) ===== */
-      var RANKING = [
-        {"rank": 1, "name": "Kha Campick", "club": "Campick", "photo": "https://drive.google.com/thumbnail?id=1pAHATBnvFohz8A8puY74RQx3c12ZumRa&sz=w160", "tick": "gold", "score": 2.80},
-        {"rank": 2, "name": "Nhiên", "club": "Campick", "photo": "https://drive.google.com/thumbnail?id=1SO8jAdyalGZblfI_d2QUWyDSA66t43Ux&sz=w160", "tick": "gold", "score": 2.75},
-        {"rank": 3, "name": "James", "club": "Campickleball", "photo": "https://drive.google.com/thumbnail?id=1mOC7l00VrDiXvYVGwDcdMf6TtmmYw093&sz=w160", "tick": "gold", "score": 2.70},
-        {"rank": 3, "name": "Lương Khánh", "club": "VĐV nam", "photo": "https://drive.google.com/thumbnail?id=1kdJFMiMxrc3rIVa7_IVig4XpJMZWQAuJ&sz=w160", "tick": "gold", "score": 2.70},
-        {"rank": 5, "name": "Tuấn Decor", "club": "Tự Do", "photo": "https://drive.google.com/thumbnail?id=1cRtnZ04yNO4vQphblCTP9HohkBEAfCmV&sz=w160", "tick": "gold", "score": 2.65},
-        {"rank": 5, "name": "Từ Đức Tâm", "club": "Army", "photo": "https://drive.google.com/thumbnail?id=1p-DVU3CnknXfeL0ktZaJGVROaioX9VqF&sz=w160", "tick": "gold", "score": 2.65},
-        {"rank": 5, "name": "Nguyễn Châu Chương", "club": "Bo&Boy, CamPick", "photo": "https://drive.google.com/thumbnail?id=1NUGdK3tRnJ0ebHq68pQPeDHHvQIeosjG&sz=w160", "tick": "gold", "score": 2.65},
-        {"rank": 8, "name": "Hieu Nguyen", "club": "CLB pickleball Bo and Boy", "photo": "https://drive.google.com/thumbnail?id=1utHZX02yWFpqBs2UJjyHAzuTY9XNNgQ7&sz=w160", "tick": "gold", "score": 2.60},
-        {"rank": 8, "name": "Đặng Thái Sơn", "club": "CLB goldenbay", "photo": "https://drive.google.com/thumbnail?id=1tIgmgZ264Cpjm5FzzpU0y_HN6r2Cn04-&sz=w160", "tick": "gold", "score": 2.60},
-        {"rank": 8, "name": "Văn Long", "club": "Bo&boy,campick", "photo": "https://drive.google.com/thumbnail?id=1H9TFzfBGPbRpBF9XFRrPV6uI0f8D_nZH&sz=w160", "tick": "gold", "score": 2.60},
-        {"rank": 8, "name": "Trần Xuân Duy", "club": "Pickleball Bo&Boy", "photo": "https://drive.google.com/thumbnail?id=1DIINmNxUtHAA--mdGv6oJfIFOt7PWOj8&sz=w160", "tick": "gold", "score": 2.60},
-        {"rank": 8, "name": "Chí Công", "club": "VĐV nam", "photo": "https://drive.google.com/thumbnail?id=1GnUVFpzcZRGkkNmTUCkPn1TgaWx8pj-j&sz=w160", "tick": "gold", "score": 2.60},
-        {"rank": 13, "name": "Lê Duy Khoa", "club": "Campick", "photo": "https://drive.google.com/thumbnail?id=1d0bmEruXq00UbyEDJTMTGpc4ap_LH22a&sz=w160", "tick": "gold", "score": 2.55},
-        {"rank": 13, "name": "Quân Maruko", "club": "Maruko Cam Ranh", "photo": "https://drive.google.com/thumbnail?id=1SU40Y8V2s3xg9JC78AkbWC8sMzB6YdaD&sz=w160", "tick": "gold", "score": 2.55},
-        {"rank": 13, "name": "Quốc Võ", "club": "VĐV nam", "photo": "https://drive.google.com/thumbnail?id=1jTfSK7zI0VH71qCvLDF92W4BKf0yN9Xg&sz=w160", "tick": "gold", "score": 2.55},
-        {"rank": 13, "name": "Nguyễn Quốc Sang", "club": "VĐV nam", "photo": "https://drive.google.com/thumbnail?id=1qSIcCM6bySYJ06vE_nSmTp7N0UewgnWQ&sz=w160", "tick": "gold", "score": 2.55},
-        {"rank": 13, "name": "Trần Nhất Luân", "club": "Bo and boy", "photo": "https://drive.google.com/thumbnail?id=1Js_z5WBp_ukhrZYeTLJmhQEZtRfHlRVQ&sz=w160", "tick": "gold", "score": 2.55},
-        {"rank": 13, "name": "Sỹ", "club": "Thế trâm", "photo": "https://drive.google.com/thumbnail?id=1uZcYM28Q8A-2Vnh1RsCCZ88rfnEtc3J6&sz=w160", "tick": "gold", "score": 2.55},
-        {"rank": 19, "name": "Phạm Văn Hoàng", "club": "Bo and boy", "photo": "https://drive.google.com/thumbnail?id=1juPnt3uRhgpnnpvKSXA7f6QDHteQ25cw&sz=w160", "tick": "gold", "score": 2.50},
-        {"rank": 19, "name": "Hồ Xuân Bằng", "club": "Bo and boy", "photo": "https://drive.google.com/thumbnail?id=1lVPv0pIDmKogsOqAr3_xY7EY95FwYgHV&sz=w160", "tick": "gold", "score": 2.50},
-        {"rank": 19, "name": "Võ Kế Thành", "club": "Lộc Pickleball", "photo": "https://drive.google.com/thumbnail?id=1l0Pc-8w_qsP0hM5Luv81IKkQQAEkE0BW&sz=w160", "tick": "gold", "score": 2.50},
-        {"rank": 19, "name": "Hoàng Quốc Bảo", "club": "Bo and boy", "photo": "https://drive.google.com/thumbnail?id=1tbxWJBOlpwctYmba8nvrcsKQaSClX-pQ&sz=w160", "tick": "gold", "score": 2.50},
-        {"rank": 19, "name": "Khánh Phú", "club": "Sân Lộc", "photo": "https://drive.google.com/thumbnail?id=16hkzMfVEmWNBHraO6dF6xmJ8Z7tNtVlt&sz=w160", "tick": "gold", "score": 2.50},
-        {"rank": 24, "name": "Dương Minh Tuấn", "club": "VĐV nam", "photo": "https://drive.google.com/thumbnail?id=1NE9LfDZiTK0vVElF4VXUKdgypgtJ11bD&sz=w160", "tick": "gold", "score": 2.40},
-        {"rank": 24, "name": "Từ Quang Hiếu", "club": "Lộc", "photo": "https://drive.google.com/thumbnail?id=12RfYgArxcCrwihSRhMLH2qst0-XkAWSZ&sz=w160", "tick": "gold", "score": 2.40},
-        {"rank": 24, "name": "Lê Hùng Cường", "club": "Campick", "photo": "https://drive.google.com/thumbnail?id=1jNSQ9flP-yX1iJBCoci7uk6IYr337CUY&sz=w160", "tick": "gold", "score": 2.40},
-        {"rank": 24, "name": "Trần Minh Khanh", "club": "Bo&Boy", "photo": "https://drive.google.com/thumbnail?id=1Dbbec4xzsIOTwvu1yW3llR4sFiJCKAj-&sz=w160", "tick": "gold", "score": 2.40},
-        {"rank": 24, "name": "Đặng Trọng Nam", "club": "Boy and boy và campic", "photo": "https://drive.google.com/thumbnail?id=1v0atD83Kpwb3UnVMx_j9cQjBKA_qUDd3&sz=w160", "tick": "gold", "score": 2.40},
-        {"rank": 24, "name": "Trương Bảo", "club": "Bo and boy", "photo": "https://drive.google.com/thumbnail?id=1g2bKk5ktzG70sKEt6ncrhvRmhB2n8Ee6&sz=w160", "tick": "gold", "score": 2.40},
-        {"rank": 30, "name": "Bùi Văn Lanh", "club": "Cam Picklebal", "photo": "https://drive.google.com/thumbnail?id=1HLnBoszv77-RdPHt7_fCPePBeYLTPV1L&sz=w160", "tick": "gold", "score": 2.35},
-        {"rank": 31, "name": "Nguyễn Anh Dũng", "club": "Tự do", "photo": "https://drive.google.com/thumbnail?id=11_-BvNs4krfM7iYb7g2E27xGdzWhd7o4&sz=w160", "tick": "gold", "score": 2.30},
-        {"rank": 31, "name": "Nguyễn Thanh Hiền", "club": "Lộc Pickleball", "photo": "https://drive.google.com/thumbnail?id=1hIwtf9npn9KpLkWNLIDrFRudZEVei2RE&sz=w160", "tick": "gold", "score": 2.30},
-        {"rank": 31, "name": "Phú", "club": "VĐV nam", "photo": "", "tick": "gold", "score": 2.30},
-        {"rank": 31, "name": "Nguyễn Thái Phụng", "club": "VĐV nam", "photo": "", "tick": "gold", "score": 2.30},
-        {"rank": 31, "name": "Việt Du Lịch", "club": "Tự do", "photo": "https://drive.google.com/thumbnail?id=143z5XmHKkIYUVsyleQGufid-pXA-uhYO&sz=w160", "tick": "gold", "score": 2.30},
-        {"rank": 31, "name": "Trần Nam", "club": "Pikachu", "photo": "https://drive.google.com/thumbnail?id=17DByUIjoo3RjrG_FAgm-pQyNKV_vLz2H&sz=w160", "tick": "gold", "score": 2.30},
-        {"rank": 37, "name": "Trương Thiện Tân", "club": "Lộc Pickleball", "photo": "https://drive.google.com/thumbnail?id=1JPX6SftgxYy7xAs8KCgp39IZyhZaNqXG&sz=w160", "tick": "gold", "score": 2.20},
-        {"rank": 37, "name": "Hoàng Anh Toàn", "club": "VĐV nam", "photo": "https://drive.google.com/thumbnail?id=1AdPSa89qGmGw3OGDuG3hz1Jgp39nCHMU&sz=w160", "tick": "gold", "score": 2.20},
-        {"rank": 37, "name": "Tấn Nam", "club": "lộc pickleball", "photo": "https://drive.google.com/thumbnail?id=1JJ9TiQHLf8EzMYQvuJBEvvOoK35ZCqK1&sz=w160", "tick": "gold", "score": 2.20},
-        {"rank": 37, "name": "Trần Nguyễn Đức Nhân", "club": "VĐV nam", "photo": "https://drive.google.com/thumbnail?id=1jMGOaFZQwMbBGHl-7h06pb-eatkoQxeE&sz=w160", "tick": "gold", "score": 2.20},
-        {"rank": 37, "name": "Nguyễn Thanh Phong", "club": "Lộc pickleball", "photo": "https://drive.google.com/thumbnail?id=1yWVUKfndI8NK7-hkqIl0yWPyxilHc-0K&sz=w160", "tick": "gold", "score": 2.20},
-        {"rank": 37, "name": "Nguyễn Hữu Khánh", "club": "Lộc Pickleball", "photo": "https://drive.google.com/thumbnail?id=131ZUcuwKUEyQ_gXZZ4JfM7WZ5E8qCZZV&sz=w160", "tick": "gold", "score": 2.20},
-        {"rank": 37, "name": "Nguyen Wee", "club": "Lộc", "photo": "https://drive.google.com/thumbnail?id=1QPtQBfSPbLClkQl3A91cjieoJh39Fbqk&sz=w160", "tick": "gold", "score": 2.20},
-        {"rank": 37, "name": "Phan Thành Nhất", "club": "Bo&Boy", "photo": "https://drive.google.com/thumbnail?id=1ASO8hvLGET52IHN4CIt6wFJJPSPV4fKW&sz=w160", "tick": "gold", "score": 2.20},
-        {"rank": 45, "name": "Lương Công Danh", "club": "Tự do", "photo": "https://drive.google.com/thumbnail?id=1585lraOTMt3XWtTj3_3c98l2EBWXELmR&sz=w160", "tick": "gold", "score": 2.10},
-        {"rank": 45, "name": "Tôn Thất Hải Dương", "club": "Tự do", "photo": "", "tick": "gold", "score": 2.10},
-        {"rank": 47, "name": "Như Quỳnh", "club": "Campick", "photo": "https://drive.google.com/thumbnail?id=16EUddqYjMBGHUv06e_vV5mONOW8Zxp6b&sz=w160", "tick": "gold", "score": 2.05},
-        {"rank": 47, "name": "Phương Võ", "club": "Campick", "photo": "https://drive.google.com/thumbnail?id=1rzRi0cNMA96ayf7uUaGCjPuJWL0vif5l&sz=w160", "tick": "gold", "score": 2.05},
-        {"rank": 47, "name": "Huê Thiên Hương sport", "club": "VĐV nữ", "photo": "https://drive.google.com/thumbnail?id=1kO4S-WaUCUcVaJiA7B1J-h3PlZbz8Yvz&sz=w160", "tick": "gold", "score": 2.05},
-        {"rank": 50, "name": "Huỳnh Thuỷ Uyên", "club": "VĐV nữ", "photo": "https://drive.google.com/thumbnail?id=1vbwLyF9QNzpUTzY-8q2EjRjPzgmRqWhs&sz=w160", "tick": "gold", "score": 2.00},
-        {"rank": 50, "name": "Đỗ Thị Minh Thư", "club": "Campick", "photo": "https://drive.google.com/thumbnail?id=1rqDTp3wFYg3D3G9lPKlem7xNaTUcRq6H&sz=w160", "tick": "gold", "score": 2.00},
-        {"rank": 50, "name": "Nhiên Minh Sport", "club": "VĐV nữ", "photo": "https://drive.google.com/thumbnail?id=1A4LMWtqJgMtTwCNlsKHj_2ZEY84MBOWY&sz=w160", "tick": "gold", "score": 2.00},
-        {"rank": 53, "name": "Nguyễn Thị Thúy Liên", "club": "Campick", "photo": "https://drive.google.com/thumbnail?id=1i3LD7W6_UwOtmEodQjf8yNn_gAm03Alp&sz=w160", "tick": "gold", "score": 1.90},
-        {"rank": 53, "name": "Võ Thị Thanh Hà", "club": "Mỹ Ca", "photo": "https://drive.google.com/thumbnail?id=129oHrzAin-DpgaoaGxIxKi8gPTs1WdWe&sz=w160", "tick": "gold", "score": 1.90},
-        {"rank": 55, "name": "Huỳnh Thị Quỳnh Giao", "club": "Bo and Boy", "photo": "https://drive.google.com/thumbnail?id=1vTwVxBfNzJQiLISF_yb4fDurIgchj89v&sz=w160", "tick": "gold", "score": 1.80},
-        {"rank": 55, "name": "Hương Nhật", "club": "Tự Do", "photo": "https://drive.google.com/thumbnail?id=1rV9rVRK-A0LFvDstwqCXcdz5F-vp10sI&sz=w160", "tick": "gold", "score": 1.80},
-        {"rank": 55, "name": "Chà My", "club": "Bo & Boy pickleball", "photo": "https://drive.google.com/thumbnail?id=1079b4LnUjzNQOGW-lL1x2qfBIpiEoiSO&sz=w160", "tick": "gold", "score": 1.80},
-        {"rank": 55, "name": "Bồ Công Anh", "club": "VĐV nữ", "photo": "", "tick": "gold", "score": 1.80},
-        {"rank": 55, "name": "Võ Thị Thảo Nguyên", "club": "Campickleball", "photo": "https://drive.google.com/thumbnail?id=1ZQwJJNWC1W3k6Tz78EU3h_hHXlGydn6v&sz=w160", "tick": "gold", "score": 1.80},
-        {"rank": 55, "name": "Lê Trang", "club": "VĐV nữ", "photo": "https://drive.google.com/thumbnail?id=1TspINUI2oxUjvyoazIM0OHtkFBpVhqsf&sz=w160", "tick": "gold", "score": 1.80},
-        {"rank": 61, "name": "Vu Thi Huong", "club": "cam lam", "photo": "", "tick": "gold", "score": 1.60},
-        {"rank": 61, "name": "Trúc Nguyễn", "club": "VĐV nữ", "photo": "", "tick": "gold", "score": 1.60},
-        {"rank": 61, "name": "Đinh Phượng Thu Thảo", "club": "Tự do", "photo": "https://drive.google.com/thumbnail?id=1FODqW9RYwVkyDL1X4ITTBsx4ZNOqLXGd&sz=w160", "tick": "gold", "score": 1.60},
-        {"rank": 61, "name": "Lộc Pickleball", "club": "VĐV nữ", "photo": "https://drive.google.com/thumbnail?id=1pFVfPG4NsX0pMbm5561hz9HKHFR1G9-d&sz=w160", "tick": "gold", "score": 1.60}
-      ];
+      /* ===== Xếp hạng / vinh danh: TỰ TÍNH từ MEMBERS mỗi lần mở trang =====
+         Quy tắc Tony chốt 25/12/2026: điểm VĐV cập nhật tới đâu bảng xếp hạng
+         phải theo tới đó — ai lọt top là tự lên bảng, không ghi cứng danh sách.
+         MEMBERS là nguồn điểm duy nhất; sửa điểm trong MEMBERS là bảng tự đổi. */
+      var RANKING = MEMBERS
+        .filter(function (m) { return m.rating != null; })
+        .map(function (m) {
+          var idm = m.photoLink ? String(m.photoLink).match(/\/d\/([^/]+)/) : null;
+          return {
+            rank: null,
+            name: m.name,
+            club: m.club || (m.gender === "F" ? "VĐV nữ" : "VĐV nam"),
+            photo: idm ? "https://drive.google.com/thumbnail?id=" + idm[1] + "&sz=w160" : "",
+            tick: m.tick || "black",
+            score: m.rating
+          };
+        })
+        .sort(function (a, b) {
+          if (b.score !== a.score) return b.score - a.score;
+          return a.name.localeCompare(b.name, "vi");
+        });
+      RANKING.forEach(function (e, i) {
+        e.rank = (i > 0 && e.score === RANKING[i - 1].score) ? RANKING[i - 1].rank : i + 1;
+      });
       var rankList = document.getElementById("rankList");
       var rankEmpty = document.getElementById("rankEmpty");
       var rankSearch = document.getElementById("rank-search");
       var rankMoreBtn = document.getElementById("rankMoreBtn");
       var rankExpanded = false;
       var rankSearchExpanded = false;
-      // Buc vinh danh top 3, danh sach tiep noi sau buc; mac dinh top 10.
-      var PODIUM_NAMES = ["Kha Campick", "Nhiên", "James"];
+      // Buc vinh danh top 3 tu tinh theo diem hien tai, danh sach tiep noi sau buc; mac dinh top 10.
+      var PODIUM_NAMES = RANKING.slice(0, 3).map(function (e) { return e.name; });
+      function renderPodium() {
+        var podium = document.getElementById("rankPodium");
+        if (!podium || RANKING.length < 3) return;
+        var order = [RANKING[1], RANKING[0], RANKING[2]]; // hang 2 - hang 1 - hang 3
+        podium.innerHTML = order.map(function (e, i) {
+          var avatar = e.photo
+            ? '<img src="' + esc(e.photo) + '" width="76" height="76" alt="Ảnh đại diện của ' + esc(e.name) + '" loading="lazy" decoding="async" />'
+            : '<span class="rank-initial" aria-hidden="true">' + esc(e.name.charAt(0)) + "</span>";
+          return '<div class="podium-card' + (i === 1 ? " first" : "") + '">' + avatar +
+            '<div class="pname">' + esc(e.name) + tickBadgeHTML(e.tick) + "</div>" +
+            '<div class="pclub">' + esc(rankLabel(e)) + "</div>" +
+            '<div class="pscore"><span class="score-pill">' + e.score.toFixed(2) + "</span></div>" +
+            '<div class="prank-band" aria-label="Hạng ' + e.rank + '">' + e.rank + "</div></div>";
+        }).join("");
+      }
       function rankLabel(e) { return e.club || "VĐV nam"; }
       function rankSearchPool() {
-        var pool = RANKING.slice();
-        var hasTrang = pool.some(function (e) { return e.name === "Lê Trang"; });
-        if (!hasTrang) pool.push({ rank: null, name: "Lê Trang", club: "VĐV nữ",
-          photo: "https://drive.google.com/thumbnail?id=1TspINUI2oxUjvyoazIM0OHtkFBpVhqsf&sz=w160" });
-        return pool;
+        return RANKING.slice();
       }
       function rankRowHTML(e, withGender) {
         var row = document.createElement("div");
@@ -3922,8 +3890,9 @@ document.addEventListener("DOMContentLoaded", function () {
         rankSearchExpanded = false;
         if (podium) podium.hidden = false;
         if (info) info.hidden = true;
+        renderPodium();
         var rest = RANKING.filter(function (e) { return PODIUM_NAMES.indexOf(e.name) === -1; });
-        var pool = rest.slice(0, 7); // Chi hien thi top 10 (Tony chot 24/12/2026)
+        var pool = rankExpanded ? rest : rest.slice(0, 7); // Mac dinh top 10 (Tony chot 24/12/2026), bam xem tat ca thi mo het
         pool.forEach(function (e) { rankList.appendChild(rankRowHTML(e, false)); });
         rankEmpty.hidden = true;
         if (rankMoreBtn) {
@@ -4099,7 +4068,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261225-2347";
+      var SITE_BUILD = "20261225-2358";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
