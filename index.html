@@ -3363,10 +3363,17 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       var membersExpanded = false;
-      // MEMBERS da dung thu tu hien thi cua app (moi nhat truoc, 23/12/2026);
-      // nguoi vua dang ky duoc chen len dau mang (isNew) nen hien dau danh sach.
+      // Danh sach thanh vien xep diem cao -> thap de de do diem (Tony 25/12/2026);
+      // cung diem xep ten A-Z, chua cham diem xuong cuoi danh sach.
       function memberDisplayName(m) { return m.name; }
-      function orderedMembers() { return MEMBERS.slice(); }
+      function orderedMembers() {
+        return MEMBERS.slice().sort(function (a, b) {
+          var ra = typeof a.rating === "number" ? a.rating : -Infinity;
+          var rb = typeof b.rating === "number" ? b.rating : -Infinity;
+          if (rb !== ra) return rb - ra;
+          return memberDisplayName(a).localeCompare(memberDisplayName(b), "vi");
+        });
+      }
       function memberSubText(m) {
         var club = (m.club || "").trim();
         var low = stripAccents(club.toLowerCase());
@@ -4018,7 +4025,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261225-1203";
+      var SITE_BUILD = "20261225-1217";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
