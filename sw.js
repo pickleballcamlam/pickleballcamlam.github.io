@@ -3,7 +3,7 @@
    trang HTML — bộ tự cập nhật bản mới (fetch version.json, cache no-store)
    phải luôn thấy bản mới nhất. Chỉ cache ảnh/font/tĩnh (cùng origin) để
    mở lại nhanh; điều hướng luôn đi mạng trước, rớt mạng mới dùng cache. */
-var CACHE = 'camlam-pwa-v1';
+var CACHE = 'camlam-pwa-v2';
 var STATIC_RE = /\.(?:png|jpe?g|gif|webp|svg|ico|woff2?|ttf|css|js)$/i;
 
 self.addEventListener('install', function (e) {
@@ -29,7 +29,7 @@ self.addEventListener('fetch', function (e) {
   // Điều hướng (mở trang): mạng trước, rớt mạng mới dùng cache.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(function (res) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
         return res;

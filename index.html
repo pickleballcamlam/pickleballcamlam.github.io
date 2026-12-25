@@ -4099,7 +4099,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261225-2330";
+      var SITE_BUILD = "20261225-2337";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
@@ -4123,12 +4123,13 @@ document.addEventListener("DOMContentLoaded", function () {
       function userBusy() {
         try {
           var ae = document.activeElement;
-          if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable)) return true;
+          if (ae && ae.id !== "member-search" && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable)) return true;
           var fields = document.querySelectorAll("input, textarea, select");
           for (var i = 0; i < fields.length; i++) {
             var f = fields[i];
             var t = (f.type || "").toLowerCase();
             if (t === "hidden" || t === "submit" || t === "button" || t === "reset" || t === "file") continue;
+            if (f.id === "member-search") continue;
             if (t === "checkbox" || t === "radio") { if (f.checked) return true; continue; }
             if (f.tagName === "SELECT") { if (f.selectedIndex > 0) return true; continue; }
             if (f.value && String(f.value).trim() !== "") return true;
@@ -4137,10 +4138,17 @@ document.addEventListener("DOMContentLoaded", function () {
         return false;
       }
       function reloadFor(version) {
-        if (initialV === version) return;
         try {
-          if (sessionStorage.getItem("camlam_reloaded_for") === version) return;
-          sessionStorage.setItem("camlam_reloaded_for", version);
+          var st = JSON.parse(sessionStorage.getItem("camlam_reload_state") || "null");
+          var now2 = Date.now();
+          if (st && st.v === version) {
+            if (st.n >= 5) return;
+            if (now2 - st.at < 60000) return;
+            st.n += 1; st.at = now2;
+          } else {
+            st = { v: version, n: 1, at: now2 };
+          }
+          sessionStorage.setItem("camlam_reload_state", JSON.stringify(st));
         } catch (e) {}
         var u = new URL(location.href);
         u.searchParams.set("v", version);
@@ -4149,7 +4157,7 @@ document.addEventListener("DOMContentLoaded", function () {
       function checkVersion(force) {
         var now = Date.now();
         if (checking) return;
-        if (!force && now - lastCheckAt < 45000) return;
+        if (!force && now - lastCheckAt < 10000) return;
         if (document.hidden) return;
         lastCheckAt = now;
         checking = true;
@@ -4159,7 +4167,7 @@ document.addEventListener("DOMContentLoaded", function () {
             .then(function (d) {
               checking = false;
               if (!d || !d.version || d.version === SITE_BUILD) return;
-              if (userBusy()) return;
+              if (userBusy()) { setTimeout(function () { checkVersion(true); }, 30000); return; }
               reloadFor(d.version);
             })
             .catch(function () { checking = false; });
@@ -4171,7 +4179,8 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       window.addEventListener("pageshow", function () { checkVersion(false); });
       window.addEventListener("focus", function () { checkVersion(false); });
-      setInterval(function () { checkVersion(false); }, 4 * 60 * 1000);
+      window.addEventListener("online", function () { checkVersion(true); });
+      setInterval(function () { checkVersion(false); }, 60 * 1000);
     })();
     </script>
     <script>
@@ -4179,7 +4188,7 @@ document.addEventListener("DOMContentLoaded", function () {
        Dang ky that bai (vd: mo file cuc bo, khong co sw.js) thi bo qua, trang van chay binh thuong. */
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function () {});
+        navigator.serviceWorker.register('sw.js').then(function (r) { if (r && r.update) r.update(); }).catch(function () {});
       });
     }
     </script>
