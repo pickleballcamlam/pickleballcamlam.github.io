@@ -3394,6 +3394,24 @@ document.addEventListener("DOMContentLoaded", function () {
       // Danh sach thanh vien xep diem cao -> thap de de do diem (Tony 25/12/2026);
       // cung diem xep ten A-Z, chua cham diem xuong cuoi danh sach.
       function memberDisplayName(m) { return m.name; }
+      /* So thanh vien tu tinh tu MEMBERS moi lan mo trang: them nguoi moi
+         khong lo lech so o hero/dong chay/o tim kiem. */
+      function updateMemberCounts() {
+        var total = MEMBERS.length;
+        var male = MEMBERS.filter(function (m) { return m.gender === "M"; }).length;
+        var female = total - male;
+        document.querySelectorAll(".hero-stats .lbl2").forEach(function (lbl) {
+          if (lbl.textContent.trim() === "Thành viên" && lbl.previousElementSibling) {
+            lbl.previousElementSibling.textContent = total;
+          }
+        });
+        var eyebrow = document.querySelector("#tab-members .eyebrow");
+        if (eyebrow) eyebrow.textContent = total + " thành viên · " + male + " nam · " + female + " nữ";
+        var track = document.querySelector(".marquee .track");
+        if (track) track.innerHTML = track.innerHTML.replace(/\d+ thành viên/g, total + " thành viên");
+        var search = document.getElementById("member-search");
+        if (search) search.placeholder = "Tìm trong " + total + " thành viên…";
+      }
       function orderedMembers() {
         return MEMBERS.slice().sort(function (a, b) {
           var ra = typeof a.rating === "number" ? a.rating : -Infinity;
@@ -3641,6 +3659,17 @@ document.addEventListener("DOMContentLoaded", function () {
           memberError.hidden = false;
           return;
         }
+        // Chuan hoa SDT: bo khoang trang/dau cham, +84/84 -> 0, thieu 0 dau thi them.
+        phone = phone.replace(/[\s.\-()]/g, "");
+        if (phone.indexOf("+84") === 0) phone = "0" + phone.slice(3);
+        else if (/^84\d{9}$/.test(phone)) phone = "0" + phone.slice(2);
+        else if (/^\d{9}$/.test(phone)) phone = "0" + phone;
+        if (!/^0\d{9}$/.test(phone)) {
+          memberError.textContent = "Số điện thoại chưa đúng — anh/chị nhập 10 số bắt đầu bằng 0, ví dụ 0905 123 456 nhé.";
+          memberError.hidden = false;
+          memberError.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
         memberError.hidden = true;
         memberSuccess.hidden = true;
 
@@ -3667,10 +3696,19 @@ document.addEventListener("DOMContentLoaded", function () {
             photoType: photo.type
           };
           // Gửi JSON tới Apps Script (Content-Type text/plain để tránh preflight CORS mà Apps Script không xử lý).
+          var controller = window.AbortController ? new AbortController() : null;
+          var timer = controller ? setTimeout(function () { controller.abort(); }, 45000) : null;
           return fetch(REG_ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+          }).then(function (res) {
+            if (timer) clearTimeout(timer);
+            return res;
+          }, function (err) {
+            if (timer) clearTimeout(timer);
+            throw err;
           });
         }).then(function (res) {
           return res.json().catch(function () { return null; }).then(function (data) {
@@ -3684,6 +3722,7 @@ document.addEventListener("DOMContentLoaded", function () {
           var photoLink = data.photoLink || "";
           MEMBERS.unshift({
             name: name,
+            tick: "black",
             gender: gender,
             rating: null,
             phone: phone,
@@ -3693,13 +3732,14 @@ document.addEventListener("DOMContentLoaded", function () {
             photoLink: photoLink,
             isNew: true
           });
-          searchInput.value = "";
+          searchInput.value = name;
+          updateMemberCounts();
           renderMembers();
           renderHomeMembers();
           setRegOpen(false);
           memberForm.reset();
           resetAvatarPreview();
-          memberSuccess.textContent = "✅ Đăng ký thành công! Chào mừng " + name + " gia nhập Cộng Đồng Pickleball Cam Lâm. Thông tin của anh/chị đã được lưu và hiện ở đầu danh sách thành viên bên dưới. Điểm trình sẽ do Ban tổ chức chấm và cập nhật sau.";
+          memberSuccess.textContent = "✅ Đăng ký thành công! Chào mừng " + name + " gia nhập Cộng Đồng Pickleball Cam Lâm. Thông tin của anh/chị đã được lưu — danh sách bên dưới đang lọc theo tên của anh/chị để kiểm tra. Tên sẽ hiện chính thức trong danh sách sau khi Ban tổ chức kiểm tra, thường trong ít phút; điểm trình sẽ do Ban tổ chức chấm sau. Anh/chị không cần đăng ký lại nhé.";
           memberSuccess.hidden = false;
           memberSuccess.scrollIntoView({ behavior: "smooth", block: "start" });
         }).catch(function () {
@@ -4034,6 +4074,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
 
+      updateMemberCounts();
       renderMembers();
       renderHomeEvents();
       renderHomeMembers();
@@ -4055,7 +4096,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261225-2136";
+      var SITE_BUILD = "20261225-2305";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
