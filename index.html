@@ -1766,7 +1766,7 @@ body.event-detail-open .app-install { display:none !important; }
           </div>
           <div class="hero-stats">
             <div><div class="num">79</div><div class="lbl2">Thành viên</div></div>
-            <div><div class="num">47 · 19</div><div class="lbl2">Nam · Nữ</div></div>
+            <div><div class="num">58 · 21</div><div class="lbl2">Nam · Nữ</div></div>
             <div><div class="num">5</div><div class="lbl2">Sân chơi</div></div>
             <div><div class="num">02/01</div><div class="lbl2">Minigame 2027</div></div>
           </div>
@@ -3401,8 +3401,11 @@ document.addEventListener("DOMContentLoaded", function () {
         var male = MEMBERS.filter(function (m) { return m.gender === "M"; }).length;
         var female = total - male;
         document.querySelectorAll(".hero-stats .lbl2").forEach(function (lbl) {
-          if (lbl.textContent.trim() === "Thành viên" && lbl.previousElementSibling) {
+          if (!lbl.previousElementSibling) return;
+          if (lbl.textContent.trim() === "Thành viên") {
             lbl.previousElementSibling.textContent = total;
+          } else if (lbl.textContent.trim() === "Nam · Nữ") {
+            lbl.previousElementSibling.textContent = male + " · " + female;
           }
         });
         var eyebrow = document.querySelector("#tab-members .eyebrow");
@@ -4096,7 +4099,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261225-2305";
+      var SITE_BUILD = "20261225-2309";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
