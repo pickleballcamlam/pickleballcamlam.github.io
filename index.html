@@ -1710,6 +1710,7 @@ body.event-detail-open .app-install { display:none !important; }
 .event-chips{flex-wrap:nowrap}
 .event-hcard[data-open-event="app-4"] .event-chip{font-size:12.5px;padding:5px 9px}
 .event-row{margin-top:9px;margin-left:-130px;width:calc(100% + 130px);justify-content:space-between}
+.event-row{flex-wrap:wrap;row-gap:8px}.event-row .event-chip{flex:none}.event-pairs{white-space:nowrap;font-weight:800;color:#ffc44d;border:1px solid rgba(255,196,77,.55);background:rgba(242,168,29,.14);padding:5px 10px;border-radius:99px;margin-right:0;line-height:1.25}.event-hcard .event-body .event-more{margin-left:auto}
 </style>
   </head>
   <body>
@@ -4017,7 +4018,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261225-1123";
+      var SITE_BUILD = "20261225-1203";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
