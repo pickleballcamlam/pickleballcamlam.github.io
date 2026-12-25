@@ -1765,14 +1765,14 @@ body.event-detail-open .app-install { display:none !important; }
             <button type="button" class="btn-hero ghost" data-goto="events">Xem các giải đấu</button>
           </div>
           <div class="hero-stats">
-            <div><div class="num">66</div><div class="lbl2">Thành viên</div></div>
+            <div><div class="num">79</div><div class="lbl2">Thành viên</div></div>
             <div><div class="num">47 · 19</div><div class="lbl2">Nam · Nữ</div></div>
             <div><div class="num">5</div><div class="lbl2">Sân chơi</div></div>
             <div><div class="num">02/01</div><div class="lbl2">Minigame 2027</div></div>
           </div>
         </div>
       </section>
-      <div class="marquee" aria-hidden="true"><span class="track">Cam Lâm Pickleball · Gắn kết cộng đồng <span class="amber">- Lan tỏa đam mê</span> · 66 thành viên · 5 sân chơi · Minigame 02/01/2027 · Bo&amp;Boy 10/01/2027 · Cam Lâm Pickleball · Gắn kết cộng đồng <span class="amber">- Lan tỏa đam mê</span> · 66 thành viên · 5 sân chơi · Minigame 02/01/2027 · Bo&amp;Boy 10/01/2027 · </span></div>
+      <div class="marquee" aria-hidden="true"><span class="track">Cam Lâm Pickleball · Gắn kết cộng đồng <span class="amber">- Lan tỏa đam mê</span> · 79 thành viên · 5 sân chơi · Minigame 02/01/2027 · Bo&amp;Boy 10/01/2027 · Cam Lâm Pickleball · Gắn kết cộng đồng <span class="amber">- Lan tỏa đam mê</span> · 79 thành viên · 5 sân chơi · Minigame 02/01/2027 · Bo&amp;Boy 10/01/2027 · </span></div>
 
 <!-- ============================ GIẢI ĐẤU ============================ -->
       <section id="tab-events">
@@ -3061,7 +3061,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <!-- ============================ THÀNH VIÊN ============================ -->
       <section id="tab-members">
         <div class="section-head">
-          <p class="eyebrow">66 thành viên · 47 nam · 19 nữ</p>
+          <p class="eyebrow">79 thành viên · 58 nam · 21 nữ</p>
           <h2 class="tab-title">Anh em<span class="amber-line">Cam Lâm</span></h2>
           <div class="rule"></div>
         </div>
@@ -3130,13 +3130,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         <div class="search-box">
           <label class="sr-only" for="member-search">Tìm thành viên</label>
-          <input id="member-search" class="input" placeholder="Tìm trong 66 thành viên…" />
+          <input id="member-search" class="input" placeholder="Tìm trong 79 thành viên…" />
         </div>
 
         <div class="member-grid" id="memberGrid"></div>
         <div class="member-profile" id="memberProfile" hidden></div>
-        <p class="members-count" id="memberCount">Đang hiển thị 12 / 66 thành viên — còn 54 thành viên nữa trong cộng đồng.</p>
-        <button type="button" class="cta-ball shadow-sm members-more" id="membersMoreBtn">Xem tất cả 66 thành viên</button>
+        <p class="members-count" id="memberCount">Đang hiển thị 12 / 79 thành viên — còn 67 thành viên nữa trong cộng đồng.</p>
+        <button type="button" class="cta-ball shadow-sm members-more" id="membersMoreBtn">Xem tất cả 79 thành viên</button>
         <div class="empty-box" id="memberEmpty" style="margin-top:16px" hidden>
           <p class="big">👥</p>
           <p class="t">Không tìm thấy thành viên nào</p>
@@ -3189,6 +3189,19 @@ document.addEventListener("DOMContentLoaded", function () {
     <script>
       // Danh sach 64 thanh vien (moi nhat truoc), nhan san/CLB nhu app.
       var MEMBERS = [
+        { name: "Đình Nhã Nguyễn", tick: "black",      gender: "M", rating: null, club: "Lộc pickleball" },
+        { name: "Đỗ Trang Nhung", tick: "black",       gender: "F", rating: null, club: "CLB Golden Bay", photoLink: "https://drive.google.com/file/d/1erE2zmzTp6cZb8YYX2JfoMNPIO3CJCvt/view?usp=sharing", address: "Cam Lâm" },
+        { name: "Doan Anh Tu", tick: "black",          gender: "M", rating: null, club: "Tự do" },
+        { name: "Hảo", tick: "black",                  gender: "F", rating: null, club: "Tự do" },
+        { name: "Hồ Xuân Quang", tick: "black",        gender: "M", rating: null, club: "Bo and boy", address: "Cam Lâm" },
+        { name: "Nguyễn Hoàng Long", tick: "black",    gender: "M", rating: null, club: "Tự do", address: "Thuỷ Triều" },
+        { name: "Nguyễn Huỳnh Tâm", tick: "black",     gender: "M", rating: null, club: "hội Dũng điện và sân 79 Nha Trang", address: "Nha Trang" },
+        { name: "Nhật Tama", tick: "black",            gender: "M", rating: null, club: "Tự do", photoLink: "https://drive.google.com/file/d/1j8VHUnniruW4gWjsbA-iAg8mJ1w8n-Bc/view?usp=sharing", address: "Cam Lâm" },
+        { name: "Quốc Trung", tick: "black",           gender: "M", rating: null, club: "bo and boy", photoLink: "https://drive.google.com/file/d/1GPlzpFmRImwLpZBZlUXPL5HuFUHQalvn/view?usp=sharing", address: "Cam Đức – Cam Lâm" },
+        { name: "Sư Cọ", tick: "black",                gender: "M", rating: null, club: "Tự do", photoLink: "https://drive.google.com/file/d/1BecbErUEo6LQ7P5sR39fvQhq9ZRRoytM/view?usp=sharing", address: "Cam Ranh" },
+        { name: "Trần Duy Anh", tick: "black",         gender: "M", rating: null, club: "Sân Cam", address: "Cam Lâm" },
+        { name: "Trí CRP", tick: "black",              gender: "M", rating: null, club: "Sân Arena Cam Ranh", photoLink: "https://drive.google.com/file/d/1QdgDvLn-9InurZF5odrTxwCqAayBPPkn/view?usp=sharing", address: "Cam Ranh" },
+        { name: "Vũ Quang Hùng", tick: "black",        gender: "M", rating: null, club: "Trần hưng đạo", address: "Cam Linh" },
         { name: "Han Ni", tick: "gold", gender: "F", rating: 1.80, club: "", photoLink: "https://drive.google.com/file/d/1sSbMIE5nrZChdtrZah5sm48kcSg4QqUA/view?usp=sharing", address: "Cam Lâm" },
 { name: "Nguyễn Văn Trường", tick: "black", gender: "M", rating: 2.10, club: "Lộc Pickleball", photoLink: "https://drive.google.com/file/d/19HBow0Wr8dS9A_YGgL0lv2AeLXj6QpcM/view?usp=sharing", address: "Cam Lâm" },
         { name: "Huê Thiên Hương sport", tick: "gold", gender: "F", rating: 2.05, club: "", photoLink: "https://drive.google.com/file/d/1kO4S-WaUCUcVaJiA7B1J-h3PlZbz8Yvz/view?usp=sharing", address: "Cam Ranh" },
@@ -4042,7 +4055,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261225-1524";
+      var SITE_BUILD = "20261225-2136";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
