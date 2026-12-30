@@ -2990,9 +2990,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function showLocalPair(p) {
     var box = $("mgPairs"); if (!box) return;
-    var names = [p.p1.name, p.p2.name].sort().join("|");
+    var names = [norm(p.p1.name), norm(p.p2.name)].sort().join("|");
     var exists = Array.prototype.some.call(box.querySelectorAll(".mg-paircard"), function (c) {
-      var ns = Array.prototype.map.call(c.querySelectorAll(".mg-aname"), function (x) { return x.textContent.replace("✓", "").trim(); }).sort().join("|");
+      var ns = Array.prototype.map.call(c.querySelectorAll(".mg-aname"), function (x) { return norm(x.textContent.replace("✓", "")); }).sort().join("|");
       return ns === names && c.querySelector(".mg-catchip").textContent.trim() === (p.cap === 4 ? "4.0 Newbie" : "5.0");
     });
     if (exists) return;
@@ -4167,7 +4167,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261229-1726";
+      var SITE_BUILD = "20261230-0834";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
