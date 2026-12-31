@@ -609,7 +609,7 @@ section[id^="tab-"] { scroll-margin-top: calc(84px + env(safe-area-inset-top, 0p
   background: var(--amber); margin-top: 10px; }
 
 /* Header gọn 1 hàng */
-.site-header { position: sticky; top: 0; padding-top: env(safe-area-inset-top, 0px); z-index: 60; background: var(--navy);
+.site-header { position: relative; padding-top: env(safe-area-inset-top, 0px); z-index: 60; background: var(--navy);
   box-shadow: 0 4px 18px rgb(6 20 43 / .35); }
 .site-header-in { max-width: 1080px; margin: 0 auto; display: flex;
   align-items: center; gap: 8px; padding: 8px 12px; }
@@ -4178,7 +4178,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261231-1941";
+      var SITE_BUILD = "20261231-1948";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
