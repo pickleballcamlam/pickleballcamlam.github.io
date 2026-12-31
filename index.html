@@ -609,12 +609,13 @@ section[id^="tab-"] { scroll-margin-top: calc(84px + env(safe-area-inset-top, 0p
   background: var(--amber); margin-top: 10px; }
 
 /* Header gọn 1 hàng */
-.site-header { position: relative; padding-top: env(safe-area-inset-top, 0px); z-index: 60; background: var(--navy);
+.site-header { position: relative; padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); z-index: 60; background: var(--navy);
   box-shadow: 0 4px 18px rgb(6 20 43 / .35); }
 .site-header-in { max-width: 1080px; margin: 0 auto; display: flex;
   align-items: center; gap: 8px; padding: 8px 12px; }
 .logo-btn { background: #fff; border: 0; border-radius: 12px; padding: 4px 8px;
-  cursor: pointer; flex: 0 0 auto; line-height: 0; min-height: 0; }
+  cursor: pointer; flex: 0 0 auto; line-height: 0; min-height: 44px; min-width: 44px; }
 .logo-btn img { height: 44px; width: auto; display: block; }
 .main-nav { display: flex; flex: 1; justify-content: space-around; gap: 2px; }
 .nav-btn { background: none; border: 0; cursor: pointer; color: #f3d488;
@@ -1105,6 +1106,7 @@ body { background:var(--cream); font-family:"Be Vietnam Pro",system-ui,-apple-sy
   .nav-btn { font-size:14px; }
 }
 @media (max-width:380px) {
+  .mg-logo { display:none; }
   .logo-btn img { height:38px; }
   .nav-btn { font-size:13px; }
   .nav-btn svg { width:19px; height:19px; }
@@ -1268,10 +1270,11 @@ input[type="date"].input { color-scheme:dark; }
 
 /* ===== App100e 23/12/2026: chi tiet giai/ho so/form giong app + ti le + san gon ===== */
 .event-detail-overlay, .member-form-overlay { position:fixed; inset:0; z-index:90;
+  height:100vh; height:100dvh; box-sizing:border-box;
   background:#06182e; display:flex; flex-direction:column; }
 .event-detail-overlay[hidden], .member-form-overlay[hidden] { display:none !important; }
 .detail-topbar { flex:0 0 auto; display:flex; align-items:center; justify-content:space-between;
-  gap:12px; padding:calc(10px + env(safe-area-inset-top, 0px)) 14px 10px; background:rgba(5,18,36,.97);
+  gap:12px; padding:calc(10px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) 10px calc(14px + env(safe-area-inset-left, 0px)); background:rgba(5,18,36,.97);
   border-bottom:1px solid rgba(247,242,231,.14); }
 .detail-back-btn { background:transparent; border:1px solid rgba(247,242,231,.55);
   color:#f7f2e7; border-radius:999px; padding:10px 16px; min-height:44px;
@@ -1279,7 +1282,7 @@ input[type="date"].input { color-scheme:dark; }
 .detail-logo { background:#fff; border-radius:10px; padding:3px 7px; line-height:0; flex:0 0 auto; }
 .detail-logo img { height:38px; width:auto; display:block; }
 .detail-scroll { flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch;
-  padding:14px 14px 44px; }
+  padding:14px 14px calc(44px + env(safe-area-inset-bottom, 0px)); }
 .detail-scroll > * { max-width:640px; margin-left:auto; margin-right:auto; }
 .detail-main-card { background:#0a2440; border:1px solid rgba(247,242,231,.16);
   border-radius:20px; padding:16px; }
@@ -4181,7 +4184,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261231-2246";
+      var SITE_BUILD = "20261231-2250";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
