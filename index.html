@@ -597,7 +597,7 @@ fieldset.player-box legend {
 }
 body { background: var(--cream); }
 main { max-width: 1080px; margin: 0 auto; padding: 0 14px 28px; }
-section[id^="tab-"] { scroll-margin-top: 84px; }
+section[id^="tab-"] { scroll-margin-top: calc(84px + env(safe-area-inset-top, 0px)); }
 .card { background: var(--surface); border: 1px solid var(--border);
   border-radius: 18px; padding: 18px; }
 .tab-title { color: var(--navy); font-size: clamp(24px, 5.4vw, 34px);
@@ -609,7 +609,7 @@ section[id^="tab-"] { scroll-margin-top: 84px; }
   background: var(--amber); margin-top: 10px; }
 
 /* Header gọn 1 hàng */
-.site-header { position: sticky; top: 0; z-index: 60; background: var(--navy);
+.site-header { position: sticky; top: 0; padding-top: env(safe-area-inset-top, 0px); z-index: 60; background: var(--navy);
   box-shadow: 0 4px 18px rgb(6 20 43 / .35); }
 .site-header-in { max-width: 1080px; margin: 0 auto; display: flex;
   align-items: center; gap: 8px; padding: 8px 12px; }
@@ -4178,7 +4178,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261231-1559";
+      var SITE_BUILD = "20261231-1941";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
