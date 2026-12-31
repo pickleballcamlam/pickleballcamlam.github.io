@@ -2862,7 +2862,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var members = (window.MEMBERS || []).filter(function (m) { return typeof m.rating === "number"; });
   // Nang cap avatar the cap thanh anh that (w160) neu thanh vien co anh.
   document.querySelectorAll(".mg-avatar[data-mg-name]").forEach(function (el) {
-    var m = members.filter(function (x) { return x.name === el.getAttribute("data-mg-name"); })[0];
+    var m = members.filter(function (x) { return norm(x.name) === norm(el.getAttribute("data-mg-name")); })[0];
     if (m && thumb(m)) { var img = document.createElement("img"); img.className = "mg-avatar"; img.src = thumb(m); img.alt = ""; img.width = 42; img.height = 42; img.loading = "lazy"; img.decoding = "async"; el.replaceWith(img); }
   });
   var moreBtn = $("mgMorePairs");
@@ -4175,7 +4175,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261231-1201";
+      var SITE_BUILD = "20261231-1435";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
