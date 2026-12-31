@@ -1271,7 +1271,7 @@ input[type="date"].input { color-scheme:dark; }
   background:#06182e; display:flex; flex-direction:column; }
 .event-detail-overlay[hidden], .member-form-overlay[hidden] { display:none !important; }
 .detail-topbar { flex:0 0 auto; display:flex; align-items:center; justify-content:space-between;
-  gap:12px; padding:10px 14px; background:rgba(5,18,36,.97);
+  gap:12px; padding:calc(10px + env(safe-area-inset-top, 0px)) 14px 10px; background:rgba(5,18,36,.97);
   border-bottom:1px solid rgba(247,242,231,.14); }
 .detail-back-btn { background:transparent; border:1px solid rgba(247,242,231,.55);
   color:#f7f2e7; border-radius:999px; padding:10px 16px; min-height:44px;
@@ -4178,7 +4178,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20261231-2059";
+      var SITE_BUILD = "20261231-2115";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
