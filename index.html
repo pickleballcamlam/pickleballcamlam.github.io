@@ -2891,13 +2891,12 @@ document.addEventListener("DOMContentLoaded", function () {
 @media(max-width:390px){.mg-referee-btn{font-size:17px}.mg-pin-card{padding:16px}.mg-pin-actions{flex-direction:column}.mg-score-num{font-size:56px}.mg-score-grid{gap:8px}}
 </style>
 <button type="button" class="mg-referee-btn" id="mgRefereeBtn">🔒 Chấm điểm — trọng tài / BTC</button>
-<p class="mg-referee-note">Trọng tài đăng nhập bằng SĐT + mã BTC của anh Tony mới chấm được tỉ số trực tiếp trên web.</p>
+<p class="mg-referee-note">Trọng tài nhập mã BTC của anh Tony mới chấm được tỉ số trực tiếp trên web.</p>
 <div class="mg-pin-modal" id="mgPinModal" hidden role="dialog" aria-modal="true" aria-labelledby="mgPinTitle">
   <div class="mg-pin-card" style="max-width:520px;max-height:92vh;overflow:auto">
     <h5 id="mgPinTitle">🔒 Trọng tài chấm điểm</h5>
     <div id="mgScoreLogin">
-      <p>Nhập số điện thoại và mã BTC của anh Tony. Mã được kiểm tra trên máy chủ, web không chứa mã.</p>
-      <input class="mg-pin-input" id="mgScorePhone" type="tel" inputmode="tel" autocomplete="off" placeholder="Số điện thoại BTC" aria-label="Số điện thoại BTC" style="letter-spacing:0;font-size:18px" />
+      <p>Nhập mã BTC của anh Tony. Mã được kiểm tra trên máy chủ, web không chứa mã.</p>
       <input class="mg-pin-input" id="mgScoreCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Mã BTC" aria-label="Mã BTC" />
       <p class="mg-pin-msg" id="mgPinMsg" hidden></p>
       <div class="mg-pin-actions">
@@ -3019,12 +3018,12 @@ document.addEventListener("DOMContentLoaded",function(){
     save("finished");
   });
   $("mgPinOpen").addEventListener("click",function(){
-    var phone=$("mgScorePhone").value.trim(),code=$("mgScoreCode").value.trim();
-    if(!phone||!code){msg("Nhập số điện thoại và mã BTC nhé.");return}
+    var code=$("mgScoreCode").value.trim();
+    if(!code){msg("Nhập mã BTC nhé.");return}
     msg("Đang kiểm tra trên máy chủ…");
-    post({action:"btcLogin",phone:phone,code:code}).then(function(d){
+    post({action:"btcScoreLogin",code:code}).then(function(d){
       $("mgScoreCode").value="";
-      if(!d||d.ok!==true){msg(d&&d.error==="locked-try-later"?"Sai nhiều lần quá, chờ 15 phút rồi thử lại nhé.":"SĐT hoặc mã chưa đúng.");return}
+      if(!d||d.ok!==true){msg(d&&d.error==="locked-try-later"?"Sai nhiều lần quá, chờ 15 phút rồi thử lại nhé.":"Mã BTC chưa đúng.");return}
       token=d.token;msg("");$("mgScoreLogin").hidden=true;$("mgScorePanel").hidden=false;
       $("mgScoreWho").textContent="Xin chào "+(d.name||"BTC")+" — chọn trận rồi bấm +1 từng điểm.";
       collect();
@@ -4509,7 +4508,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20270101-2319";
+      var SITE_BUILD = "20270101-2324";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
