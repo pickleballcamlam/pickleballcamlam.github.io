@@ -2868,6 +2868,24 @@ document.addEventListener("DOMContentLoaded", function () {
 .mg-play-note{margin-top:12px!important;font-size:14.5px;color:#c8d8ee;line-height:1.55}
 @media(max-width:390px){.mg-play{padding:13px}.mg-grp{padding:12px}.mg-pair-name{font-size:clamp(15.5px,4.65vw,19px)}}
 @media(max-width:360px){.mg-play{padding:11px}.mg-play-tab{font-size:14px}.mg-grp{padding:10px}.mg-pair-no{flex-basis:27px;width:27px;height:27px}.mg-pair-row{gap:8px}.mg-stat small{font-size:11px}}
+
+/* App-identical Thi dau */
+.mg-play{background:#06182e;border:1px solid rgba(242,168,29,.55);border-radius:20px;padding:16px}
+.mg-play h4{font-size:24px;font-weight:900}
+.mg-play-status{font-size:14px;color:#ffd27a}
+.mg-play-tabs{display:flex;gap:8px;padding:14px 0 4px;overflow-x:auto;scrollbar-width:none}
+.mg-play-tabs::-webkit-scrollbar{display:none}
+.mg-play-tab{flex:1 0 auto;min-height:44px;padding:9px 14px;font-size:15px;border-radius:999px;background:#0a2450}
+.mg-play-tab.on{background:#f2a81d;color:#1a1200}
+.mg-play-cat{font-size:19px;color:#ffc44d;margin:18px 0 10px}
+.mg-grp{background:linear-gradient(160deg,#0d2f5c,#0a2450);border:1px solid rgba(242,168,29,.5);border-radius:18px;padding:14px}
+.mg-pair-name{font-size:clamp(17px,4.8vw,20px)}
+.mg-match{background:#0a2450;border:1px solid rgba(169,194,232,.3);border-radius:16px;padding:14px}
+.mg-score{font-size:34px;color:#ffc44d}
+.mg-standing{background:#0a2450;border:1px solid rgba(169,194,232,.25);border-radius:16px;padding:12px;margin-top:10px}
+.mg-bracket-card{background:linear-gradient(160deg,#0d2f5c,#0a2450)}
+@media(max-width:390px){.mg-play{padding:13px}.mg-play-tab{font-size:14px;padding:9px 11px}}
+@media(max-width:360px){.mg-play{padding:11px}.mg-play-tab{font-size:13.5px;padding:8px 9px}.mg-pair-name{font-size:16px}}
 </style>
 <section class="mg-play" id="mgPlay" aria-label="Thi đấu Minigame">
 <h4>🏓 Thi đấu</h4>
@@ -4564,7 +4582,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20270102-0628";
+      var SITE_BUILD = "20270102-0635";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
