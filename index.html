@@ -2829,21 +2829,44 @@ document.addEventListener("DOMContentLoaded", function () {
       </div>
 <!-- MINIGAME-THIDAU-START -->
 <style>
-.mg-play{margin-top:18px;background:linear-gradient(160deg,#0d2f5c,#0a2450);border:1px solid #f2a81d;border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
-.mg-play h4{margin:0;font-size:21px;color:#f7f2e7}.mg-play-status{margin:8px 0 0;font-size:15px;line-height:1.55;color:#ffd27a;font-weight:700}
-.mg-play-tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}.mg-play-tabs::-webkit-scrollbar{display:none}
-.mg-play-tab{flex:1 0 auto;min-height:48px;border-radius:999px;border:1px solid rgba(247,242,231,.35);background:#06182e;color:#f7f2e7;padding:10px 14px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.mg-play{margin-top:18px;background:linear-gradient(160deg,#0d2f5c,#0a2450);border:1px solid #f2a81d;border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.35);box-sizing:border-box;max-width:100%}
+.mg-play *{box-sizing:border-box}
+.mg-play h4{margin:0;font-size:24px;color:#f7f2e7}.mg-play-status{margin:8px 0 0;font-size:15px;line-height:1.55;color:#ffd27a;font-weight:700}
+.mg-play-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 0 4px}
+.mg-play-tab{min-width:0;min-height:52px;border-radius:999px;border:1px solid rgba(247,242,231,.35);background:#06182e;color:#f7f2e7;padding:9px 6px;font:inherit;font-size:15px;font-weight:900;cursor:pointer;white-space:nowrap}
 .mg-play-tab.on{background:#f2a81d;border-color:#f2a81d;color:#1a1200}
-.mg-play-panel{margin-top:12px;background:rgba(4,18,43,.55);border-radius:14px;padding:14px;color:#dbe7ff;font-size:15px;line-height:1.6}
-.mg-play-panel b{color:#ffc44d}.mg-play-panel p{margin:0}.mg-play-panel p+p{margin-top:10px}
-.mg-play-cat{margin:14px 0 8px;font-size:16.5px;color:#f7f2e7;line-height:1.35}.mg-play-cat:first-child{margin-top:0}
-.mg-grp{background:rgba(13,47,92,.65);border:1px solid #24548c;border-radius:12px;padding:10px 12px;margin-top:8px}
-.mg-grp ol,.mg-grp ul{margin:6px 0 0;padding-left:22px}.mg-grp li{margin:4px 0;overflow-wrap:break-word}
-.mg-grp li span{color:#ffc44d;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mg-matches{list-style:none;padding-left:0!important}.mg-matches li{border-top:1px dashed rgba(169,194,232,.25);padding-top:6px}.mg-matches li:first-child{border-top:0;padding-top:0}
-.mg-matches em{color:#ffc44d;font-style:normal;font-weight:800}
-.mg-play-note{margin-top:10px!important;font-size:14px;color:#a9bcd2}
-@media(max-width:390px){.mg-play{padding:14px}.mg-play-tab{font-size:14px;padding:10px 12px}.mg-play-panel{padding:12px;font-size:14.5px}}
+.mg-play-panel{margin-top:12px;color:#dbe7ff;font-size:15px;line-height:1.55}
+.mg-play-panel p{margin:0}.mg-play-panel p+p{margin-top:10px}
+.mg-play-cat{margin:20px 0 10px;font-size:20px;color:#ffc44d;line-height:1.3;font-weight:900}.mg-play-cat:first-child{margin-top:2px}
+.mg-grp{background:linear-gradient(160deg,rgba(18,60,110,.92),rgba(8,34,72,.96));border:1px solid rgba(242,168,29,.55);border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.mg-grp>b{display:inline-block;background:#f2a81d;color:#1a1200;border-radius:999px;padding:4px 14px;font-size:17px;font-weight:900}
+.mg-grp ol,.mg-grp ul{margin:10px 0 0;padding:0;list-style:none}
+.mg-pair-row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-top:1px dashed rgba(169,194,232,.28)}
+.mg-pair-row:first-child{border-top:0}
+.mg-pair-no{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#06182e;border:1px solid #f2a81d;color:#ffc44d;font-weight:900;font-size:15px}
+.mg-pair-name{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f7f2e7;font-weight:900;font-size:clamp(16px,4.7vw,20px);line-height:1.25;letter-spacing:.01em}
+.mg-match{background:rgba(4,18,43,.62);border:1px solid rgba(169,194,232,.28);border-radius:16px;padding:12px;margin-top:10px}
+.mg-match:first-child{margin-top:0}
+.mg-match .mg-pair-name{font-size:clamp(16px,4.7vw,20px);text-align:center}
+.mg-match-mid{display:flex;align-items:center;justify-content:center;gap:12px;margin:7px 0}
+.mg-score{font-size:30px;font-weight:900;color:#ffc44d;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
+.mg-wait{border:1px solid rgba(242,168,29,.7);color:#ffd27a;background:rgba(242,168,29,.12);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:900;white-space:nowrap}
+.mg-standing{padding:11px 2px;border-top:1px dashed rgba(169,194,232,.28)}
+.mg-standing:first-child{border-top:0}
+.mg-standing-top{display:flex;align-items:center;gap:10px}
+.mg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}
+.mg-stat{background:rgba(4,18,43,.66);border:1px solid rgba(169,194,232,.25);border-radius:12px;padding:7px 2px;text-align:center}
+.mg-stat small{display:block;color:#a9bcd2;font-size:12px;font-weight:800;line-height:1.2}
+.mg-stat strong{display:block;color:#f7f2e7;font-size:19px;line-height:1.25;font-variant-numeric:tabular-nums}
+.mg-bracket-card{background:linear-gradient(160deg,rgba(18,60,110,.95),rgba(8,34,72,.98));border:1px solid rgba(242,168,29,.6);border-radius:18px;padding:14px;margin-top:12px;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.mg-bracket-card.final{border:2px solid #f2a81d;background:linear-gradient(160deg,#7a4b00,#0a2450 62%)}
+.mg-round{display:inline-block;background:#f2a81d;color:#1a1200;border-radius:999px;padding:4px 16px;font-size:16px;font-weight:900}
+.mg-bracket-card .mg-pair-name{display:block;margin-top:11px;font-size:clamp(17px,5vw,22px)}
+.mg-bracket-card .mg-score{display:block;margin-top:8px;font-size:36px}
+.mg-trophy{font-size:42px;line-height:1.15;margin-top:6px}
+.mg-play-note{margin-top:12px!important;font-size:14.5px;color:#c8d8ee;line-height:1.55}
+@media(max-width:390px){.mg-play{padding:13px}.mg-grp{padding:12px}.mg-pair-name{font-size:clamp(15.5px,4.65vw,19px)}}
+@media(max-width:360px){.mg-play{padding:11px}.mg-play-tab{font-size:14px}.mg-grp{padding:10px}.mg-pair-no{flex-basis:27px;width:27px;height:27px}.mg-pair-row{gap:8px}.mg-stat small{font-size:11px}}
 </style>
 <section class="mg-play" id="mgPlay" aria-label="Thi đấu Minigame">
 <h4>🏓 Thi đấu</h4>
@@ -2897,14 +2920,81 @@ document.addEventListener("DOMContentLoaded",function(){
 <button type="button" class="mg-play-tab" data-mg-play="standings">Bảng xếp hạng</button>
 <button type="button" class="mg-play-tab" data-mg-play="results">Kết quả</button>
 </div>
-<div class="mg-play-panel" data-mg-panel="groups"><h5 class="mg-play-cat">Đôi hỗn hợp 4.0 Newbie — buổi sáng, khai mạc 08h00</h5><div class="mg-grp"><b>Bảng A</b><ol><li>Từ Quang Hiếu – Hồng Đào <span>4.00</span></li><li>Trần Nguyễn Đức Nhân – Thảo Nguyên <span>4.00</span></li><li>Trần Thị Minh Thi – Nguyễn Hữu Khánh <span>3.90</span></li><li>Hoàng Hương – Phạm Thị Thương <span>3.75</span></li></ol></div><div class="mg-grp"><b>Bảng B</b><ol><li>Phan Thành Nhất – Nguyễn Thị Thúy Liên <span>4.00</span></li><li>Tiên Nữ – Ngô Tiến Dũng <span>3.80</span></li><li>Thầy Thành – Bùi Trần Giao <span>3.70</span></li></ol></div><div class="mg-grp"><b>Bảng C</b><ol><li>Phương Võ – Nhiên Minh Sport <span>4.05</span></li><li>Nguyễn Anh Dũng – Mi Campick <span>3.95</span></li><li>Chuyên – Ngà <span>3.80</span></li></ol></div><p class="mg-play-note">Bảng A lấy Nhất–Nhì–Ba; Bảng B và C lấy Nhất–Nhì + 1 hạng Ba tốt nhất, đủ 8 cặp vào tứ kết. Thua bán kết đồng hạng Ba.</p><h5 class="mg-play-cat">Đôi hỗn hợp 5.0 — buổi chiều 14h00</h5><div class="mg-grp"><b>Bảng A</b><ol><li>Khánh Phú – Nguyễn Lê Nhật Quang <span>4.95</span></li><li>Võ Kế Toàn – Lê duy khoa <span>4.95</span></li><li>Huê Thiên Hương sport – Kha Campick <span>4.85</span></li><li>Tấn Nam – Trần Duy Anh <span>4.30</span></li></ol></div><div class="mg-grp"><b>Bảng B</b><ol><li>Văn Long – Văn Hoàng <span>5.00</span></li><li>James – Nguyễn Hữu Khánh <span>4.90</span></li><li>Nhiên – Phương Võ <span>4.80</span></li><li>Vinh – Linh <span>4.80</span></li></ol></div><div class="mg-grp"><b>Bảng C</b><ol><li>Hoàng quốc bảo – Hồ Xuân Bằng <span>5.00</span></li><li>Luận bo&amp;boy – Quốc Võ <span>4.85</span></li><li>Nhật Tama – Lê Lợi <span>4.25</span></li></ol></div><div class="mg-grp"><b>Bảng D</b><ol><li>Tuấn Decor – Bùi Văn Lanh <span>5.00</span></li><li>Phan Thành Nhất – Quốc Trung <span>4.80</span></li><li>Nguyễn Anh Dũng – Nguyễn Văn Trường <span>4.70</span></li></ol></div><p class="mg-play-note">Nhất–Nhì mỗi bảng vào tứ kết. Thua bán kết đồng hạng Ba.</p></div>
+<div class="mg-play-panel" data-mg-panel="groups"><h5 class="mg-play-cat">Đôi hỗn hợp 4.0 Newbie — buổi sáng, khai mạc 08h00</h5><div class="mg-grp"><b>Bảng A</b><ol><li>Từ Quang Hiếu – Hồng Đào</li><li>Trần Nguyễn Đức Nhân – Thảo Nguyên</li><li>Trần Thị Minh Thi – Nguyễn Hữu Khánh</li><li>Hoàng Hương – Phạm Thị Thương</li></ol></div><div class="mg-grp"><b>Bảng B</b><ol><li>Phan Thành Nhất – Nguyễn Thị Thúy Liên</li><li>Tiên Nữ – Ngô Tiến Dũng</li><li>Thầy Thành – Bùi Trần Giao</li></ol></div><div class="mg-grp"><b>Bảng C</b><ol><li>Phương Võ – Nhiên Minh Sport</li><li>Nguyễn Anh Dũng – Mi Campick</li><li>Chuyên – Ngà</li></ol></div><p class="mg-play-note">Bảng A lấy Nhất–Nhì–Ba; Bảng B và C lấy Nhất–Nhì + 1 hạng Ba tốt nhất, đủ 8 cặp vào tứ kết. Thua bán kết đồng hạng Ba.</p><h5 class="mg-play-cat">Đôi hỗn hợp 5.0 — buổi chiều 14h00</h5><div class="mg-grp"><b>Bảng A</b><ol><li>Khánh Phú – Nguyễn Lê Nhật Quang</li><li>Võ Kế Toàn – Lê duy khoa</li><li>Huê Thiên Hương sport – Kha Campick</li><li>Tấn Nam – Trần Duy Anh</li></ol></div><div class="mg-grp"><b>Bảng B</b><ol><li>Văn Long – Văn Hoàng</li><li>James – Nguyễn Hữu Khánh</li><li>Nhiên – Phương Võ</li><li>Vinh – Linh</li></ol></div><div class="mg-grp"><b>Bảng C</b><ol><li>Hoàng quốc bảo – Hồ Xuân Bằng</li><li>Luận bo&amp;boy – Quốc Võ</li><li>Nhật Tama – Lê Lợi</li></ol></div><div class="mg-grp"><b>Bảng D</b><ol><li>Tuấn Decor – Bùi Văn Lanh</li><li>Phan Thành Nhất – Quốc Trung</li><li>Nguyễn Anh Dũng – Nguyễn Văn Trường</li></ol></div><p class="mg-play-note">Nhất–Nhì mỗi bảng vào tứ kết. Thua bán kết đồng hạng Ba.</p></div>
 <div class="mg-play-panel" data-mg-panel="schedule" hidden><p>Các cặp gặp nhau vòng tròn trong bảng. Sân và giờ từng trận BTC xếp tại sân Campick ngày 02/01/2027.</p><h5 class="mg-play-cat">Đôi hỗn hợp 4.0 Newbie — buổi sáng, khai mạc 08h00</h5><div class="mg-grp"><b>Bảng A</b><ul class="mg-matches"><li>Từ Quang Hiếu – Hồng Đào <em>gặp</em> Trần Nguyễn Đức Nhân – Thảo Nguyên</li><li>Từ Quang Hiếu – Hồng Đào <em>gặp</em> Trần Thị Minh Thi – Nguyễn Hữu Khánh</li><li>Từ Quang Hiếu – Hồng Đào <em>gặp</em> Hoàng Hương – Phạm Thị Thương</li><li>Trần Nguyễn Đức Nhân – Thảo Nguyên <em>gặp</em> Trần Thị Minh Thi – Nguyễn Hữu Khánh</li><li>Trần Nguyễn Đức Nhân – Thảo Nguyên <em>gặp</em> Hoàng Hương – Phạm Thị Thương</li><li>Trần Thị Minh Thi – Nguyễn Hữu Khánh <em>gặp</em> Hoàng Hương – Phạm Thị Thương</li></ul></div><div class="mg-grp"><b>Bảng B</b><ul class="mg-matches"><li>Phan Thành Nhất – Nguyễn Thị Thúy Liên <em>gặp</em> Tiên Nữ – Ngô Tiến Dũng</li><li>Phan Thành Nhất – Nguyễn Thị Thúy Liên <em>gặp</em> Thầy Thành – Bùi Trần Giao</li><li>Tiên Nữ – Ngô Tiến Dũng <em>gặp</em> Thầy Thành – Bùi Trần Giao</li></ul></div><div class="mg-grp"><b>Bảng C</b><ul class="mg-matches"><li>Phương Võ – Nhiên Minh Sport <em>gặp</em> Nguyễn Anh Dũng – Mi Campick</li><li>Phương Võ – Nhiên Minh Sport <em>gặp</em> Chuyên – Ngà</li><li>Nguyễn Anh Dũng – Mi Campick <em>gặp</em> Chuyên – Ngà</li></ul></div><h5 class="mg-play-cat">Đôi hỗn hợp 5.0 — buổi chiều 14h00</h5><div class="mg-grp"><b>Bảng A</b><ul class="mg-matches"><li>Khánh Phú – Nguyễn Lê Nhật Quang <em>gặp</em> Võ Kế Toàn – Lê duy khoa</li><li>Khánh Phú – Nguyễn Lê Nhật Quang <em>gặp</em> Huê Thiên Hương sport – Kha Campick</li><li>Khánh Phú – Nguyễn Lê Nhật Quang <em>gặp</em> Tấn Nam – Trần Duy Anh</li><li>Võ Kế Toàn – Lê duy khoa <em>gặp</em> Huê Thiên Hương sport – Kha Campick</li><li>Võ Kế Toàn – Lê duy khoa <em>gặp</em> Tấn Nam – Trần Duy Anh</li><li>Huê Thiên Hương sport – Kha Campick <em>gặp</em> Tấn Nam – Trần Duy Anh</li></ul></div><div class="mg-grp"><b>Bảng B</b><ul class="mg-matches"><li>Văn Long – Văn Hoàng <em>gặp</em> James – Nguyễn Hữu Khánh</li><li>Văn Long – Văn Hoàng <em>gặp</em> Nhiên – Phương Võ</li><li>Văn Long – Văn Hoàng <em>gặp</em> Vinh – Linh</li><li>James – Nguyễn Hữu Khánh <em>gặp</em> Nhiên – Phương Võ</li><li>James – Nguyễn Hữu Khánh <em>gặp</em> Vinh – Linh</li><li>Nhiên – Phương Võ <em>gặp</em> Vinh – Linh</li></ul></div><div class="mg-grp"><b>Bảng C</b><ul class="mg-matches"><li>Hoàng quốc bảo – Hồ Xuân Bằng <em>gặp</em> Luận bo&amp;boy – Quốc Võ</li><li>Hoàng quốc bảo – Hồ Xuân Bằng <em>gặp</em> Nhật Tama – Lê Lợi</li><li>Luận bo&amp;boy – Quốc Võ <em>gặp</em> Nhật Tama – Lê Lợi</li></ul></div><div class="mg-grp"><b>Bảng D</b><ul class="mg-matches"><li>Tuấn Decor – Bùi Văn Lanh <em>gặp</em> Phan Thành Nhất – Quốc Trung</li><li>Tuấn Decor – Bùi Văn Lanh <em>gặp</em> Nguyễn Anh Dũng – Nguyễn Văn Trường</li><li>Phan Thành Nhất – Quốc Trung <em>gặp</em> Nguyễn Anh Dũng – Nguyễn Văn Trường</li></ul></div></div>
-<div class="mg-play-panel" data-mg-panel="standings" hidden><p>Chưa thi đấu — xếp hạng cập nhật sau từng trận ngày 02/01/2027.</p><h5 class="mg-play-cat">Đôi hỗn hợp 4.0 Newbie — buổi sáng, khai mạc 08h00</h5><div class="mg-grp"><b>Bảng A</b><ol><li>Từ Quang Hiếu – Hồng Đào <span>0 trận</span></li><li>Trần Nguyễn Đức Nhân – Thảo Nguyên <span>0 trận</span></li><li>Trần Thị Minh Thi – Nguyễn Hữu Khánh <span>0 trận</span></li><li>Hoàng Hương – Phạm Thị Thương <span>0 trận</span></li></ol></div><div class="mg-grp"><b>Bảng B</b><ol><li>Phan Thành Nhất – Nguyễn Thị Thúy Liên <span>0 trận</span></li><li>Tiên Nữ – Ngô Tiến Dũng <span>0 trận</span></li><li>Thầy Thành – Bùi Trần Giao <span>0 trận</span></li></ol></div><div class="mg-grp"><b>Bảng C</b><ol><li>Phương Võ – Nhiên Minh Sport <span>0 trận</span></li><li>Nguyễn Anh Dũng – Mi Campick <span>0 trận</span></li><li>Chuyên – Ngà <span>0 trận</span></li></ol></div><h5 class="mg-play-cat">Đôi hỗn hợp 5.0 — buổi chiều 14h00</h5><div class="mg-grp"><b>Bảng A</b><ol><li>Khánh Phú – Nguyễn Lê Nhật Quang <span>0 trận</span></li><li>Võ Kế Toàn – Lê duy khoa <span>0 trận</span></li><li>Huê Thiên Hương sport – Kha Campick <span>0 trận</span></li><li>Tấn Nam – Trần Duy Anh <span>0 trận</span></li></ol></div><div class="mg-grp"><b>Bảng B</b><ol><li>Văn Long – Văn Hoàng <span>0 trận</span></li><li>James – Nguyễn Hữu Khánh <span>0 trận</span></li><li>Nhiên – Phương Võ <span>0 trận</span></li><li>Vinh – Linh <span>0 trận</span></li></ol></div><div class="mg-grp"><b>Bảng C</b><ol><li>Hoàng quốc bảo – Hồ Xuân Bằng <span>0 trận</span></li><li>Luận bo&amp;boy – Quốc Võ <span>0 trận</span></li><li>Nhật Tama – Lê Lợi <span>0 trận</span></li></ol></div><div class="mg-grp"><b>Bảng D</b><ol><li>Tuấn Decor – Bùi Văn Lanh <span>0 trận</span></li><li>Phan Thành Nhất – Quốc Trung <span>0 trận</span></li><li>Nguyễn Anh Dũng – Nguyễn Văn Trường <span>0 trận</span></li></ol></div></div>
+<div class="mg-play-panel" data-mg-panel="standings" hidden><p>Chưa thi đấu — xếp hạng cập nhật sau từng trận ngày 02/01/2027.</p><h5 class="mg-play-cat">Đôi hỗn hợp 4.0 Newbie — buổi sáng, khai mạc 08h00</h5><div class="mg-grp"><b>Bảng A</b><ol><li>Từ Quang Hiếu – Hồng Đào</li><li>Trần Nguyễn Đức Nhân – Thảo Nguyên</li><li>Trần Thị Minh Thi – Nguyễn Hữu Khánh</li><li>Hoàng Hương – Phạm Thị Thương</li></ol></div><div class="mg-grp"><b>Bảng B</b><ol><li>Phan Thành Nhất – Nguyễn Thị Thúy Liên</li><li>Tiên Nữ – Ngô Tiến Dũng</li><li>Thầy Thành – Bùi Trần Giao</li></ol></div><div class="mg-grp"><b>Bảng C</b><ol><li>Phương Võ – Nhiên Minh Sport</li><li>Nguyễn Anh Dũng – Mi Campick</li><li>Chuyên – Ngà</li></ol></div><h5 class="mg-play-cat">Đôi hỗn hợp 5.0 — buổi chiều 14h00</h5><div class="mg-grp"><b>Bảng A</b><ol><li>Khánh Phú – Nguyễn Lê Nhật Quang</li><li>Võ Kế Toàn – Lê duy khoa</li><li>Huê Thiên Hương sport – Kha Campick</li><li>Tấn Nam – Trần Duy Anh</li></ol></div><div class="mg-grp"><b>Bảng B</b><ol><li>Văn Long – Văn Hoàng</li><li>James – Nguyễn Hữu Khánh</li><li>Nhiên – Phương Võ</li><li>Vinh – Linh</li></ol></div><div class="mg-grp"><b>Bảng C</b><ol><li>Hoàng quốc bảo – Hồ Xuân Bằng</li><li>Luận bo&amp;boy – Quốc Võ</li><li>Nhật Tama – Lê Lợi</li></ol></div><div class="mg-grp"><b>Bảng D</b><ol><li>Tuấn Decor – Bùi Văn Lanh</li><li>Phan Thành Nhất – Quốc Trung</li><li>Nguyễn Anh Dũng – Nguyễn Văn Trường</li></ol></div></div>
 <div class="mg-play-panel" data-mg-panel="results" hidden>
-<p><b>4.0 Newbie:</b> TK1 Nhất A – Hạng Ba tốt nhất B/C · TK2 Nhì B – Nhì C · TK3 Nhất B – Hạng Ba A · TK4 Nhất C – Nhì A.</p>
-<p><b>5.0:</b> TK1 Nhất A – Nhì B · TK2 Nhất D – Nhì C · TK3 Nhất B – Nhì A · TK4 Nhất C – Nhì D.</p>
-<p>Chưa có kết quả. Bán kết, chung kết, đồng hạng Ba và nhà vô địch cập nhật tại đây.</p>
+<h5 class="mg-play-cat">Đôi hỗn hợp 4.0 Newbie</h5>
+<div class="mg-bracket-card"><span class="mg-round">Tứ kết TK1</span><span class="mg-pair-name">Nhất A – Hạng Ba tốt nhất B/C</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><span class="mg-round">Tứ kết TK2</span><span class="mg-pair-name">Nhì B – Nhì C</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><span class="mg-round">Tứ kết TK3</span><span class="mg-pair-name">Nhất B – Hạng Ba A</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><span class="mg-round">Tứ kết TK4</span><span class="mg-pair-name">Nhất C – Nhì A</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><span class="mg-round">Bán kết BK1</span><span class="mg-pair-name">Thắng TK1 – Thắng TK2</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><span class="mg-round">Bán kết BK2</span><span class="mg-pair-name">Thắng TK3 – Thắng TK4</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card final"><div class="mg-trophy">🏆</div><span class="mg-round">Chung kết</span><span class="mg-pair-name">Thắng BK1 – Thắng BK2</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><div class="mg-trophy">🥉</div><span class="mg-round">Đồng hạng Ba</span><span class="mg-pair-name">Thua BK1 · Thua BK2</span></div>
+<h5 class="mg-play-cat">Đôi hỗn hợp 5.0</h5>
+<div class="mg-bracket-card"><span class="mg-round">Tứ kết TK1</span><span class="mg-pair-name">Nhất A – Nhì B</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><span class="mg-round">Tứ kết TK2</span><span class="mg-pair-name">Nhất D – Nhì C</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><span class="mg-round">Tứ kết TK3</span><span class="mg-pair-name">Nhất B – Nhì A</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><span class="mg-round">Tứ kết TK4</span><span class="mg-pair-name">Nhất C – Nhì D</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><span class="mg-round">Bán kết BK1</span><span class="mg-pair-name">Thắng TK1 – Thắng TK2</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><span class="mg-round">Bán kết BK2</span><span class="mg-pair-name">Thắng TK3 – Thắng TK4</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card final"><div class="mg-trophy">🏆</div><span class="mg-round">Chung kết</span><span class="mg-pair-name">Thắng BK1 – Thắng BK2</span><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div>
+<div class="mg-bracket-card"><div class="mg-trophy">🥉</div><span class="mg-round">Đồng hạng Ba</span><span class="mg-pair-name">Thua BK1 · Thua BK2</span></div>
 </div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var short={
+    "Từ Quang Hiếu – Hồng Đào":"Quang Hiếu – Hồng Đào",
+    "Trần Nguyễn Đức Nhân – Thảo Nguyên":"Đức Nhân – Thảo Nguyên",
+    "Trần Thị Minh Thi – Nguyễn Hữu Khánh":"Minh Thi – Hữu Khánh",
+    "Hoàng Hương – Phạm Thị Thương":"Hoàng Hương – Thị Thương",
+    "Phan Thành Nhất – Nguyễn Thị Thúy Liên":"Thành Nhất – Thúy Liên",
+    "Tiên Nữ – Ngô Tiến Dũng":"Tiên Nữ – Tiến Dũng",
+    "Thầy Thành – Bùi Trần Giao":"Thầy Thành – Trần Giao",
+    "Phương Võ – Nhiên Minh Sport":"Phương Võ – Nhiên Minh",
+    "Nguyễn Anh Dũng – Mi Campick":"Anh Dũng – Mi Campick",
+    "Khánh Phú – Nguyễn Lê Nhật Quang":"Khánh Phú – Nhật Quang",
+    "Võ Kế Toàn – Lê duy khoa":"Kế Toàn – Duy Khoa",
+    "Huê Thiên Hương sport – Kha Campick":"Thiên Hương – Kha Campick",
+    "Tấn Nam – Trần Duy Anh":"Tấn Nam – Duy Anh",
+    "James – Nguyễn Hữu Khánh":"James – Hữu Khánh",
+    "Hoàng quốc bảo – Hồ Xuân Bằng":"Quốc Bảo – Xuân Bằng",
+    "Luận bo&boy – Quốc Võ":"Luận – Quốc Võ",
+    "Tuấn Decor – Bùi Văn Lanh":"Tuấn Decor – Văn Lanh",
+    "Phan Thành Nhất – Quốc Trung":"Thành Nhất – Quốc Trung",
+    "Nguyễn Anh Dũng – Nguyễn Văn Trường":"Anh Dũng – Văn Trường"
+  };
+  function nameOf(li){
+    var clone=li.cloneNode(true),spans=clone.querySelectorAll("span");
+    spans.forEach(function(s){s.remove()});
+    var text=clone.textContent.replace(/\s+/g," ").trim();
+    return short[text]||text;
+  }
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  document.querySelectorAll('[data-mg-panel="groups"] .mg-grp ol').forEach(function(ol){
+    ol.querySelectorAll("li").forEach(function(li,i){
+      li.className="mg-pair-row";
+      li.innerHTML='<span class="mg-pair-no">'+(i+1)+'</span><span class="mg-pair-name">'+esc(nameOf(li))+'</span>';
+    });
+  });
+  document.querySelectorAll('[data-mg-panel="schedule"] .mg-matches li').forEach(function(li){
+    var parts=li.textContent.split(/\s+gặp\s+/);
+    if(parts.length!==2)return;
+    var a=short[parts[0].trim()]||parts[0].trim(),b=short[parts[1].trim()]||parts[1].trim();
+    li.className="mg-match";
+    li.innerHTML='<div class="mg-pair-name">'+esc(a)+'</div><div class="mg-match-mid"><span class="mg-score">– : –</span><span class="mg-wait">Chờ đấu</span></div><div class="mg-pair-name">'+esc(b)+'</div>';
+  });
+  document.querySelectorAll('[data-mg-panel="standings"] .mg-grp ol').forEach(function(ol){
+    ol.querySelectorAll("li").forEach(function(li,i){
+      var name=nameOf(li);
+      li.className="mg-standing";
+      li.innerHTML='<div class="mg-standing-top"><span class="mg-pair-no">'+(i+1)+'</span><span class="mg-pair-name">'+esc(name)+'</span></div><div class="mg-stats"><span class="mg-stat"><small>Trận</small><strong>0</strong></span><span class="mg-stat"><small>Thắng</small><strong>0</strong></span><span class="mg-stat"><small>Thua</small><strong>0</strong></span><span class="mg-stat"><small>Hiệu số</small><strong>0</strong></span></div>';
+    });
+  });
+});
+</script>
 </section>
 <script>
 window.MINIGAME_THIDAU={drawn:true,drawnAt:"2027-01-01",groups:{"4.0":{"A":4,"B":3,"C":3},"5.0":{"A":4,"B":4,"C":3,"D":3}},schedule:"group-round-robin",standings:"not-started",results:[]};
@@ -4290,7 +4380,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20270101-2228";
+      var SITE_BUILD = "20270101-2238";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
