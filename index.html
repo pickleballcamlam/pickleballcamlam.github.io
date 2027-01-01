@@ -1777,14 +1777,14 @@ body.event-detail-open .app-install { display:none !important; }
             <button type="button" class="btn-hero ghost" data-goto="events">Xem các giải đấu</button>
           </div>
           <div class="hero-stats">
-            <div><div class="num">100</div><div class="lbl2">Thành viên</div></div>
+            <div><div class="num">102</div><div class="lbl2">Thành viên</div></div>
             <div><div class="num">70 · 30</div><div class="lbl2">Nam · Nữ</div></div>
             <div><div class="num">5</div><div class="lbl2">Sân chơi</div></div>
             <div><div class="num">02/01</div><div class="lbl2">Minigame 2027</div></div>
           </div>
         </div>
       </section>
-      <div class="marquee" aria-hidden="true"><span class="track">Cam Lâm Pickleball · Gắn kết cộng đồng <span class="amber">- Lan tỏa đam mê</span> · 100 thành viên · 5 sân chơi · Minigame 02/01/2027 · Bo&amp;Boy 10/01/2027 · Cam Lâm Pickleball · Gắn kết cộng đồng <span class="amber">- Lan tỏa đam mê</span> · 100 thành viên · 5 sân chơi · Minigame 02/01/2027 · Bo&amp;Boy 10/01/2027 · </span></div>
+      <div class="marquee" aria-hidden="true"><span class="track">Cam Lâm Pickleball · Gắn kết cộng đồng <span class="amber">- Lan tỏa đam mê</span> · 102 thành viên · 5 sân chơi · Minigame 02/01/2027 · Bo&amp;Boy 10/01/2027 · Cam Lâm Pickleball · Gắn kết cộng đồng <span class="amber">- Lan tỏa đam mê</span> · 102 thành viên · 5 sân chơi · Minigame 02/01/2027 · Bo&amp;Boy 10/01/2027 · </span></div>
 
 <!-- ============================ GIẢI ĐẤU ============================ -->
       <section id="tab-events">
@@ -3143,7 +3143,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <!-- ============================ THÀNH VIÊN ============================ -->
       <section id="tab-members">
         <div class="section-head">
-          <p class="eyebrow">100 thành viên · 70 nam · 30 nữ</p>
+          <p class="eyebrow">102 thành viên · 71 nam · 31 nữ</p>
           <h2 class="tab-title">Anh em<span class="amber-line">Cam Lâm</span></h2>
           <div class="rule"></div>
         </div>
@@ -3212,13 +3212,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         <div class="search-box">
           <label class="sr-only" for="member-search">Tìm thành viên</label>
-          <input id="member-search" class="input" placeholder="Tìm trong 100 thành viên…" />
+          <input id="member-search" class="input" placeholder="Tìm trong 102 thành viên…" />
         </div>
 
         <div class="member-grid" id="memberGrid"></div>
         <div class="member-profile" id="memberProfile" hidden></div>
-        <p class="members-count" id="memberCount">Đang hiển thị 12 / 100 thành viên — còn 88 thành viên nữa trong cộng đồng.</p>
-        <button type="button" class="cta-ball shadow-sm members-more" id="membersMoreBtn">Xem tất cả 100 thành viên</button>
+        <p class="members-count" id="memberCount">Đang hiển thị 12 / 102 thành viên — còn 90 thành viên nữa trong cộng đồng.</p>
+        <button type="button" class="cta-ball shadow-sm members-more" id="membersMoreBtn">Xem tất cả 102 thành viên</button>
         <div class="empty-box" id="memberEmpty" style="margin-top:16px" hidden>
           <p class="big">👥</p>
           <p class="t">Không tìm thấy thành viên nào</p>
@@ -3271,6 +3271,8 @@ document.addEventListener("DOMContentLoaded", function () {
     <script>
       // Danh sach 64 thanh vien (moi nhat truoc), nhan san/CLB nhu app.
       var MEMBERS = [
+        { name: "Ngà",               tick: "black", gender: "F", rating: 1.60, club: "Tự Do", address: "Cam Lâm" },
+        { name: "Chuyên",            tick: "black", gender: "M", rating: 2.20, club: "Tự Do", address: "Cam Lâm" },
         { name: "Bùi Trần Giao",        tick: "gold", gender: "F", rating: 1.60, club: "Tự Do", address: "Cam Lâm", photoLink: "https://drive.google.com/file/d/1PwI9VwsaUs9B6V7Vwnv1wJ7WZ38WGxr3/view?usp=sharing" },
         { name: "Đông Phạm",            tick: "gold", gender: "M", rating: 2.30, club: "Tự Do", address: "Nha Trang", photoLink: "https://drive.google.com/file/d/1nEqmR3odFU0QDlTOcoWUcYOwTIeANyEZ/view?usp=sharing" },
         { name: "Phạm Thị Thương",      tick: "gold", gender: "F", rating: 2.05, club: "Tự Do", photoLink: "https://drive.google.com/file/d/1TjvaHGhZ_UQsTMochkhe3rM29s2Kc7Q5/view?usp=sharing" },
@@ -4198,7 +4200,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20270101-1820";
+      var SITE_BUILD = "20270101-2002";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
