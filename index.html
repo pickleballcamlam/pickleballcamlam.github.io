@@ -3000,32 +3000,125 @@ document.addEventListener("DOMContentLoaded",function(){
   function post(payload){return fetch(EXEC+"?t="+Date.now(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(function(r){return r.text()}).then(function(t){return JSON.parse(t)})}
   function msg(t){var m=$("mgPinMsg");m.textContent=t;m.hidden=!t}
   function smsg(t){var m=$("mgScoreMsg");m.textContent=t;m.hidden=!t}
+  var groupMatches=[];
+  function groupStats(gi){
+    var stat={},complete=true,total=0;
+    groupMatches.forEach(function(m){
+      if(m.group!==gi)return;total++;
+      [m.a,m.b].forEach(function(n){if(!stat[n])stat[n]={name:n,played:0,won:0,lost:0,diff:0,forPts:0}});
+      var s=saved[m.key];
+      if(!s||s.status!=="finished"){complete=false;return}
+      var a=Number(s.scoreA)||0,b=Number(s.scoreB)||0;
+      if(a===b){complete=false;return}
+      stat[m.a].played++;stat[m.b].played++;
+      stat[m.a].diff+=a-b;stat[m.b].diff+=b-a;
+      stat[m.a].forPts+=a;stat[m.b].forPts+=b;
+      if(a>b){stat[m.a].won++;stat[m.b].lost++}else{stat[m.b].won++;stat[m.a].lost++}
+    });
+    var rows=Object.keys(stat).map(function(k){return stat[k]}).sort(function(x,y){return (y.won-x.won)||(y.diff-x.diff)||(y.forPts-x.forPts)||x.name.localeCompare(y.name,"vi")});
+    return {rows:rows,complete:complete&&total>0};
+  }
+  function rankName(cat,letter,rank){
+    var gi=cat==="4.0"?"ABC".indexOf(letter):3+"ABCD".indexOf(letter);
+    var g=groupStats(gi);
+    var label=(rank===1?"Nhất ":rank===2?"Nhì ":"Hạng Ba ")+letter;
+    return g.complete&&g.rows[rank-1]?g.rows[rank-1].name:label;
+  }
+  function bestThirdBC(){
+    var b=groupStats(1),c=groupStats(2);
+    if(!b.complete||!c.complete||!b.rows[2]||!c.rows[2])return "Hạng Ba tốt nhất B/C";
+    var x=b.rows[2],y=c.rows[2];
+    var cmp=(y.won-x.won)||(y.diff-x.diff)||(y.forPts-x.forPts);
+    return (cmp>0?y:x).name;
+  }
+  function knockoutMatches(){
+    var cards=document.querySelectorAll('[data-mg-panel="results"] .mg-bracket-card');
+    var defs=[
+      {cat:"4.0",code:"TK1",label:"Tứ kết TK1",a:function(){return rankName("4.0","A",1)},b:bestThirdBC,card:0},
+      {cat:"4.0",code:"TK2",label:"Tứ kết TK2",a:function(){return rankName("4.0","B",2)},b:function(){return rankName("4.0","C",2)},card:1},
+      {cat:"4.0",code:"TK3",label:"Tứ kết TK3",a:function(){return rankName("4.0","B",1)},b:function(){return rankName("4.0","A",3)},card:2},
+      {cat:"4.0",code:"TK4",label:"Tứ kết TK4",a:function(){return rankName("4.0","C",1)},b:function(){return rankName("4.0","A",2)},card:3},
+      {cat:"5.0",code:"TK1",label:"Tứ kết TK1",a:function(){return rankName("5.0","A",1)},b:function(){return rankName("5.0","B",2)},card:8},
+      {cat:"5.0",code:"TK2",label:"Tứ kết TK2",a:function(){return rankName("5.0","D",1)},b:function(){return rankName("5.0","C",2)},card:9},
+      {cat:"5.0",code:"TK3",label:"Tứ kết TK3",a:function(){return rankName("5.0","B",1)},b:function(){return rankName("5.0","A",2)},card:10},
+      {cat:"5.0",code:"TK4",label:"Tứ kết TK4",a:function(){return rankName("5.0","C",1)},b:function(){return rankName("5.0","D",2)},card:11}
+    ];
+    var out=defs.map(function(d){return {key:"mg-ko-"+d.cat.replace(".","")+"-"+d.code,a:d.a(),b:d.b(),li:cards[d.card],group:-1,knockout:true,cat:d.cat,code:d.code,label:d.label,ctx:d.label+" · Đôi hỗn hợp "+d.cat}});
+    function side(cat,code,wantWinner){
+      var m=out.filter(function(x){return x.cat===cat&&x.code===code})[0];
+      var s=m&&saved[m.key];
+      if(!m||!s||s.status!=="finished")return (wantWinner?"Thắng ":"Thua ")+code;
+      var a=Number(s.scoreA)||0,b=Number(s.scoreB)||0;
+      if(a===b)return (wantWinner?"Thắng ":"Thua ")+code;
+      return wantWinner?(a>b?m.a:m.b):(a>b?m.b:m.a);
+    }
+    ["4.0","5.0"].forEach(function(cat){
+      var base=cat==="4.0"?4:12;
+      [["BK1","TK1","TK2",base],["BK2","TK3","TK4",base+1]].forEach(function(x){
+        out.push({key:"mg-ko-"+cat.replace(".","")+"-"+x[0],a:side(cat,x[1],true),b:side(cat,x[2],true),li:cards[x[3]],group:-1,knockout:true,cat:cat,code:x[0],label:"Bán kết "+x[0],ctx:"Bán kết "+x[0]+" · Đôi hỗn hợp "+cat});
+      });
+      out.push({key:"mg-ko-"+cat.replace(".","")+"-CK",a:side(cat,"BK1",true),b:side(cat,"BK2",true),li:cards[base+2],group:-1,knockout:true,cat:cat,code:"CK",label:"Chung kết",ctx:"Chung kết · Đôi hỗn hợp "+cat});
+      var third=cards[base+3];
+      if(third){
+        var pn=third.querySelector(".mg-pair-name");
+        if(pn)pn.textContent=side(cat,"BK1",false)+" · "+side(cat,"BK2",false);
+      }
+    });
+    var order={TK1:1,TK2:2,TK3:3,TK4:4,BK1:5,BK2:6,CK:7};
+    return out.sort(function(x,y){return x.cat.localeCompare(y.cat)||order[x.code]-order[y.code]});
+  }
+  function refreshSelect(){
+    var sel=$("mgScoreMatch"),keep=sel.value;sel.innerHTML="";
+    matches.forEach(function(m){
+      var o=document.createElement("option");o.value=m.key;
+      o.textContent=(m.knockout?m.cat+" · "+m.label+": ":m.ctx+": ")+m.a+" gặp "+m.b;
+      sel.appendChild(o);
+    });
+    if(keep&&matches.some(function(m){return m.key===keep}))sel.value=keep;
+  }
   function collect(){
-    matches=[];
+    groupMatches=[];
     document.querySelectorAll('[data-mg-panel="schedule"] .mg-match').forEach(function(li,i){
       var names=li.querySelectorAll(".mg-pair-name");
       if(names.length<2)return;
       var a=names[0].textContent.trim(),b=names[1].textContent.trim();
       var grp=li.closest(".mg-grp");
       var groups=Array.prototype.slice.call(document.querySelectorAll('[data-mg-panel="schedule"] .mg-grp'));
-      matches.push({key:"mg-"+i+"-"+a+"|"+b,a:a,b:b,li:li,group:groups.indexOf(grp)});
+      var gi=groups.indexOf(grp);
+      groupMatches.push({key:"mg-"+i+"-"+a+"|"+b,a:a,b:b,li:li,group:gi,ctx:gi<3?"Bảng "+"ABC"[gi]+" · Đôi hỗn hợp 4.0":"Bảng "+"ABCD"[gi-3]+" · Đôi hỗn hợp 5.0"});
     });
-    var sel=$("mgScoreMatch"),keep=sel.value;sel.innerHTML="";
-    matches.forEach(function(m,i){var o=document.createElement("option");o.value=i;o.textContent=m.a+" gặp "+m.b;sel.appendChild(o)});
-    if(keep!==""&&matches[Number(keep)])sel.value=keep;
+    matches=groupMatches.concat(knockoutMatches());
+    refreshSelect();
     pick();
   }
-  function cur(){return matches[Number($("mgScoreMatch").value||0)]}
-  function pick(){var m=cur();if(!m)return;$("mgScoreNameA").textContent=m.a;$("mgScoreNameB").textContent=m.b;$("mgScoreCtx").textContent=m.group<3?"Bảng "+"ABC"[m.group]+" · Đôi hỗn hợp 4.0":"Bảng "+"ABCD"[m.group-3]+" · Đôi hỗn hợp 5.0";var s=saved[m.key];score=s?{A:Number(s.scoreA)||0,B:Number(s.scoreB)||0}:{A:0,B:0};history=[];serve="A";draw();smsg(s?(s.status==="finished"?"Trận này đã kết thúc — chấm lại sẽ ghi đè tỉ số.":"Trận đang đấu, tỉ số đã lưu được nạp lại."):"")}
+  function cur(){var k=$("mgScoreMatch").value;return matches.filter(function(m){return m.key===k})[0]||matches[0]}
+  function pick(){var m=cur();if(!m)return;$("mgScoreNameA").textContent=m.a;$("mgScoreNameB").textContent=m.b;$("mgScoreCtx").textContent=m.ctx;var s=saved[m.key];score=s?{A:Number(s.scoreA)||0,B:Number(s.scoreB)||0}:{A:0,B:0};history=[];serve="A";draw();smsg(s?(s.status==="finished"?"Trận này đã kết thúc — chấm lại sẽ ghi đè tỉ số.":"Trận đang đấu, tỉ số đã lưu được nạp lại."):"")}
   function draw(){var m=cur();$("mgScoreA").textContent=score.A;$("mgScoreB").textContent=score.B;$("mgScoreSideA").classList.toggle("serving",serve==="A");$("mgScoreSideB").classList.toggle("serving",serve==="B");$("mgServeA").textContent=serve==="A"?"🏓 Đang giao bóng":"🏓 Chờ giao bóng";$("mgServeB").textContent=serve==="B"?"🏓 Đang giao bóng":"🏓 Chờ giao bóng";$("mgScoreA").classList.toggle("leading",score.A>score.B);$("mgScoreB").classList.toggle("leading",score.B>score.A);$("mgMinusA").disabled=score.A<=0;$("mgMinusB").disabled=score.B<=0;var box=$("mgStatusBox");if(score.A===score.B){box.className="mg-status-box";box.textContent="Đang hoà "+score.A+" – "+score.B+(score.A===0?" · trận chưa ghi điểm":"")}else{box.className="mg-status-box leading";box.textContent=(score.A>score.B?(m?m.a:""):(m?m.b:""))+" đang dẫn "+Math.max(score.A,score.B)+" – "+Math.min(score.A,score.B)}var f=$("mgScoreFinish");f.textContent="🏁 Kết thúc trận · lưu "+score.A+" – "+score.B;f.disabled=score.A===score.B}
   function applyScores(){
+    if(!groupMatches.length)return;
+    var keepKey=$("mgScoreMatch").value;
+    matches=groupMatches.concat(knockoutMatches());
     matches.forEach(function(m){
-      var s=saved[m.key];if(!s)return;
+      if(!m.li)return;
+      var pn=m.li.querySelector(".mg-pair-name");
+      if(m.knockout&&pn)pn.textContent=m.a+" gặp "+m.b;
+      var s=saved[m.key];
       var sc=m.li.querySelector(".mg-score"),w=m.li.querySelector(".mg-wait");
-      if(sc)sc.textContent=(Number(s.scoreA)||0)+" : "+(Number(s.scoreB)||0);
-      if(w)w.textContent=s.status==="finished"?"Kết thúc":"Đang đấu";
+      if(sc)sc.textContent=s?(Number(s.scoreA)||0)+" : "+(Number(s.scoreB)||0):"– : –";
+      if(w){
+        if(s&&s.status==="finished"){
+          var winner=(Number(s.scoreA)||0)>(Number(s.scoreB)||0)?m.a:m.b;
+          w.textContent=m.code==="CK"?"🏆 Vô địch: "+winner:"Kết thúc · Thắng: "+winner;
+        }else w.textContent=s?"Đang đấu":"Chờ đấu";
+      }
     });
     updateStandings();
+    refreshSelect();
+    if(keepKey&&matches.some(function(m){return m.key===keepKey})){
+      $("mgScoreMatch").value=keepKey;
+      var m=cur();
+      if(m){$("mgScoreNameA").textContent=m.a;$("mgScoreNameB").textContent=m.b;$("mgScoreCtx").textContent=m.ctx}
+    }
   }
   function updateStandings(){
     var panels=document.querySelectorAll('[data-mg-panel="standings"] .mg-grp');
@@ -3084,7 +3177,7 @@ document.addEventListener("DOMContentLoaded",function(){
   $("mgScoreFinish").addEventListener("click",function(){
     if(score.A===score.B)return;var m=cur();
     $("mgConfirmTitle").textContent="Kết thúc trận với tỉ số "+score.A+" – "+score.B+"?";
-    $("mgConfirmText").textContent=(score.A>score.B?(m?m.a:""):(m?m.b:""))+" thắng · tỉ số này thành kết quả chính thức, bảng xếp hạng tự cập nhật.";
+    $("mgConfirmText").textContent=(score.A>score.B?(m?m.a:""):(m?m.b:""))+" thắng · tỉ số này thành kết quả chính thức"+(m&&m.knockout?(m.code==="CK"?" và vô địch.":"; cặp thắng tự vào vòng sau, cặp thua bán kết đồng hạng Ba."):", bảng xếp hạng tự cập nhật.");
     $("mgScoreFinish").hidden=true;$("mgConfirmBox").hidden=false;
   });
   $("mgConfirmBack").addEventListener("click",function(){$("mgConfirmBox").hidden=true;$("mgScoreFinish").hidden=false});
@@ -3110,12 +3203,13 @@ document.addEventListener("DOMContentLoaded",function(){
   function loadScores(){
     return fetch(EXEC+"?action=btcListScores&t="+Date.now()).then(function(r){return r.json()}).then(function(d){
       if(!d||d.ok!==true||!Array.isArray(d.scores))return;
-      if(!matches.length)collect();
       d.scores.forEach(function(s){if(s&&s.matchKey)saved[s.matchKey]=s});
+      if(!groupMatches.length||modal.hidden)collect();
       applyScores();
     }).catch(function(){});
   }
   loadScores();
+  setTimeout(loadScores,300);
   setInterval(loadScores,20000);
 });
 </script>
@@ -4583,7 +4677,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20270102-0642";
+      var SITE_BUILD = "20270102-0650";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
