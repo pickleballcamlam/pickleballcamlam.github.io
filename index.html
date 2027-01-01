@@ -2848,6 +2848,49 @@ document.addEventListener("DOMContentLoaded", function () {
 <section class="mg-play" id="mgPlay" aria-label="Thi đấu Minigame">
 <h4>🏓 Thi đấu</h4>
 <p class="mg-play-status">🎲 Đã bốc thăm chia bảng chính thức tối 01/01/2027 — 4.0 gồm 10 cặp, 3 bảng 4–3–3; 5.0 gồm 14 cặp, 4 bảng 4–4–3–3.</p>
+<style>
+.mg-referee-btn{display:block;width:100%;min-height:56px;margin-top:14px;border:0;border-radius:16px;background:linear-gradient(135deg,#f2a81d,#ffc44d);color:#1a1200;font:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(242,168,29,.35)}
+.mg-referee-note{margin:8px 2px 0;font-size:14px;line-height:1.5;color:#a9bcd2;text-align:center}
+.mg-pin-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,10,24,.78);box-sizing:border-box}
+.mg-pin-modal[hidden]{display:none}
+.mg-pin-card{width:100%;max-width:420px;box-sizing:border-box;background:linear-gradient(160deg,#0d2f5c,#0a2450);border:1px solid #f2a81d;border-radius:20px;padding:20px;color:#f7f2e7;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.mg-pin-card h5{margin:0;font-size:22px;line-height:1.3}.mg-pin-card p{margin:10px 0 0;font-size:15px;line-height:1.6;color:#dbe7ff}
+.mg-pin-input{width:100%;box-sizing:border-box;height:56px;margin-top:16px;border-radius:14px;border:1px solid rgba(247,242,231,.35);background:#06182e;color:#f7f2e7;font:inherit;font-size:22px;font-weight:800;letter-spacing:.35em;text-align:center;padding:0 14px}
+.mg-pin-actions{display:flex;gap:10px;margin-top:14px}.mg-pin-actions button{flex:1;min-height:52px;border-radius:14px;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
+.mg-pin-open{border:0;background:#f2a81d;color:#1a1200}.mg-pin-cancel{border:1px solid rgba(247,242,231,.45);background:transparent;color:#f7f2e7}
+.mg-pin-msg{margin-top:12px!important;padding:12px;border-radius:12px;background:rgba(242,168,29,.14);border:1px solid rgba(242,168,29,.55);color:#ffd27a!important}
+@media(max-width:390px){.mg-referee-btn{font-size:17px}.mg-pin-card{padding:16px}.mg-pin-actions{flex-direction:column}}
+</style>
+<button type="button" class="mg-referee-btn" id="mgRefereeBtn">🔒 Chấm điểm — trọng tài / BTC</button>
+<p class="mg-referee-note">Chỉ trọng tài có PIN BTC của anh Tony mới chấm được tỉ số.</p>
+<div class="mg-pin-modal" id="mgPinModal" hidden role="dialog" aria-modal="true" aria-labelledby="mgPinTitle">
+  <div class="mg-pin-card">
+    <h5 id="mgPinTitle">🔒 Nhập PIN BTC</h5>
+    <p>Nhập PIN BTC để mở màn trọng tài chấm từng điểm trong app Diễn đàn. Web không lưu PIN và không tự kiểm tra PIN.</p>
+    <input class="mg-pin-input" id="mgPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" aria-label="PIN BTC" />
+    <p class="mg-pin-msg" id="mgPinMsg" hidden></p>
+    <div class="mg-pin-actions">
+      <button type="button" class="mg-pin-cancel" id="mgPinCancel">Huỷ</button>
+      <button type="button" class="mg-pin-open" id="mgPinOpen">Mở chấm điểm</button>
+    </div>
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var btn=document.getElementById("mgRefereeBtn"),modal=document.getElementById("mgPinModal"),input=document.getElementById("mgPinInput"),msg=document.getElementById("mgPinMsg");
+  if(!btn||!modal||!input)return;
+  function close(){input.value="";msg.hidden=true;modal.hidden=true}
+  btn.addEventListener("click",function(){modal.hidden=false;setTimeout(function(){input.focus()},50)});
+  document.getElementById("mgPinCancel").addEventListener("click",close);
+  modal.addEventListener("click",function(e){if(e.target===modal)close()});
+  document.getElementById("mgPinOpen").addEventListener("click",function(){
+    if(!input.value){msg.textContent="Anh/chị nhập PIN BTC giúp em nhé.";msg.hidden=false;input.focus();return}
+    input.value="";
+    msg.textContent="App Diễn đàn chưa có đường nhận PIN từ web. Trọng tài mở app Diễn đàn → Minigame → Thi đấu → Lịch thi đấu, nhập PIN BTC trong app để chấm từng điểm. PIN vừa nhập trên web đã được xoá, không lưu và không gửi đi.";
+    msg.hidden=false;
+  });
+});
+</script>
 <div class="mg-play-tabs" role="tablist" aria-label="Mục thi đấu Minigame">
 <button type="button" class="mg-play-tab on" data-mg-play="groups">Chia bảng</button>
 <button type="button" class="mg-play-tab" data-mg-play="schedule">Lịch thi đấu</button>
@@ -4247,7 +4290,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20270101-2218";
+      var SITE_BUILD = "20270101-2228";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
