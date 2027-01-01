@@ -2827,6 +2827,46 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="detail-info-box"><p>Giải thưởng tính cho mỗi nội dung. Các trận đánh 11 điểm, chung kết 15 điểm. Kết quả thi đấu tính vào thống kê và tick của vận động viên, không cộng trừ điểm trình. Một vận động viên được đăng ký cả 2 nội dung, nhưng trong cùng một nội dung chỉ được có 1 cặp.</p></div>
         <div class="detail-actions"><button type="button" class="detail-register-btn" id="mgRegisterBtn">Đăng ký tham gia</button></div>
       </div>
+<!-- MINIGAME-THIDAU-START -->
+<style>
+.mg-play{margin-top:18px;background:linear-gradient(160deg,#0d2f5c,#0a2450);border:1px solid #f2a81d;border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.mg-play h4{margin:0;font-size:21px;color:#f7f2e7}.mg-play-status{margin:8px 0 0;font-size:15px;line-height:1.55;color:#ffd27a;font-weight:700}
+.mg-play-tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}.mg-play-tabs::-webkit-scrollbar{display:none}
+.mg-play-tab{flex:1 0 auto;min-height:48px;border-radius:999px;border:1px solid rgba(247,242,231,.35);background:#06182e;color:#f7f2e7;padding:10px 14px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.mg-play-tab.on{background:#f2a81d;border-color:#f2a81d;color:#1a1200}
+.mg-play-panel{margin-top:12px;background:rgba(4,18,43,.55);border-radius:14px;padding:14px;color:#dbe7ff;font-size:15px;line-height:1.6}
+.mg-play-panel b{color:#ffc44d}.mg-play-panel p{margin:0}.mg-play-panel p+p{margin-top:10px}
+@media(max-width:390px){.mg-play{padding:14px}.mg-play-tab{font-size:14px;padding:10px 12px}}
+</style>
+<section class="mg-play" id="mgPlay" aria-label="Thi đấu Minigame">
+<h4>🏓 Thi đấu</h4>
+<p class="mg-play-status">🎲 Chưa bốc thăm — BTC sẽ bốc thăm chia bảng trong app, kết quả cập nhật tại đây.</p>
+<div class="mg-play-tabs" role="tablist" aria-label="Mục thi đấu Minigame">
+<button type="button" class="mg-play-tab on" data-mg-play="groups">Chia bảng</button>
+<button type="button" class="mg-play-tab" data-mg-play="schedule">Lịch thi đấu</button>
+<button type="button" class="mg-play-tab" data-mg-play="standings">Bảng xếp hạng</button>
+<button type="button" class="mg-play-tab" data-mg-play="results">Kết quả</button>
+</div>
+<div class="mg-play-panel" data-mg-panel="groups">
+<p><b>Đôi hỗn hợp 4.0 Newbie — 10 cặp:</b> 3 bảng A/B/C gồm 4–3–3 cặp, đánh vòng tròn. Bảng A lấy Nhất–Nhì–Ba; Bảng B và C lấy Nhất–Nhì + 1 hạng Ba tốt nhất, đủ 8 cặp vào tứ kết.</p>
+<p><b>Đôi hỗn hợp 5.0 — 15 cặp:</b> 4 bảng A/B/C/D gồm 4–4–4–3 cặp, đánh vòng tròn. Nhất–Nhì mỗi bảng vào tứ kết.</p>
+<p>Thua bán kết đồng hạng Ba.</p>
+</div>
+<div class="mg-play-panel" data-mg-panel="schedule" hidden><p>Chưa có lịch thi đấu. Lịch sẽ hiện tại đây sau khi BTC bốc thăm và chốt bảng.</p></div>
+<div class="mg-play-panel" data-mg-panel="standings" hidden><p>Chưa có bảng xếp hạng. Xếp hạng sẽ cập nhật sau khi có kết quả thi đấu.</p></div>
+<div class="mg-play-panel" data-mg-panel="results" hidden><p>Chưa có kết quả. Tứ kết, bán kết, chung kết và nhà vô địch sẽ cập nhật tại đây.</p></div>
+</section>
+<script>
+window.MINIGAME_THIDAU={drawn:false,groups:{},schedule:[],standings:{},results:[]};
+document.addEventListener("DOMContentLoaded",function(){
+  var tabs=document.querySelectorAll("[data-mg-play]"),panels=document.querySelectorAll("[data-mg-panel]");
+  tabs.forEach(function(tab){tab.addEventListener("click",function(){
+    tabs.forEach(function(x){x.classList.toggle("on",x===tab)});
+    panels.forEach(function(x){x.hidden=x.getAttribute("data-mg-panel")!==tab.getAttribute("data-mg-play")});
+  })});
+});
+</script>
+<!-- MINIGAME-THIDAU-END -->
 <!-- MINIGAME-PAIRS-START -->
 <div class="mg-pairs" id="mgPairs">
 <div class="mg-pairhead"><b>Danh sách cặp đã đăng ký</b><span id="mgPairCount">25 cặp · 25 đã duyệt · 0 chờ duyệt</span></div>
@@ -4201,7 +4241,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20270101-2009";
+      var SITE_BUILD = "20270101-2052";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
