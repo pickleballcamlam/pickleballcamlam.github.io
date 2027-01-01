@@ -2652,16 +2652,17 @@ function initBtcPanel(blockId) {
       });
   }
   $("btc-login-btn-" + EVENT_ID).addEventListener("click", function () {
-    var phone = $("btc-phone-" + EVENT_ID).value.trim();
+    var phoneEl = $("btc-phone-" + EVENT_ID);
+    var phone = phoneEl ? phoneEl.value.trim() : "";
     var code = $("btc-code-" + EVENT_ID).value.trim();
-    if (!phone || !code) { loginMsg("Nhập số điện thoại và mã duyệt nhé."); return; }
+    if (!code || (EVENT_ID !== "4" && !phone)) { loginMsg(EVENT_ID === "4" ? "Nhập mã duyệt nhé." : "Nhập số điện thoại và mã duyệt nhé."); return; }
     var btn = $("btc-login-btn-" + EVENT_ID);
     var btnLabel = btn.textContent;
     btn.disabled = true;
     btn.textContent = "Đang kết nối…";
     warmUp();
     loginMsg("Đang kết nối máy chủ…", "info");
-    postJSON({ action: "btcLogin", phone: phone, code: code }, function (nextTry, maxTries) {
+    postJSON(EVENT_ID === "4" ? { action: "btcScoreLogin", code: code } : { action: "btcLogin", phone: phone, code: code }, function (nextTry, maxTries) {
       loginMsg("Máy chủ phản hồi chậm — đang thử lại lần " + nextTry + "/" + maxTries + "…", "info");
     })
       .then(function (data) {
@@ -2670,7 +2671,7 @@ function initBtcPanel(blockId) {
         if (!data || data.ok !== true) {
           loginMsg(data && data.error === "locked-try-later"
             ? "Sai nhiều lần quá, chờ 15 phút rồi thử lại nhé."
-            : "SĐT hoặc mã chưa đúng, kiểm tra lại nhé.");
+            : (EVENT_ID === "4" ? "Mã chưa đúng, kiểm tra lại nhé." : "SĐT hoặc mã chưa đúng, kiểm tra lại nhé."));
           return;
         }
         loginMsg("");
@@ -2897,7 +2898,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <h5 id="mgPinTitle">🔒 Trọng tài chấm điểm</h5>
     <div id="mgScoreLogin">
       <p>Nhập mã BTC của anh Tony. Mã được kiểm tra trên máy chủ, web không chứa mã.</p>
-      <input class="mg-pin-input" id="mgScoreCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Mã BTC" aria-label="Mã BTC" />
+      <input class="mg-pin-input" id="mgScoreCode" type="password" autocomplete="off" placeholder="Mã BTC" aria-label="Mã BTC" />
       <p class="mg-pin-msg" id="mgPinMsg" hidden></p>
       <div class="mg-pin-actions">
         <button type="button" class="mg-pin-cancel" id="mgPinCancel">Huỷ</button>
@@ -3404,11 +3405,9 @@ document.addEventListener("DOMContentLoaded", function () {
         <!-- BTC-REVIEW-START:4 -->
 <div class="card shadow-sm" id="btc-review-app-4" data-event-id="4">
 <h3 style="margin:0 0 8px;font-size:20px">🔒 BTC duyệt cặp — Minigame 02/01/2027</h3>
-<p style="margin:0 0 12px;font-size:14px;color:var(--dim);line-height:1.6">Khu vực riêng của Ban tổ chức. Chỉ người có số điện thoại và mã duyệt do anh Tony cấp mới vào được. Điểm hiển thị là điểm trình diễn đàn.</p>
+<p style="margin:0 0 12px;font-size:14px;color:var(--dim);line-height:1.6">Khu vực riêng của Ban tổ chức. Chỉ người có mã duyệt do anh Tony cấp mới vào được. Điểm hiển thị là điểm trình diễn đàn.</p>
 <div id="btc-login-4">
-<label class="lbl" for="btc-phone-4">Số điện thoại BTC</label>
-<input id="btc-phone-4" class="btc-login-input" type="tel" inputmode="tel" placeholder="Ví dụ: 0903 305 634" autocomplete="off" />
-<label class="lbl" style="margin-top:12px" for="btc-code-4">Mã duyệt</label>
+<label class="lbl" for="btc-code-4">Mã duyệt</label>
 <input id="btc-code-4" class="btc-login-input" type="password" inputmode="numeric" placeholder="Nhập mã duyệt BTC" autocomplete="off" />
 <button type="button" id="btc-login-btn-4" class="cta-ball shadow-sm" style="border:0;cursor:pointer">Đăng nhập</button>
 <p id="btc-login-msg-4" style="margin:8px 0 0;font-size:14px;color:#ff9d94" hidden></p>
@@ -4508,7 +4507,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20270102-0118";
+      var SITE_BUILD = "20270102-0622";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
