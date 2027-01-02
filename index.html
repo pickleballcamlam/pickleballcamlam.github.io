@@ -3184,16 +3184,43 @@ document.addEventListener("DOMContentLoaded",function(){
       });
     });
   }
+  var PAIR_ATHLETES={
+    "Quang Hiếu – Hồng Đào":["Từ Quang Hiếu","Hồng Đào"],
+    "Đức Nhân – Thảo Nguyên":["Trần Nguyễn Đức Nhân","Thảo Nguyên"],
+    "Minh Thi – Hữu Khánh":["Trần Thị Minh Thi","Nguyễn Hữu Khánh"],
+    "Hoàng Hương – Thị Thương":["Hoàng Hương","Phạm Thị Thương"],
+    "Thành Nhất – Thúy Liên":["Phan Thành Nhất","Nguyễn Thị Thúy Liên"],
+    "Tiên Nữ – Tiến Dũng":["Tiên Nữ","Ngô Tiến Dũng"],
+    "Thầy Thành – Trần Giao":["Thầy Thành","Bùi Trần Giao"],
+    "Phương Võ – Nhiên Minh":["Phương Võ","Nhiên Minh Sport"],
+    "Anh Dũng – Mi Campick":["Nguyễn Anh Dũng","Võ Thị Thảo Nguyên"],
+    "Chuyên – Ngà":["Chuyên","Ngà"],
+    "Khánh Phú – Nhật Quang":["Khánh Phú","Nguyễn Lê Nhật Quang"],
+    "Kế Toàn – Duy Khoa":["Võ Kế Toàn","Lê duy khoa"],
+    "Thiên Hương – Kha Campick":["Huê Thiên Hương sport","Kha campick"],
+    "Tấn Nam – Duy Anh":["Tấn Nam","Trần Duy Anh"],
+    "Văn Long – Văn Hoàng":["Văn Long","Phạm Văn Hoàng"],
+    "James – Hữu Khánh":["James","Nguyễn Hữu Khánh"],
+    "Nhiên – Phương Võ":["Nhiên","Phương Võ"],
+    "Vinh – Linh":["Vinh","Linh"],
+    "Quốc Bảo – Xuân Bằng":["Hoàng quốc bảo","Hồ Xuân Bằng"],
+    "Luận – Quốc Võ":["Luận bo&boy","Quốc Võ"],
+    "Nhật Tama – Lê Lợi":["Nhật Tama","Lê Lợi"],
+    "Tuấn Decor – Văn Lanh":["Tuấn Decor","Bùi Văn Lanh"],
+    "Thành Nhất – Quốc Trung":["Phan Thành Nhất","Quốc Trung"],
+    "Anh Dũng – Văn Trường":["Nguyễn Anh Dũng","Nguyễn Văn Trường"]
+  };
+  function athletesOf(pair){return PAIR_ATHLETES[pair]||pair.split(" – ").map(function(x){return x.trim()}).filter(Boolean)}
   function save(status){
     var m=cur();if(!m||!token)return Promise.resolve();
     var snap={A:score.A,B:score.B};
     saveChain=saveChain.then(function(){
-      return post({action:"btcSaveScore",token:token,matchKey:m.key,pairA:m.a,pairB:m.b,scoreA:snap.A,scoreB:snap.B,status:status})
+      return post({action:"btcSaveScore",token:token,matchKey:m.key,pairA:m.a,pairB:m.b,athletesA:athletesOf(m.a),athletesB:athletesOf(m.b),eventName:"Minigame Chào năm mới 2027",context:m.ctx,category:(m.ctx.match(/4\.0|5\.0/)||[""])[0],scoreA:snap.A,scoreB:snap.B,status:status})
         .then(function(d){
           if(!d||d.ok!==true)throw new Error((d&&d.error)||"server");
           saved[m.key]={matchKey:m.key,scoreA:snap.A,scoreB:snap.B,status:status};
           applyScores();
-          smsg(status==="finished"?"Đã lưu tỉ số chính thức.":"Đã cập nhật tỉ số trực tiếp.");
+          smsg(status==="finished"?"Đã lưu tỉ số chính thức · đã ghi lịch sử thi đấu cho 4 VĐV để tính tick.":"Đã cập nhật tỉ số trực tiếp.");
         }).catch(function(){smsg("Chưa lưu được — kiểm tra mạng rồi bấm +1/−1 hoặc Kết thúc để lưu lại nhé.")});
     });
     return saveChain;
@@ -4718,7 +4745,7 @@ document.addEventListener("DOMContentLoaded", function () {
        nua. ?v= chi ton tai trong luc tai lai trang (nguoi dung khong
        nhin thay), sau do thanh dia chi lai sach. */
     (function () {
-      var SITE_BUILD = "20270102-0700";
+      var SITE_BUILD="20270102-0712";
       var initialV = null;
       try {
         var u0 = new URL(location.href);
